@@ -9,8 +9,8 @@ content_tags:
   - terminal
 cover_image: /assets/claude-code-rec.png
 cover_image_txt: A terminal showing a playback of a claude-code session (AI Generated using Nano Banana)
-modified: ''
-created: ''
+modified: 2026-11-27T13:30:34
+created: 2026-11-27T12:29:00Z
 aliases: []
 syndication: []
 cover_caption: ''
