@@ -10,7 +10,7 @@ content_tags:
   - claude
 cover_image: /assets/claude-code-rec.png
 cover_image_txt: A terminal showing a playback of a claude-code session (AI Generated using Nano Banana)
-modified: 2026-12-11T13:54:05
+modified: 2026-12-11T15:46:46
 created: 2026-11-27T12:29:00Z
 aliases: []
 syndication: []
@@ -37,9 +37,9 @@ So I somehow needed a solution that behaved like a recording. Everything should 
 
 ## Recording with Asciinema
 
-I had previously encountered [asciinema](https://asciinema.org/). It is a CLI tool, that allows you to record any terminal session and later play it back in the terminal or in a web based viewer. 
+I had previously encountered [asciinema](https://asciinema.org/). It is a CLI tool, that allows you to record any terminal session and later play it back in the terminal or in a web based viewer.
 
-Asciinema records to a file in the [asciicast v3](https://docs.asciinema.org/manual/asciicast/v3/) format. 
+Asciinema records to a file in the [asciicast v3](https://docs.asciinema.org/manual/asciicast/v3/) format.
 Asciicast v3 is a file format based on [JSONLines](https://jsonlines.org/), so a newline separated list of JSON objects.
 
 An asciicast file captured with `asciinema record --capture-input output.cast` might look something like this:
@@ -56,15 +56,14 @@ An asciicast file captured with `asciinema record --capture-input output.cast` m
 
 The exact structure of the asciicast format is not important, but you can see there are entries with an "o" as the second array element, and entries with an "i".
 
-When playing an acsiicast file back, asciinema prints all "o" (output) elements, with a delay as specified by the first element. The "i" (input) elements are ignored.
+When playing an acsiicast file back, asciinema basically pipes the content of all "o" (output) elements, to the standard out. The "i" (input) elements are ignored.
 
+We can however use the input element to give the feeling of the user typing, by pausing on every input element and waiting any keystroke before continuing.
 
 ## Hackertyper
 
-The input elements capture what the user typed into the terminal. The content of it is not interesting, since the terminal usually prints the content right back and therefore the same characters alre also present as output.
+I created [asciinema-hackertyper](https://github.com/Tiim/asciinema-hackertyper), a python script that does exactly this.
 
-By default, the inputs are discarded during playback, as the terminal always outputs it right back to display it. We can however use those inputs to make the playback feel much more like a live demo.
+I used it successfully for the claude code demo. While practicing I also added some utility features like jumping to a marker, speeding up playback and jumping back 5 seconds.
 
-For this I created the `asciicast-hackertyper` script. It plays the cast file in the terminal, but instead of ignoring the inputs, it waits any time the playback encounters an input. The script resumes playback as soon as a keyboard key is pressed.
-
-With this you are forced to type into the keyboard to advance the demo. But since the inputs and outputs are recorded, you do not have to write without any typos. You do not even have to press the correct keys at all. Any letter on the keypoard advances the player. This makes the whole playback feel like you type it in for real.
+I successfully used the script to present my recorded claude code demo without any hickups.
