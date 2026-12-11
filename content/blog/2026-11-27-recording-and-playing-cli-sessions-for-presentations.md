@@ -7,9 +7,10 @@ published: false
 content_tags:
   - asciinema
   - terminal
+  - claude
 cover_image: /assets/claude-code-rec.png
 cover_image_txt: A terminal showing a playback of a claude-code session (AI Generated using Nano Banana)
-modified: 2026-12-07T15:39:08
+modified: 2026-12-11T13:54:05
 created: 2026-11-27T12:29:00Z
 aliases: []
 syndication: []
@@ -18,28 +19,30 @@ cover_caption: ''
 
 ## Background
 
-Recently I got the opportunity at work to present Claude Code to an audience of over 100 people during a 10 minute demo. My plan was to show the development of a small-ish feature, from a Jira ticket, to the planning stage, to the finished feature.
+Recently I got the opportunity at work to present Claude Code to an audience of over 150 people during a 10 minute demo. My plan was to show the development of a small-ish feature, from a Jira ticket, to the planning stage, to the finished feature.
 
-During such a presentation a lot can go wrong:
+I could have presented the demo, but a lot of things can go wrong:
 
-- The wifi cuts out and claude code does not work anymore
-- Claude needs a lot more details or interprets the prompt differently than during the test runs
+- The wifi is too unreliable ([WiFi At Conferences Problem](https://www.joelonsoftware.com/2009/10/08/the-wifi-at-conferences-problem/))
+- Claude "decides" to implement the feature differently than during the test run
 - Claude runs into a bug during the implementation, and takes time diagnosing and fixing it
 
-I wanted to take all my available time to showcase claude, and not waste any precious time fighting claude into doing what I want.
+I wanted to take all my available time to showcase, and talk about agentic software engineering, and not waste any precious focus and time fighting claude into doing what I planned.
 
-## The solution
+## Recording vs. Live
+
+When demoing live is not an option, people usually fall back to a screen recording. This can be fine, but for my demo this would have taken away the feeling of a live demo. Talking while a recorded terminal is playing behind me on the screen just does not have the same impact, as when I am standing behind my laptop and type stuff on the keyboard.
+
+So I somehow needed a solution that behaved like a recording. Everything should pre-recorded so nothing can go wrong, but still feel like a live demo.
+
+## Recording with Asciinema
 
 I had previously encountered [asciinema](https://asciinema.org/). It is a CLI tool, that allows you to record any terminal session and later play it back in the terminal or in a web based viewer. 
 
-Using just the asciinema player I could have played back my whole demo, however this would not have the same _feel_ als doing it live. Unsurprisingly it feels like a prerecorded video.
+Asciinema records to a file in the [asciicast v3](https://docs.asciinema.org/manual/asciicast/v3/) format. 
+Asciicast v3 is a file format based on [JSONLines](https://jsonlines.org/), so a newline separated list of JSON objects.
 
-
-## Hackertyper
-
-Asciinema records to a plain-text file format called asciicast v3. It is basically a human readable list of JSON elements, that represent each the input and output in the terminal.
-
-A asciicast v3 document might look something like this:
+An asciicast file captured with `asciinema record --capture-input output.cast` might look something like this:
 
 ```json
 {"version": 3, "term": {"cols": 80, "rows": 24, "type": "xterm-256color"}, "timestamp": 1504467315, "title": "Demo", "env": {"SHELL": "/bin/zsh"}}
@@ -51,7 +54,14 @@ A asciicast v3 document might look something like this:
 ...
 ```
 
-As you can see, the file records all terminal outputs `"o"` and terminal inputs `"i"` (inputs are what was typed by the user into the terminal).
+The exact structure of the asciicast format is not important, but you can see there are entries with an "o" as the second array element, and entries with an "i".
+
+When playing an acsiicast file back, asciinema prints all "o" (output) elements, with a delay as specified by the first element. The "i" (input) elements are ignored.
+
+
+## Hackertyper
+
+The input elements capture what the user typed into the terminal. The content of it is not interesting, since the terminal usually prints the content right back and therefore the same characters alre also present as output.
 
 By default, the inputs are discarded during playback, as the terminal always outputs it right back to display it. We can however use those inputs to make the playback feel much more like a live demo.
 
