@@ -142,7 +142,12 @@ collections:
         label: Title
         widget: string
         hint: "Shown as the page heading, in lists and in the browser tab."
-      - { name: section, label: Section, widget: hidden, default: Projects }
+      - name: section
+        label: Section
+        widget: select
+        options: [Projects, Apps]
+        default: Projects
+        hint: "Heading the project is listed under on the /projects page."
       - name: date
         label: Date
         widget: datetime
