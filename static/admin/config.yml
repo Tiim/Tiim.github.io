@@ -268,8 +268,6 @@ collections:
     extension: md
     format: frontmatter
     create: true
-    # Only year/month/slug files are listed, so content/mf2/2022/hkhmlv.md
-    # (the test note, one level up) isn't shown here.
     path: "{{year}}/{{month}}/{{slug}}"
     slug: "{{uuid_shorter}}"
     preview_path: "/mf2/{{dirname}}/{{filename}}"
