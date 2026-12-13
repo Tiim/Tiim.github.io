@@ -75,6 +75,8 @@ raw_data: # object, micropub raw data
 
 Collections and frontmatter fields are defined in `static/admin/config.yml`. Add a new frontmatter field there too, or the CMS won't show it.
 
+The CMS covers blog posts, projects, pages, notes (`content/mf2/<year>/<month>/`), tag descriptions, the site text in `content/metadata/` and the JSON files in `content/` (h-card, images, social media). Notes are always public, so there is no draft state for them.
+
 ## Developing
 
 ```bash

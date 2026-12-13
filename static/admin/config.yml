@@ -34,6 +34,11 @@ slug:
   encoding: ascii
   clean_accents: true
 
+# Leave empty optional fields out of the frontmatter. An empty `in_reply_to`,
+# `like_of` or `repost_of` would otherwise change a note's post type.
+output:
+  omit_empty_optional_fields: true
+
 collections:
   - name: blog
     label: Blog posts
@@ -192,3 +197,208 @@ collections:
           output_utc: true,
         }
       - { name: body, label: Body, widget: markdown }
+
+  - name: notes
+    label: Notes (mf2)
+    label_singular: Note
+    description: >-
+      Short IndieWeb posts: notes, replies, likes, reposts, RSVPs and photos.
+      The post type follows from which fields are set. Notes are always public.
+    folder: content/mf2
+    extension: md
+    format: frontmatter
+    create: true
+    # Only year/month/slug files are listed, so content/mf2/2022/hkhmlv.md
+    # (the test note, one level up) isn't shown here.
+    path: "{{year}}/{{month}}/{{slug}}"
+    slug: "{{uuid_shorter}}"
+    preview_path: "/mf2/{{dirname}}/{{filename}}"
+    summary: "{{date | date('YYYY-MM-DD')}} · {{filename}} {{title}}"
+    sortable_fields: [date, title]
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        required: false
+        hint: Optional. Posts made through Micropub keep theirs in `name`.
+      - name: date
+        label: Date
+        widget: datetime
+        default: "{{now}}"
+        output_utc: true
+      - { name: content_tags, label: Tags, widget: list, required: false }
+      - name: in_reply_to
+        label: In reply to
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: url, label: URL, widget: string }
+          - { name: name, label: Title, widget: string, required: false }
+      - name: like_of
+        label: Like of
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: url, label: URL, widget: string }
+          - { name: name, label: Title, widget: string, required: false }
+      - name: repost_of
+        label: Repost of
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: url, label: URL, widget: string }
+          - { name: name, label: Title, widget: string, required: false }
+      - name: rsvp
+        label: RSVP
+        widget: select
+        required: false
+        options: ["yes", "no", "maybe", "interested"]
+      - name: photos
+        label: Photos
+        widget: list
+        required: false
+        fields:
+          - { name: url, label: Image, widget: image }
+      - {
+          name: syndication,
+          label: Syndication URLs,
+          widget: list,
+          required: false,
+        }
+      - { name: body, label: Body, widget: markdown, required: false }
+
+  - name: tags
+    label: Tags
+    label_singular: Tag
+    description: >-
+      Optional description shown on a tag page. The file name must be the tag
+      in lower case, e.g. swim.md for the tag "swim".
+    folder: content/tags
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: tag
+    slug: "{{tag}}"
+    preview_path: "/tags/{{slug}}"
+    summary: "{{slug}}{{published | ternary('', ' (draft)')}}"
+    fields:
+      - { name: uuid, label: UUID, widget: uuid, read_only: true }
+      - name: tag
+        label: Tag
+        widget: string
+        hint: Sets the file name of a new tag; the file name is what counts.
+      - name: date
+        label: Date
+        widget: datetime
+        default: "{{now}}"
+        output_utc: true
+      - { name: published, label: Published, widget: boolean, default: false }
+      - name: modified
+        label: Last modified
+        widget: datetime
+        auto_now: [update]
+        required: false
+      - { name: body, label: Description, widget: markdown }
+
+  - name: metadata
+    label: Site text
+    description: >-
+      Text used across the site. {{name}}, {{given_name}}, {{role}}, {{org}},
+      {{country_name}} and the other keys of mf2.json are replaced with the
+      h-card values from Site data → h-card.
+    files:
+      - name: index
+        label: Homepage intro
+        file: content/metadata/index.md
+        fields: &metadata_fields
+          - { name: uuid, label: UUID, widget: uuid, read_only: true }
+          - name: date
+            label: Date
+            widget: datetime
+            output_utc: true
+          - {
+              name: published,
+              label: Published,
+              widget: boolean,
+              default: true,
+            }
+          - name: created
+            label: Created (Obsidian)
+            widget: datetime
+            required: false
+            output_utc: true
+          - { name: body, label: Body, widget: markdown }
+      - name: about
+        label: About
+        file: content/metadata/about.md
+        fields: *metadata_fields
+      - name: footer
+        label: Footer
+        file: content/metadata/footer.md
+        fields: *metadata_fields
+
+  - name: data
+    label: Site data
+    files:
+      - name: mf2
+        label: h-card
+        # Identity for the microformats2 markup and the {{…}} placeholders in Site text.
+        file: content/mf2.json
+        fields:
+          - { name: name, label: Full name, widget: string }
+          - { name: given_name, label: Given name, widget: string }
+          - { name: family_name, label: Family name, widget: string }
+          - { name: nickname, label: Nickname, widget: string }
+          - { name: email, label: Email, widget: string }
+          - { name: photo, label: Photo URL, widget: string }
+          - { name: url, label: Website URL, widget: string }
+          - { name: locality, label: Locality, widget: string }
+          - { name: country_name, label: Country, widget: string }
+          - { name: org, label: Organization, widget: string }
+          - { name: job_title, label: Job title, widget: string }
+          - name: role
+            label: Role
+            widget: string
+            hint: Lower case, used mid-sentence.
+          - { name: gender_identity, label: Gender identity, widget: string }
+      - name: links
+        label: Images
+        file: content/links.json
+        fields:
+          - { name: profilePicture, label: Profile picture URL, widget: string }
+          - {
+              name: favicon,
+              label: Favicon URL,
+              widget: string,
+              hint: Also used as the RSS feed image.,
+            }
+      - name: socialmedia
+        label: Social media
+        file: content/socialmedia.json
+        fields:
+          - name: sites
+            label: Sites
+            label_singular: Site
+            widget: list
+            root: true
+            summary: "{{site}}"
+            fields:
+              - { name: site, label: Name, widget: string }
+              - { name: handle, label: Handle, widget: string, required: false }
+              - { name: link, label: Link, widget: string }
+              - name: icon
+                label: Icon
+                widget: list
+                hint: >-
+                  Font Awesome prefix and name, e.g. "fab, github". Only icons
+                  registered in src/lib/fa.js show up.
+              - name: type
+                label: Shown on
+                widget: select
+                multiple: true
+                options:
+                  - { label: Contact page, value: contact }
+                  - { label: Follow page, value: follow }
