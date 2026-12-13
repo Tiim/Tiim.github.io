@@ -50,7 +50,9 @@ collections:
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     preview_path: "/blog/{{slug}}"
     summary: "{{date | date('YYYY-MM-DD')}} · {{title}}{{published | ternary('', ' (draft)')}}"
-    sortable_fields: [date, title]
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
     view_filters:
       - { label: Drafts, field: published, pattern: false }
       - { label: Published, field: published, pattern: true }
@@ -136,7 +138,9 @@ collections:
     create: true
     slug: "{{slug}}"
     preview_path: "/projects/{{slug}}"
-    sortable_fields: [date, title]
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
     fields:
       - name: uuid
         label: UUID
@@ -272,7 +276,9 @@ collections:
     slug: "{{uuid_shorter}}"
     preview_path: "/mf2/{{dirname}}/{{filename}}"
     summary: "{{date | date('YYYY-MM-DD')}} · {{filename}} {{title}}"
-    sortable_fields: [date, title]
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
     fields:
       - name: title
         label: Title
