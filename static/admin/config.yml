@@ -78,9 +78,10 @@ collections:
         }
       - {
           name: cover_image_txt,
-          label: Cover image alt text,
+          label: Cover image caption,
           widget: string,
           required: false,
+          hint: Shown below the cover image.,
         }
       - name: modified
         label: Last modified
@@ -147,6 +148,13 @@ collections:
           widget: image,
           required: false,
         }
+      - {
+          name: cover_image_txt,
+          label: Cover image caption,
+          widget: string,
+          required: false,
+          hint: Shown below the cover image.,
+        }
       - name: modified
         label: Last modified
         widget: datetime
@@ -178,6 +186,13 @@ collections:
           label: Cover image,
           widget: image,
           required: false,
+        }
+      - {
+          name: cover_image_txt,
+          label: Cover image caption,
+          widget: string,
+          required: false,
+          hint: Shown below the cover image.,
         }
       - name: modified
         label: Last modified
