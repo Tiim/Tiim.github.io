@@ -1,16 +1,16 @@
 ---
 uuid: b2e59996-980b-41d0-92d1-ab61a80c97da
-title: Recording and Playing CLI Sessions for Presentations (Hackertyper Style)
+title: Recording and Playing Terminal Sessions for Presentations (Hackertyper Style)
 description: Presenting in the terminal can go wrong quickly. In this blog post I show how to record the terminal and later play it back, while making it look like a live terminal session.
-date: 2026-12-13T20:10:00Z
-published: false
+date: 2026-12-13T20:12:00Z
+published: true
 content_tags:
   - asciinema
   - terminal
   - claude
 cover_image: /assets/claude-code-rec.png
 cover_image_txt: A terminal showing a playback of a Claude Code session (AI Generated using Nano Banana)
-modified: 2026-12-13T21:10:37
+modified: 2026-12-13T21:12:34
 created: 2026-11-27T12:29:00Z
 ---
 
