@@ -1,6 +1,5 @@
 <script>
   import SocialMedia from "$lib/SocialMedia.svelte";
-  import remoteImages from "$content/links.json";
   import PostCardList from "$lib/PostCardList.svelte";
 
   export let data;
@@ -23,7 +22,7 @@
           <img
             class="profile-picture u-photo"
             alt="Tiim's Profile"
-            src={remoteImages.profilePicture}
+            src={data.mf2.photo}
           />
         </figure>
       </div>

@@ -417,7 +417,10 @@ collections:
           - { name: family_name, label: Family name, widget: string }
           - { name: nickname, label: Nickname, widget: string }
           - { name: email, label: Email, widget: string }
-          - { name: photo, label: Photo URL, widget: string }
+          - name: photo
+            label: Photo URL
+            widget: string
+            hint: Shown on the homepage and in the author box on every post.
           - { name: url, label: Website URL, widget: string }
           - { name: locality, label: Locality, widget: string }
           - { name: country_name, label: Country, widget: string }
@@ -432,7 +435,6 @@ collections:
         label: Images
         file: content/links.json
         fields:
-          - { name: profilePicture, label: Profile picture URL, widget: string }
           - {
               name: favicon,
               label: Favicon URL,
