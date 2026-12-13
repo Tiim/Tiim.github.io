@@ -55,70 +55,77 @@ collections:
       - { label: Drafts, field: published, pattern: false }
       - { label: Published, field: published, pattern: true }
     fields:
-      - { name: uuid, label: UUID, widget: uuid, read_only: true }
-      - { name: title, label: Title, widget: string }
-      - {
-          name: description,
-          label: Description,
-          widget: text,
-          hint: "One or two sentences, shown in lists and previews.",
-        }
+      - name: uuid
+        label: UUID
+        widget: uuid
+        read_only: true
+        hint: "Stable ID for this entry. Generated automatically, don't change it."
+      - name: title
+        label: Title
+        widget: string
+        hint: "Shown as the page heading, in lists and in the browser tab."
+      - name: description
+        label: Description
+        widget: text
+        hint: "One or two sentences, shown in lists and link previews."
       - name: date
         label: Date
         widget: datetime
         default: "{{now}}"
         output_utc: true
-        hint: Publication date and time.
-      - { name: published, label: Published, widget: boolean, default: false }
+        hint: "Publication date and time."
+      - name: published
+        label: Published
+        widget: boolean
+        default: false
+        hint: "Off = draft: hidden on the live site, visible only in the dev server."
       - name: content_tags
         label: Tags
         widget: list
         required: false
-        hint: Comma separated.
-      - {
-          name: cover_image,
-          label: Cover image,
-          widget: image,
-          required: false,
-        }
-      - {
-          name: cover_image_txt,
-          label: Cover image alt text,
-          widget: string,
-          required: false,
-        }
+        hint: "One tag per item. Tags are lowercased and turned into URL slugs, e.g. /tags/obsidian."
+      - name: cover_image
+        label: Cover image
+        widget: image
+        required: false
+        hint: "Shown at the top of the page and used as the social preview image."
+      - name: cover_image_txt
+        label: Cover image caption
+        widget: string
+        required: false
+        hint: "Shown below the cover image."
       - name: modified
         label: Last modified
         widget: datetime
         auto_now: [update]
         required: false
+        hint: "Set automatically when you save."
       # Kept so editing an older post doesn't drop them.
-      - {
-          name: created,
-          label: Created (Obsidian),
-          widget: datetime,
-          required: false,
-          output_utc: true,
-        }
-      - {
-          name: aliases,
-          label: Aliases (Obsidian),
-          widget: list,
-          required: false,
-        }
-      - {
-          name: syndication,
-          label: Syndication URLs,
-          widget: list,
-          required: false,
-        }
-      - {
-          name: cover_caption,
-          label: Cover caption (deprecated),
-          widget: string,
-          required: false,
-        }
-      - { name: body, label: Body, widget: markdown }
+      - name: created
+        label: Created (Obsidian)
+        widget: datetime
+        required: false
+        output_utc: true
+        hint: "Creation time imported from Obsidian. Not used by the site; kept so it isn't lost on save."
+      - name: aliases
+        label: Aliases (Obsidian)
+        widget: list
+        required: false
+        hint: "Obsidian note aliases. Not used by the site; kept so they aren't lost on save."
+      - name: syndication
+        label: Syndication URLs
+        widget: list
+        required: false
+        hint: "Full URLs of copies of this post elsewhere, e.g. on Mastodon. Listed at the end of the post."
+      - name: cover_caption
+        label: Cover caption (deprecated)
+        widget: string
+        required: false
+        hint: "Not shown on the site. Use Cover image caption instead."
+      - name: body
+        label: Body
+        widget: markdown
+        hint: "Markdown. Text between %% marks is a hidden comment; [[wikilinks]] show as plain text."
 
   - name: projects
     label: Projects
@@ -131,33 +138,62 @@ collections:
     preview_path: "/projects/{{slug}}"
     sortable_fields: [date, title]
     fields:
-      - { name: uuid, label: UUID, widget: uuid, read_only: true }
-      - { name: title, label: Title, widget: string }
-      - { name: section, label: Section, widget: hidden, default: Projects }
+      - name: uuid
+        label: UUID
+        widget: uuid
+        read_only: true
+        hint: "Stable ID for this entry. Generated automatically, don't change it."
+      - name: title
+        label: Title
+        widget: string
+        hint: "Shown as the page heading, in lists and in the browser tab."
+      - name: section
+        label: Section
+        widget: select
+        options: [Projects, Apps]
+        default: Projects
+        hint: "Heading the project is listed under on the /projects page."
       - name: date
         label: Date
         widget: datetime
         default: "{{now}}"
         output_utc: true
-      - { name: published, label: Published, widget: boolean, default: false }
-      - { name: content_tags, label: Tags, widget: list, required: false }
+        hint: "Shown on the project page and used for sorting."
+      - name: published
+        label: Published
+        widget: boolean
+        default: false
+        hint: "Off = draft: hidden on the live site, visible only in the dev server."
+      - name: content_tags
+        label: Tags
+        widget: list
+        required: false
+        hint: "One tag per item. Tags are lowercased and turned into URL slugs, e.g. /tags/obsidian."
       - name: links
         label: Links
         widget: list
         required: false
-        hint: "Markdown links, e.g. [Website](https://example.com)"
-      - {
-          name: cover_image,
-          label: Cover image,
-          widget: image,
-          required: false,
-        }
+        hint: "Markdown links, one per item, e.g. [Website](https://example.com). Shown at the top of the page."
+      - name: cover_image
+        label: Cover image
+        widget: image
+        required: false
+        hint: "Shown at the top of the page and used as the social preview image."
+      - name: cover_image_txt
+        label: Cover image caption
+        widget: string
+        required: false
+        hint: "Shown below the cover image."
       - name: modified
         label: Last modified
         widget: datetime
         auto_now: [update]
         required: false
-      - { name: body, label: Body, widget: markdown }
+        hint: "Set automatically when you save."
+      - name: body
+        label: Body
+        widget: markdown
+        hint: "Markdown. Text between %% marks is a hidden comment; [[wikilinks]] show as plain text."
 
   - name: pages
     label: Pages
@@ -169,34 +205,58 @@ collections:
     slug: "{{slug}}"
     preview_path: "/pages/{{slug}}"
     fields:
-      - { name: uuid, label: UUID, widget: uuid, read_only: true }
-      - { name: title, label: Title, widget: string }
-      - { name: description, label: Description, widget: text, required: false }
+      - name: uuid
+        label: UUID
+        widget: uuid
+        read_only: true
+        hint: "Stable ID for this entry. Generated automatically, don't change it."
+      - name: title
+        label: Title
+        widget: string
+        hint: "Shown as the page heading, in lists and in the browser tab."
+      - name: description
+        label: Description
+        widget: text
+        required: false
+        hint: "Optional. One or two sentences, shown in link previews."
       - name: date
         label: Date
         widget: datetime
         default: "{{now}}"
         output_utc: true
-      - { name: published, label: Published, widget: boolean, default: false }
-      - {
-          name: cover_image,
-          label: Cover image,
-          widget: image,
-          required: false,
-        }
+        hint: "Publication date and time."
+      - name: published
+        label: Published
+        widget: boolean
+        default: false
+        hint: "Off = draft: hidden on the live site, visible only in the dev server."
+      - name: cover_image
+        label: Cover image
+        widget: image
+        required: false
+        hint: "Shown at the top of the page and used as the social preview image."
+      - name: cover_image_txt
+        label: Cover image caption
+        widget: string
+        required: false
+        hint: "Shown below the cover image."
       - name: modified
         label: Last modified
         widget: datetime
         auto_now: [update]
         required: false
-      - {
-          name: created,
-          label: Created (Obsidian),
-          widget: datetime,
-          required: false,
-          output_utc: true,
-        }
-      - { name: body, label: Body, widget: markdown }
+        hint: "Set automatically when you save."
+      # Kept so editing an older page doesn't drop it.
+      - name: created
+        label: Created (Obsidian)
+        widget: datetime
+        required: false
+        output_utc: true
+        hint: "Creation time imported from Obsidian. Not used by the site; kept so it isn't lost on save."
+      - name: body
+        label: Body
+        widget: markdown
+        hint: "Markdown. Text between %% marks is a hidden comment; [[wikilinks]] show as plain text."
 
   - name: notes
     label: Notes (mf2)
