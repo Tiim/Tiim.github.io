@@ -10,18 +10,15 @@ content_tags:
   - claude
 cover_image: /assets/claude-code-rec.png
 cover_image_txt: A terminal showing a playback of a claude-code session (AI Generated using Nano Banana)
-modified: 2026-12-11T15:46:46
+modified: 2026-12-13T20:37:12
 created: 2026-11-27T12:29:00Z
-aliases: []
-syndication: []
-cover_caption: ''
 ---
 
 ## Background
 
-Recently I got the opportunity at work to present Claude Code to an audience of over 150 people during a 10 minute demo. My plan was to show the development of a small-ish feature, from a Jira ticket, to the planning stage, to the finished feature.
+Recently I got the opportunity at work to present Claude Code to an audience of over 150 people during a 10 minute demo. My plan was to show the development of a small-ish feature, from a Jira ticket, through the planning stage, to the finished feature.
 
-I could have presented the demo, but a lot of things can go wrong:
+I could have presented the demo live, but a lot of things could have gone wrong:
 
 - The wifi is too unreliable ([WiFi At Conferences Problem](https://www.joelonsoftware.com/2009/10/08/the-wifi-at-conferences-problem/))
 - Claude "decides" to implement the feature differently than during the test run
@@ -39,7 +36,7 @@ So I somehow needed a solution that behaved like a recording. Everything should 
 
 I had previously encountered [asciinema](https://asciinema.org/). It is a CLI tool, that allows you to record any terminal session and later play it back in the terminal or in a web based viewer.
 
-Asciinema records to a file in the [asciicast v3](https://docs.asciinema.org/manual/asciicast/v3/) format.
+In contrast to a screen capture, asciinema records to a text file in the [asciicast v3](https://docs.asciinema.org/manual/asciicast/v3/) format.
 Asciicast v3 is a file format based on [JSONLines](https://jsonlines.org/), so a newline separated list of JSON objects.
 
 An asciicast file captured with `asciinema record --capture-input output.cast` might look something like this:
@@ -58,7 +55,7 @@ The exact structure of the asciicast format is not important, but you can see th
 
 When playing an acsiicast file back, asciinema basically pipes the content of all "o" (output) elements, to the standard out. The "i" (input) elements are ignored.
 
-We can however use the input element to give the feeling of the user typing, by pausing on every input element and waiting any keystroke before continuing.
+We can however use the input elements to give the feeling of the user typing, by pausing on every input element and waiting any keystroke before continuing.
 
 ## Hackertyper
 
