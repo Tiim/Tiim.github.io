@@ -16,6 +16,7 @@ const config = {
         "/blog",
         "/blog/rss.xml",
         "/full-rss.xml",
+        "/webmention-manifest.json",
         "/tags",
         "/mf2",
       ],
