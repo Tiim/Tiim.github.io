@@ -1,0 +1,606 @@
+{
+  "version": 1,
+  "site": "https://tiim.ch",
+  "generated": "2026-12-14T12:56:33.309Z",
+  "posts": [
+    {
+      "url": "https://tiim.ch/blog/2019-05-vue-on-github-pages",
+      "type": "article",
+      "published": "2019-05-04T00:00:00.000Z",
+      "updated": "2019-05-04T00:00:00.000Z",
+      "hash": "dc26cf6b053e45653155b7e379f76042144362642ef86403d23c16dcbfe61af6",
+      "targets": [
+        "https://blog.usmanity.com/serving-vue-js-apps-on-github-pages/",
+        "https://github.com/Tiim/Tiim.github.io",
+        "https://tiimb.work/",
+        "https://vuejs.org/v2/guide/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2019-07-sql-optional-filters-coalesce",
+      "type": "article",
+      "published": "2019-07-11T00:00:00.000Z",
+      "updated": "2019-07-11T00:00:00.000Z",
+      "hash": "8dc5532d56f2b33abbfdc8884ffa10e6a32c8dce9438c7de4b131c75620d623d",
+      "targets": [
+        "https://twitter.com/TiimB"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2021-01-git-operations-as-planning-problems",
+      "type": "article",
+      "published": "2021-01-20T00:00:00.000Z",
+      "updated": "2023-09-18T11:41:51.000Z",
+      "hash": "ebcedec1aeedab5fab926db353c0da8402cc9c323a2f4f0400ed51ac5415d363",
+      "targets": [
+        "https://tiim.ch/assets/2021-01-20-Thesis.pdf"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2022-02-phone-audio-to-pc",
+      "type": "article",
+      "published": "2022-02-12T00:00:00.000Z",
+      "updated": "2022-02-12T00:00:00.000Z",
+      "hash": "09fbe271092fae3093eae7fecbab8c3530e9e0473795cfc07616f34c4b0ccb58",
+      "targets": [
+        "https://www.microsoft.com/de-de/p/bluetooth-audio-receiver/9n9wclwdqs5j"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2022-03-ssh-windows-wsl",
+      "type": "article",
+      "published": "2022-03-02T00:00:00.000Z",
+      "updated": "2022-03-02T00:00:00.000Z",
+      "hash": "45ea8542ff8867d3021a3f871c23b67ecc6ede33522cebfa07d0207ff8fc92d5",
+      "targets": [
+        "https://docs.microsoft.com/en-us/windows-server/administration/openssh/openssh_install_firstuse",
+        "https://faun.pub/how-to-setup-ssh-connection-on-ubuntu-windows-subsystem-for-linux-2b36afb943dc",
+        "https://gist.github.com/dentechy/de2be62b55cfd234681921d5a8b6be11",
+        "https://medium.com/@thinkbynumbers/automatically-start-wsl-ssh-and-various-services-on-windows-845dfda89690",
+        "https://superuser.com/questions/1112007/how-to-run-ubuntu-service-on-windows-at-startup"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2022-06-use-rss",
+      "type": "article",
+      "published": "2022-06-05T00:00:00.000Z",
+      "updated": "2022-06-05T00:00:00.000Z",
+      "hash": "598c93f678c9f70e6d9cddbce3d18232edaf13c2f7df8f754f3298e474ec7377",
+      "targets": [
+        "http://fetchrss.com/",
+        "https://bazqux.com/",
+        "https://feedbin.com/",
+        "https://feeder.co/",
+        "https://feedly.com/",
+        "https://feedreader.com/",
+        "https://freshrss.org/",
+        "https://kill-the-newsletter.com/",
+        "https://netnewswire.com/",
+        "https://newsblur.com/",
+        "https://nodetics.com/feedbro/",
+        "https://ravenreader.app/",
+        "https://theoldreader.com/",
+        "https://thunderbird.net/",
+        "https://tiim.ch/blog/rss.xml",
+        "https://vivaldi.com/",
+        "https://www.commafeed.com/",
+        "https://www.feedspot.com/",
+        "https://www.inoreader.com/pricing"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2022-07-12-first-go-project-commenting-api",
+      "type": "article",
+      "published": "2022-07-12T00:00:00.000Z",
+      "updated": "2022-11-23T21:42:29.000Z",
+      "hash": "24d30b31a78961ccc7387da6ea7f01d48e16295b871e2cb3095b968cf0a9cc59",
+      "targets": [
+        "https://averagelinuxuser.com/static-website-commenting/",
+        "https://github.com/Tiim/IndieGo",
+        "https://github.com/Tiim/IndieGo/blob/master/event/handler.go",
+        "https://github.com/Tiim/IndieGo/blob/master/main.go#L52",
+        "https://github.com/Tiim/IndieGo/blob/master/model/store.go",
+        "https://pages.github.com/",
+        "https://twitter.com/TiimB"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2022-09-27-sveltekit-ssr-with-urql",
+      "type": "article",
+      "published": "2022-09-26T00:00:00.000Z",
+      "updated": "2022-09-26T00:00:00.000Z",
+      "hash": "fa9106dfb727669fd87e15bf83ba08b3c4b6d88f344bf044ed2e5e0884654bdd",
+      "targets": [
+        "https://formidable.com/open-source/urql/docs/api/svelte/",
+        "https://gist.github.com/Tiim/1adeb4d74ce7ae09d0d0aa4176a6195d",
+        "https://github.com/FormidableLabs/urql/discussions/2703",
+        "https://kit.svelte.dev/docs/load",
+        "https://kit.svelte.dev/docs/load#input-methods-fetch",
+        "https://towardsdev.com/server-side-rendering-srr-in-javascript-a1b7298f0d04",
+        "https://twitter.com/TiimB"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2022-12-indiewebifying-my-website-part-1",
+      "type": "article",
+      "published": "2022-11-12T10:55:14.000Z",
+      "updated": "2022-12-03T20:56:54.000Z",
+      "hash": "5396d6766f88e23f652c97eefec54360b30204de037d52204e1c3c2eeebc4616",
+      "targets": [
+        "http://microformats.org/wiki/h-entry",
+        "https://github.com/Tiim/IndieGo",
+        "https://github.com/go-co-op/gocron",
+        "https://github.com/mmcdole/gofeed",
+        "https://indieweb.org/why",
+        "https://news.indieweb.org/en",
+        "https://tiim.ch/blog/2022-07-12-first-go-project-commenting-api",
+        "https://tiim.ch/full-rss.xml",
+        "https://tiim.ch/mf2",
+        "https://webmention.rocks/",
+        "https://willnorris.com/go/webmention",
+        "https://www.jvt.me/posts/2019/08/21/rsvp-from-your-website/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2022-12-storj-cloudflare-image-hosting",
+      "type": "article",
+      "published": "2022-12-03T13:37:33.000Z",
+      "updated": "2022-12-03T13:37:33.000Z",
+      "hash": "cc58cc893898e9c9ec2cf94f1aaa442d97ff73ad70317e076ffa1cd35a358485",
+      "targets": [
+        "https://docs.storj.io/dcs/downloads/download-uplink-cli",
+        "https://docs.storj.io/dcs/getting-started/quickstart-uplink-cli/uploading-your-first-object",
+        "https://docs.storj.io/dcs/getting-started/quickstart-uplink-cli/uploading-your-first-object/set-up-uplink-cli",
+        "https://imgur.com/tos",
+        "https://storj.io/",
+        "https://tiim.ch/blog/2022-12-indiewebifying-my-website-part-1"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2023-01-15-weechat-docker",
+      "type": "article",
+      "published": "2023-01-15T00:00:00.000Z",
+      "updated": "2023-01-18T11:34:27.000Z",
+      "hash": "1cf74a2814f0647e466f22f1676880f7cc074ba9aba339bbb3d3f994e587a637",
+      "targets": [
+        "https://docs.docker.com/engine/reference/commandline/attach/#description",
+        "https://en.wikipedia.org/wiki/Text-based_user_interface",
+        "https://github.com/weechat/weechat-container",
+        "https://hexchat.github.io/",
+        "https://hub.docker.com/r/weechat/weechat",
+        "https://tiim.ch/blog/rss.xml",
+        "https://tiim.ch/contact",
+        "https://tiim.ch/follow",
+        "https://weechat.org/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2023-01-24-no-such-file-or-directory-cgo",
+      "type": "article",
+      "published": "2023-01-24T00:00:00.000Z",
+      "updated": "2023-01-24T00:00:00.000Z",
+      "hash": "a951c6ee78bcca23750c334c9d10992fe7085fd63b0008d4bc0d443af38ff501",
+      "targets": [
+        "https://github.com/Tiim/IndieGo/commit/63968814de7e39f295386bf398b583aa8bf0411c"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2023-03-21-anyconnect-wsl2",
+      "type": "article",
+      "published": "2023-03-15T15:22:04.511Z",
+      "updated": "2023-03-15T15:22:04.511Z",
+      "hash": "cd4f8e116094f21643eba3576a441a4ade8d36dce4613911188110e329fbe23b",
+      "targets": [
+        "https://learn.microsoft.com/en-us/windows-server/networking/technologies/network-subsystem/net-sub-interface-metric"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2023-03-28-weechat-notification-ntfy",
+      "type": "article",
+      "published": "2023-03-28T10:05:19.000Z",
+      "updated": "2023-03-28T10:05:19.000Z",
+      "hash": "3cf8c4b1d6e6406ed0d4c15cee82db2e0c580925f0755c81ba8f1abee476ba1b",
+      "targets": [
+        "https://github.com/lucas-bortoli/ntfysh-windows",
+        "https://ntfy.sh/",
+        "https://tiim.ch/blog/2023-01-15-weechat-docker",
+        "https://weechat.org/files/doc/devel/weechat_user.en.html#trigger_regex",
+        "https://weechat.org/files/doc/stable/weechat_user.en.html#trigger"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2023-05-06-pdr-with-seed-heuristics",
+      "type": "article",
+      "published": "2023-05-06T11:15:53.000Z",
+      "updated": "2023-09-18T13:32:00.000Z",
+      "hash": "b9e19d265f542f5a5d3731fc1b8f6abfe4beb7d8a6482bbef1b0721526a3b680",
+      "targets": [
+        "https://www.researchgate.net/publication/373994137_Automated_Planning_using_Property-Directed_Reachability_with_Seed_Heuristics"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2023-06-16-forums",
+      "type": "article",
+      "published": "2023-06-16T18:56:56.000Z",
+      "updated": "2023-06-16T18:56:56.000Z",
+      "hash": "d56ae10c3678eebc8a8d0920109909f61757dbee7d40abc7c5b00f31949439e3",
+      "targets": [
+        "https://community.nodebb.org/topic/17117/what-s-next-after-v3/18",
+        "https://tiim.ch/",
+        "https://web.archive.org/web/20121005080807/http://de.autohotkey.com/forum/",
+        "https://www.autohotkey.com/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/blog/2023-09-20-ansible-absolute-path",
+      "type": "article",
+      "published": "2023-09-20T21:39:13.000Z",
+      "updated": "2023-09-20T21:39:13.000Z",
+      "hash": "431fdc36ffef562d5da88e65d4aaebcdc5991d5f0056a615a378589b9ce6fdf8",
+      "targets": []
+    },
+    {
+      "url": "https://tiim.ch/blog/2023-12-03-my-selfhosting-setup",
+      "type": "article",
+      "published": "2023-12-04T08:00:00.000Z",
+      "updated": "2023-12-04T08:00:00.000Z",
+      "hash": "3df3fcd23c53aa6cacce1b73f4928c877b0ec6893d450efdcad2cb0f265a823d",
+      "targets": []
+    },
+    {
+      "url": "https://tiim.ch/blog/2026-04-12-letting-claude-improve-my-notes",
+      "type": "article",
+      "published": "2026-04-12T12:00:00.000Z",
+      "updated": "2026-04-12T12:00:00.000Z",
+      "hash": "580a2dc3d8b03f73576e4a72c5ef66c4ac37c031602956fde25ac985ba734955",
+      "targets": []
+    },
+    {
+      "url": "https://tiim.ch/blog/2026-11-27-recording-and-playing-cli-sessions-for-presentations",
+      "type": "article",
+      "published": "2026-12-13T20:12:00.000Z",
+      "updated": "2026-12-14T13:56:02.000Z",
+      "hash": "6762341b8530d6d54d0df058e38880601cefecccea153553fd7161afa85e4f05",
+      "targets": [
+        "https://asciinema.org/",
+        "https://docs.asciinema.org/manual/asciicast/v3/",
+        "https://docs.asciinema.org/manual/cli/markers/",
+        "https://github.com/Tiim/asciinema-hackertyper",
+        "https://hackertyper.net/",
+        "https://jsonlines.org/",
+        "https://www.joelonsoftware.com/2009/10/08/the-wifi-at-conferences-problem/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/mf2/2022/11/mji1md",
+      "type": "like",
+      "published": "2022-11-22T10:28:00.000Z",
+      "updated": "2022-11-22T10:28:00.000Z",
+      "hash": "74bc2ff2e810e65f5632d02474eec0b70e7f38feedea0c8427e1013be574d610",
+      "targets": [
+        "https://www.zylstra.org/blog/2022/11/everyones-so-nice-around-here-best-before-see-back/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/mf2/2022/11/mjqymd",
+      "type": "like",
+      "published": "2022-11-21T14:25:00.000Z",
+      "updated": "2022-11-21T14:25:00.000Z",
+      "hash": "0a2fd795d68b54cf28fdffd363e55ae07e66d40922721a4939f6b0c2fa49c255",
+      "targets": [
+        "https://andregarzia.com/2022/03/adding-micropub-support.html"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/mf2/2022/11/ntc1nd",
+      "type": "like",
+      "published": "2022-11-30T06:35:00.000Z",
+      "updated": "2022-11-30T06:35:00.000Z",
+      "hash": "770cb9024c97b7185b6f88e7b2cc5c793c998c4b0ebdf178998533e916dc9e60",
+      "targets": [
+        "https://werd.io/2022/the-fediverse-and-the-indieweb"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/mf2/2022/11/ntuwnd",
+      "type": "note",
+      "published": "2022-11-21T13:55:00.000Z",
+      "updated": "2022-11-21T13:55:00.000Z",
+      "hash": "3456d9086245e53b1416e6dd6ed6d78b0e3eb5350b6e3bbfd5f40ebef921aaa0",
+      "targets": []
+    },
+    {
+      "url": "https://tiim.ch/mf2/2022/12/mte4nd",
+      "type": "like",
+      "published": "2022-12-04T13:08:00.000Z",
+      "updated": "2022-12-04T13:08:00.000Z",
+      "hash": "5d329147710df2c74bc34ea00e564679886419c49f4ec1b21892fa95d51f7e25",
+      "targets": [
+        "https://sourcegraph.com/notebooks/Tm90ZWJvb2s6MTM2Nw=="
+      ]
+    },
+    {
+      "url": "https://tiim.ch/mf2/2022/12/ota4mt",
+      "type": "note",
+      "published": "2022-12-09T10:50:00.000Z",
+      "updated": "2022-12-09T10:50:00.000Z",
+      "hash": "4e5f7acb17966419868e8f01a2a5ed5024d9c1adda5eac5ae01be1c64e573bdf",
+      "targets": []
+    },
+    {
+      "url": "https://tiim.ch/mf2/2022/12/otewmj",
+      "type": "like",
+      "published": "2022-12-01T08:24:00.000Z",
+      "updated": "2022-12-01T08:24:00.000Z",
+      "hash": "01632050c647b593cdd47792b2250a0651230ae63a1dcd03f99cfcfbc1e15fd4",
+      "targets": [
+        "https://escapingtech.com/tech/opinions/i-was-wrong-about-mastodon-moderation.html"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/mf2/2023/07/mteymz",
+      "type": "reply",
+      "published": "2023-07-02T17:58:00.000Z",
+      "updated": "2023-07-02T17:58:00.000Z",
+      "hash": "0c78c56d87139e68065f19c2e76f3d8238ad90364769efd061e8e5e08ea3f5bc",
+      "targets": [
+        "https://kevincox.ca/2023/06/27/decade-of-rss-via-email/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/mf2/2026/12/wmrcks",
+      "type": "note",
+      "published": "2026-12-14T12:00:00.000Z",
+      "updated": "2026-12-14T12:00:00.000Z",
+      "hash": "e3120040ab057673feffbbd20570482ad5b3d3353e0663a64494bffe88bf2caa",
+      "targets": [
+        "https://webmention.rocks/",
+        "https://webmention.rocks/delete/1",
+        "https://webmention.rocks/test/1",
+        "https://webmention.rocks/test/10",
+        "https://webmention.rocks/test/11",
+        "https://webmention.rocks/test/12",
+        "https://webmention.rocks/test/13",
+        "https://webmention.rocks/test/14",
+        "https://webmention.rocks/test/15",
+        "https://webmention.rocks/test/16",
+        "https://webmention.rocks/test/17",
+        "https://webmention.rocks/test/18",
+        "https://webmention.rocks/test/19",
+        "https://webmention.rocks/test/2",
+        "https://webmention.rocks/test/20",
+        "https://webmention.rocks/test/21",
+        "https://webmention.rocks/test/22",
+        "https://webmention.rocks/test/23/page",
+        "https://webmention.rocks/test/3",
+        "https://webmention.rocks/test/4",
+        "https://webmention.rocks/test/5",
+        "https://webmention.rocks/test/6",
+        "https://webmention.rocks/test/7",
+        "https://webmention.rocks/test/8",
+        "https://webmention.rocks/test/9",
+        "https://webmention.rocks/update/1",
+        "https://webmention.rocks/update/2"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/pages/links",
+      "type": "article",
+      "published": "2023-07-31T19:06:29.000Z",
+      "updated": "2023-07-31T19:06:29.000Z",
+      "hash": "8884cc18b269a7e22be6c39fe6e7c0936643939644950c7dcc712b16ec62a272",
+      "targets": [
+        "https://blogroll.org/",
+        "https://changelog.com/news",
+        "https://tiim.ch/contact",
+        "https://tiim.ch/uses",
+        "https://uses.tech/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/pages/uses",
+      "type": "article",
+      "published": "2022-03-26T00:00:00.000Z",
+      "updated": "2026-11-17T22:47:27.000Z",
+      "hash": "6004a3f0faa184c5c21cf52ee9afd425bd7a6350fc445af1e89462a6b1f4699c",
+      "targets": [
+        "https://blacksmithgu.github.io/obsidian-dataview/",
+        "https://doc.traefik.io/traefik/",
+        "https://docs.microsoft.com/en-us/windows/powertoys/fancyzones",
+        "https://evo.audio/products/audio-interfaces/evo-4/overview/",
+        "https://github.com/EdenEast/nightfox.nvim",
+        "https://github.com/denolehov/obsidian-git",
+        "https://github.com/microsoft/terminal",
+        "https://github.com/tonsky/FiraCode",
+        "https://hasura.io/",
+        "https://horizontheme.netlify.app/",
+        "https://htmx.org/",
+        "https://kit.svelte.dev/",
+        "https://marketplace.visualstudio.com/items?itemName=shaneyu.beyond-the-horizon-theme-vscode",
+        "https://neovim.io/",
+        "https://obsidian.md/",
+        "https://reactjs.org/",
+        "https://silentvoid13.github.io/Templater/",
+        "https://ultimatehackingkeyboard.com/",
+        "https://uses.tech/",
+        "https://vuejs.org/",
+        "https://wesbos.com/",
+        "https://www.docker.com/",
+        "https://www.mozilla.org/de/firefox/new/",
+        "https://www.tascam.eu/en/tm-80"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/3d-scanning-wiki",
+      "type": "article",
+      "published": "2022-03-05T20:21:10.000Z",
+      "updated": "2022-11-21T12:45:23.000Z",
+      "hash": "11071ac58f61df31061497ee73b199cd964c1d22265b1da0d4691f8f03e39417",
+      "targets": [
+        "https://3dscanning.wiki/",
+        "https://3dscanning.wiki/Lidar",
+        "https://3dscanning.wiki/Photogrammetry",
+        "https://github.com/3dscanningwiki"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/3d-scans",
+      "type": "article",
+      "published": "2022-03-05T20:21:10.000Z",
+      "updated": "2022-06-08T20:15:48.000Z",
+      "hash": "65372be6bde83f1a22733d6f69f06f065e657b7b48c162cddb233c8779ac09ad",
+      "targets": [
+        "https://www.blender.org/",
+        "https://www.capturingreality.com/",
+        "https://www.cgtrader.com/3d-models?author=tiim",
+        "https://www.cgtrader.com/tiim"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/aqualetics-coach",
+      "type": "article",
+      "published": "2022-03-05T20:21:10.000Z",
+      "updated": "2022-06-08T20:15:48.000Z",
+      "hash": "edffaca2e45f155e03d254b7eb347288271bd17774555f38c776609e1c78c3f5",
+      "targets": [
+        "https://aqualetics.ch/",
+        "https://aqualetics.ch/2019/09/15/schwimmcoach-applikation-innovation/",
+        "https://sundrbi.ch/coach-application/",
+        "https://www.swiss-aquatics.ch/sport-fuer-alle/kids-learn-to-swim/ausbildungssystem/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/indiego",
+      "type": "article",
+      "published": "2023-08-02T08:39:00.000Z",
+      "updated": "2023-08-02T08:39:00.000Z",
+      "hash": "8d59010f593dc95fe58ae1cb1cece605e0edda3949879e7844f9bbcf30a09a51",
+      "targets": [
+        "https://comments.tiim.ch/",
+        "https://github.com/Tiim/IndieGo",
+        "https://tiim.ch/blog/2022-07-12-first-go-project-commenting-api",
+        "https://tiim.ch/blog/2022-12-indiewebifying-my-website-part-1",
+        "https://tiim.ch/contact"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/lap-counter",
+      "type": "article",
+      "published": "2022-03-05T20:21:10.000Z",
+      "updated": "2022-06-08T20:15:48.000Z",
+      "hash": "468d885cb777831cdecd341d165c05893d3f2990c4450a1123d48c29f0be7354",
+      "targets": [
+        "https://codesandbox.io/s/laps-counter-8f0sb",
+        "https://tiim.ch/lap-counter-js/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/lenex-split-sheet",
+      "type": "article",
+      "published": "2022-03-05T20:21:10.000Z",
+      "updated": "2022-06-08T20:15:48.000Z",
+      "hash": "3009cfd1860865b5c87307e56a18cdb08fe0fc20df26d3676ba0b99ac12b1304",
+      "targets": [
+        "https://de.wikipedia.org/wiki/Lenex",
+        "https://tiim.ch/lenex-splits-sheet-creator/",
+        "https://www.npmjs.com/package/js-lenex"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/markdown-widget",
+      "type": "article",
+      "published": "2023-08-02T08:59:00.000Z",
+      "updated": "2023-08-02T08:59:00.000Z",
+      "hash": "e1a79ccb8487c701cbcecd230eea8199f96b82c338dbb3653efe8b1e24e3662b",
+      "targets": [
+        "https://f-droid.org/packages/ch.tiim.markdown_widget/",
+        "https://github.com/Tiim/Android-Markdown-Widget"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/md",
+      "type": "article",
+      "published": "2026-11-17T21:28:00.000Z",
+      "updated": "2026-11-17T21:28:00.000Z",
+      "hash": "2fb4f5f094e0e3c0ea57a98d9a4a73c1b7b4710473c85d7b2e11adaa57cf2215",
+      "targets": [
+        "https://github.com/Tiim/md"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/my-cheatsheets",
+      "type": "article",
+      "published": "2022-03-05T20:21:10.000Z",
+      "updated": "2022-06-08T20:15:48.000Z",
+      "hash": "a18f83a2f56e9d2750508c771d6386c85afdf05daf3c1501a9fd05270ae54cc6",
+      "targets": [
+        "https://github.com/Tiim/my-cheatsheets",
+        "https://tiim.ch/tags/obsidian"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/obsidian-fitbit-script",
+      "type": "article",
+      "published": "2022-04-27T20:40:15.000Z",
+      "updated": "2022-06-08T20:15:48.000Z",
+      "hash": "8921fe175c122da90f7456374ab26b36594ec0ab697a3df29cd100b537320367",
+      "targets": [
+        "https://github.com/Tiim/Fitbit-Obsidian-Templater-Script",
+        "https://obsidian.md/",
+        "https://silentvoid13.github.io/Templater/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/pomo",
+      "type": "article",
+      "published": "2023-08-03T11:03:00.000Z",
+      "updated": "2023-08-03T11:03:00.000Z",
+      "hash": "76113b638ed47b6cb2050d3d9fa0256ca7dbf057d045e682ab54920164d6468a",
+      "targets": [
+        "https://github.com/Tiim/pomo"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/scbirs-website",
+      "type": "article",
+      "published": "2022-03-05T20:21:10.000Z",
+      "updated": "2022-06-08T20:15:48.000Z",
+      "hash": "187fd106c5c5ef045f03a0717d9cfe47fb67580df8afce07c7189ec30af14743",
+      "targets": [
+        "https://scbirs.ch/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/shift-visualizer",
+      "type": "article",
+      "published": "2026-01-06T12:00:00.000Z",
+      "updated": "2026-01-06T12:00:00.000Z",
+      "hash": "409a13f97f4553662dfd51e5bed44356a7b278b8f97026966c3e35ba0a661d99",
+      "targets": [
+        "https://github.com/Tiim/shift-visualizer",
+        "https://tiim.ch/shift-visualizer/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/swim-times-manager",
+      "type": "article",
+      "published": "2025-12-01T20:53:34.000Z",
+      "updated": "2025-12-01T20:53:34.000Z",
+      "hash": "91cd98c14d31ec83a2bc4ae84d9017eb154bda099a13e6fe9020e154f3a142bf",
+      "targets": [
+        "https://github.com/Tiim/swim-times-manager",
+        "https://tiim.ch/swim-times-manager/"
+      ]
+    },
+    {
+      "url": "https://tiim.ch/projects/teamkit",
+      "type": "article",
+      "published": "2022-11-27T09:19:08.000Z",
+      "updated": "2026-11-17T22:43:51.000Z",
+      "hash": "fca6d4c15f72a5a552cbf71292edbc65443191b0d49d8329d6d54f146a6c48cb",
+      "targets": [
+        "https://teamkit.cc/"
+      ]
+    }
+  ]
+}
