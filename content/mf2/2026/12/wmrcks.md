@@ -7,7 +7,7 @@ content_tags:
 ---
 
 This note is a test of my Webmention sending implementation against the [webmention.rocks](https://webmention.rocks/) test suite.
-The Webmentions are sent by my own backend, written in Go: [github.com/Tiim/backend](https://github.com/Tiim/backend) (no external Webmention library).
+The Webmentions are sent by my own backend, written in Go, without an external Webmention library.
 
 Discovery tests:
 [Test 1](https://webmention.rocks/test/1),
