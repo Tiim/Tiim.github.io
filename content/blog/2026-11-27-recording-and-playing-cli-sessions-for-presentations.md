@@ -10,7 +10,7 @@ content_tags:
   - claude
 cover_image: /assets/claude-code-rec.png
 cover_image_txt: A terminal showing a playback of a Claude Code session (AI Generated using Nano Banana)
-modified: 2026-12-13T21:12:34
+modified: 2026-12-14T13:56:02
 created: 2026-11-27T12:29:00Z
 ---
 
@@ -69,4 +69,4 @@ While practicing for my demo, I also added some utility features like jumping to
 
 I successfully used the script to present my recorded Claude Code demo without any hiccups.
 
-If you ever give a terminal-heavy demo, give asciinema and [asciinema-hackertyper\](https://github.com/Tiim/asciinema-hackertyper) a try.
+If you ever give a terminal-heavy demo, give asciinema and [asciinema-hackertyper](https://github.com/Tiim/asciinema-hackertyper) a try.
