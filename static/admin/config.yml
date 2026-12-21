@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@0.256.1/schema/sveltia-cms.json
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@0.273.1/schema/sveltia-cms.json
 #
 # Sveltia CMS at https://tiim.ch/admin. Saving an entry commits straight to
 # the `source` branch, which deploys the site; drafts stay hidden as long as
