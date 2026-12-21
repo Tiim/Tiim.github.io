@@ -47,12 +47,17 @@ export async function process(fileName) {
   const metadata = processed.data;
   const html = processed.toString("utf-8");
 
-  metadata.tags =
+  const tags =
     metadata.content_tags
       ?.map((tag) => tag.toLowerCase())
       .map((tag) => slugify(tag)) ?? [];
 
-  metadata.tags.sort();
+  // all short-form IndieWeb content is tagged automatically
+  if (fileName.startsWith("mf2/")) {
+    tags.push("indieweb", "mf2");
+  }
+
+  metadata.tags = [...new Set(tags)].sort();
 
   metadata.links = metadata.links?.map((link) => renderString(link));
 
