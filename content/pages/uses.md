@@ -4,7 +4,7 @@ title: /uses
 description: List of software and gear I use on a regular basis.
 date: 2022-03-26T00:00:00.000Z
 published: true
-cover_image: ''
+cover_image: ""
 modified: 2026-11-17T22:47:27
 created: 2022-03-25T23:28:00.000Z
 ---
@@ -24,9 +24,9 @@ This page lists most of the gear and tools I use on a daily basis. This page is 
 ### Note Taking
 
 - [Obsidian.md](https://obsidian.md/) is the first note taking tool I actually use on a regular basis. I really enjoy the flexibility of it, especially regarding the quickly growing plugin ecosystem. A few of my favourite plugins are in no particular order:
-    - [Obsidian Templater](https://silentvoid13.github.io/Templater/)
-    - [Obsidian Dataview](https://blacksmithgu.github.io/obsidian-dataview/)
-    - [Obsidian Git](https://github.com/denolehov/obsidian-git)
+  - [Obsidian Templater](https://silentvoid13.github.io/Templater/)
+  - [Obsidian Dataview](https://blacksmithgu.github.io/obsidian-dataview/)
+  - [Obsidian Git](https://github.com/denolehov/obsidian-git)
 
 ### Other Apps
 
@@ -55,6 +55,6 @@ This page lists most of the gear and tools I use on a daily basis. This page is 
 
 ### Multimedia Gear
 
-- I take pictures with my trusty **Panasonic Lumix G7**. I really love this camera, it is still very good for the price and even log lenses are not bulky at all. Check out some of my pictures on my Flickr. 
+- I take pictures with my trusty **Panasonic Lumix G7**. I really love this camera, it is still very good for the price and even log lenses are not bulky at all. Check out some of my pictures on my Flickr.
 
-***
+---

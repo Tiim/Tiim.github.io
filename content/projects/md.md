@@ -9,9 +9,9 @@ content_tags:
   - golang
   - cli
 links:
-  - '[Github](https://github.com/Tiim/md)'
-cover_image: ''
-modified: ''
+  - "[Github](https://github.com/Tiim/md)"
+cover_image: ""
+modified: ""
 ---
 
 A simple lightweight CLI to render Markdown in the browser.
