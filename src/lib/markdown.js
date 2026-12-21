@@ -63,7 +63,9 @@ export async function process(fileName) {
 
   if (fileName.startsWith("mf2/")) {
     metadata.published = true;
+    normalizeMf2(metadata);
     metadata.type = getPostType(metadata);
+    metadata.displayTitle = getDisplayTitle(metadata);
   } else {
     metadata.type = "article";
   }
@@ -91,9 +93,13 @@ export async function process(fileName) {
     metadata.cover_image = metadata.photos?.[0]?.url;
   }
 
+  // the rendered markdown body without the generated mf2 context markup
+  metadata.contentHtml = html;
+
   const mf2 = getMf2Markup(metadata, html);
   const mf2html = mf2.markup;
-  if (!metadata.description) {
+  // notes with their own content are best summarised by that content
+  if (!metadata.description && !(metadata.displayTitle && metadata.abstract)) {
     metadata.description = mf2.summary;
   }
   if (metadata.published || dev) {
@@ -189,8 +195,93 @@ function getPostType(metadata) {
     return "repost";
   } else if (metadata.like_of) {
     return "like";
-  } else if (metadata.photo?.url) {
+  } else if (metadata.photos?.length) {
     return "photo";
   }
   return "note";
+}
+
+/**
+ * Cleans up frontmatter of short-form posts, which is mostly written by micropub clients.
+ * @param {Record<string, any>} metadata
+ */
+function normalizeMf2(metadata) {
+  const props = metadata.raw_data?.items?.[0]?.properties ?? {};
+  delete metadata.raw_data;
+  const title = (metadata.title || metadata.name)?.trim();
+
+  for (const key of ["in_reply_to", "like_of", "repost_of"]) {
+    if (typeof metadata[key] === "string") {
+      metadata[key] = { url: metadata[key] };
+    }
+    if (metadata[key]?.url) {
+      metadata[key].host = hostname(metadata[key].url);
+    }
+  }
+
+  // Micropub clients store the title of a liked or reposted page as the name of the post.
+  const target = metadata.like_of || metadata.repost_of;
+  if (target && !metadata.in_reply_to && title) {
+    target.name = target.name || title;
+    delete metadata.title;
+  } else if (title) {
+    metadata.title = title;
+  }
+  delete metadata.name;
+
+  if (typeof metadata.syndication === "string") {
+    metadata.syndication = [metadata.syndication];
+  }
+
+  if (metadata.photos) {
+    const alts = props["mp-photo-alt"] ?? [];
+    metadata.photos = metadata.photos
+      .map((photo) => (typeof photo === "string" ? { url: photo } : photo))
+      .map((photo, i) => ({
+        ...photo,
+        alt: (photo.alt || alts[i] || "").trim(),
+      }));
+  }
+}
+
+/**
+ * A human readable title for posts that might not have one.
+ * @param {Record<string, any>} metadata
+ */
+function getDisplayTitle(metadata) {
+  if (metadata.title) return metadata.title;
+  const target = (t) => (t.name ? `"${t.name}"` : t.host || t.url);
+  if (metadata.rsvp) return `RSVP: ${metadata.rsvp}`;
+  if (metadata.in_reply_to) return `Reply to ${target(metadata.in_reply_to)}`;
+  if (metadata.repost_of) return `Shared ${target(metadata.repost_of)}`;
+  if (metadata.like_of) return `Liked ${target(metadata.like_of)}`;
+
+  const text = htmlToText(metadata.abstract ?? "");
+  if (text) {
+    return text.length > 60 ? text.slice(0, 57).trimEnd() + "…" : text;
+  }
+  return metadata.photos?.length ? "Photo" : "Note";
+}
+
+export function htmlToText(html) {
+  return html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) =>
+      String.fromCodePoint(parseInt(n, 16)),
+    )
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(parseInt(n, 10)))
+    .replace(/&quot;/g, '"')
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function hostname(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
 }

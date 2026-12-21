@@ -34,7 +34,7 @@ export async function GET() {
     }
 
     feed.addItem({
-      title: post.title,
+      title: post.title || post.displayTitle,
       id: `https://tiim.ch/${post.slug}`,
       link: `https://tiim.ch/${post.slug}`,
       description: post.description,
