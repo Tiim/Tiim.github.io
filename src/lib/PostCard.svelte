@@ -5,15 +5,16 @@
 
   let linksHtml = [];
   $: linksHtml = Array.isArray(post.links) ? post.links : undefined;
-  let links = [{ href: `/${post.slug}`, text: "Read More..." }];
+  $: title = post.title || post.displayTitle || "";
+  $: links = [{ href: `/${post.slug}`, text: "Read More..." }];
   let image;
   $: image = post.cover_image
-    ? { src: post.cover_image, alt: post.title }
+    ? { src: post.cover_image, alt: post.photos?.[0]?.alt || title }
     : undefined;
 </script>
 
 <Card
-  title={post.title || ""}
+  {title}
   {image}
   tags={post.tags}
   {links}

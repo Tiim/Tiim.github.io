@@ -36,6 +36,9 @@
   .author-info > :global(:first-child) {
     margin-top: 0;
   }
+  .author-avatar {
+    flex-shrink: 0;
+  }
   .author-avatar img {
     width: 7rem;
     height: auto;
