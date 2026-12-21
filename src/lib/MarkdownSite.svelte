@@ -20,7 +20,7 @@
       rsvp: "💌RSVP: ",
       reply: "🗨️Reply: ",
       repost: "🔁Share: ",
-      like: "👍Like: ",
+      like: "❤️Like: ",
       projects: "⚙️Project: ",
       note: "📔 ",
     }[site?.type] || "";

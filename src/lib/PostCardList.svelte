@@ -1,12 +1,17 @@
 <script>
   import PostCard from "$lib/PostCard.svelte";
+  import MicroPostCard from "$lib/MicroPostCard.svelte";
 
   export let posts = [];
 </script>
 
 <div class="proj-wrap">
   {#each posts as post}
-    <PostCard {post} />
+    {#if post.slug?.startsWith("mf2/")}
+      <MicroPostCard {post} />
+    {:else}
+      <PostCard {post} />
+    {/if}
   {/each}
 </div>
 

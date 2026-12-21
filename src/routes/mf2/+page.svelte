@@ -45,11 +45,6 @@
       </div>
       <h1 class="p-name">{mf2.name}'s notes</h1>
       <p class="handle">{handle}</p>
-      <p class="bio">
-        {mf2.job_title}, swimmer and swim coach. Short-form posts, replies, likes
-        and photos, published on my own site first via
-        <a href="https://indieweb.org/">IndieWeb</a> protocols.
-      </p>
       <p class="meta">
         <span>📍 {mf2.locality}, {mf2.country_name}</span>
         {#if since}<span>🗓️ Posting since {since}</span>{/if}
@@ -142,15 +137,11 @@
     font-size: 0.9rem;
     color: var(--muted);
   }
-  .bio {
-    margin: 0.75rem 0;
-    color: var(--font-color-muted);
-  }
   .meta {
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
-    margin: 0 0 0.75rem;
+    margin: 0.75rem 0;
     font-size: 0.85rem;
     color: var(--muted);
   }
