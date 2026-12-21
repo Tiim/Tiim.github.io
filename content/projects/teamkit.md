@@ -9,7 +9,7 @@ content_tags:
   - postgres
   - dev
 links:
-  - '[TeamKit](https://teamkit.cc)'
+  - "[TeamKit](https://teamkit.cc)"
 cover_image: https://teamkit.cc/ui/static/images/team-coach-mascot.svg
 modified: 2026-11-17T22:43:51
 ---

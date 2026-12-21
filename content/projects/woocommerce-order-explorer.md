@@ -10,9 +10,9 @@ content_tags:
   - woocommerce
   - dev
 links:
-  - '[Open Order Explorer](https://tiim.ch/woocommerce-order-explorer-js/)'
-  - '[Source Code](https://codesandbox.io/s/woo-commerce-order-explorer-js-vmu3h)'
-cover_image: ''
+  - "[Open Order Explorer](https://tiim.ch/woocommerce-order-explorer-js/)"
+  - "[Source Code](https://codesandbox.io/s/woo-commerce-order-explorer-js-vmu3h)"
+cover_image: ""
 modified: 2026-11-17T22:44:47
 ---
 
