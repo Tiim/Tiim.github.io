@@ -1,4 +1,5 @@
 <script>
+  import { onMount } from "svelte";
   import mf2 from "$content/mf2.json";
 
   /** A post from content/mf2 */
@@ -6,13 +7,13 @@
   /** Render as the main content of the page instead of as an entry in a feed */
   export let full = false;
 
-  const types = {
-    note: { icon: "📔", label: "Note" },
-    photo: { icon: "📷", label: "Photo" },
-    reply: { icon: "💬", label: "Reply" },
-    like: { icon: "👍", label: "Like" },
-    repost: { icon: "🔁", label: "Repost" },
-    rsvp: { icon: "💌", label: "RSVP" },
+  const handle = "@" + new URL(mf2.url).hostname;
+
+  const activity = {
+    like: { icon: "👍", verb: "liked" },
+    repost: { icon: "🔁", verb: "shared" },
+    reply: { icon: "💬", verb: "replied to" },
+    rsvp: { icon: "💌", verb: "RSVP'd" },
   };
 
   /** @param {string} url */
@@ -20,199 +21,283 @@
     return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   }
 
-  $: type = types[note.type] ?? types.note;
+  $: act = activity[note.type];
   $: contexts = [
-    note.in_reply_to && {
-      label: "In reply to",
-      cls: "u-in-reply-to",
-      ...note.in_reply_to,
-    },
-    note.repost_of && { label: "Shared", cls: "u-repost-of", ...note.repost_of },
-    note.like_of && { label: "Liked", cls: "u-like-of", ...note.like_of },
+    note.in_reply_to && { cls: "u-in-reply-to", ...note.in_reply_to },
+    note.repost_of && { cls: "u-repost-of", ...note.repost_of },
+    note.like_of && { cls: "u-like-of", ...note.like_of },
   ].filter(Boolean);
   $: date = note.date ? new Date(note.date) : null;
   $: hasContent = !!note.contentHtml?.trim();
-  $: badgeTag = full && !note.title ? "h1" : "span";
+  $: permalink = `/${note.slug}`;
+  $: absoluteDate = date?.toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+
+  // relative times depend on "now", so they are only computed in the browser
+  let relativeDate = null;
+  onMount(() => {
+    if (!date) return;
+    const seconds = (Date.now() - date.getTime()) / 1000;
+    const rtf = new Intl.RelativeTimeFormat(undefined, { style: "narrow" });
+    if (seconds < 3600) {
+      relativeDate = rtf.format(-Math.round(seconds / 60), "minute");
+    } else if (seconds < 86400) {
+      relativeDate = rtf.format(-Math.round(seconds / 3600), "hour");
+    } else if (seconds < 7 * 86400) {
+      relativeDate = rtf.format(-Math.round(seconds / 86400), "day");
+    }
+  });
+
+  let copied = false;
+  async function share() {
+    const url = new URL(permalink, window.location.origin).href;
+    const title = note.title || note.displayTitle;
+    if (navigator.share) {
+      try {
+        await navigator.share({ url, title });
+      } catch {
+        // dismissed by the user
+      }
+      return;
+    }
+    await navigator.clipboard.writeText(url);
+    copied = true;
+    setTimeout(() => (copied = false), 2000);
+  }
 </script>
 
-<article class="note h-entry" class:full>
-  <header>
-    <svelte:element this={badgeTag} class="badge">
-      <span aria-hidden="true">{type.icon}</span>
-      {type.label}
-    </svelte:element>
-    {#if date}
-      <a class="u-url permalink" href={`/${note.slug}`}>
-        <time class="dt-published" datetime={date.toISOString()}>
-          {date.toLocaleDateString(undefined, {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-          })}
-        </time>
-      </a>
-    {/if}
-  </header>
-
-  {#if note.title}
-    {#if full}
-      <h1 class="p-name title">{note.title}</h1>
-    {:else}
-      <h2 class="p-name title">
-        <a href={`/${note.slug}`}>{note.title}</a>
-      </h2>
-    {/if}
-  {/if}
-
-  {#each contexts as ctx}
-    <div class="context">
-      <span class="context-label">{ctx.label}</span>
-      <a class={ctx.cls} href={ctx.url}>{ctx.name || shortUrl(ctx.url)}</a
-      >
-      {#if ctx.name && ctx.host}
-        <span class="host">{ctx.host}</span>
-      {/if}
+<article class="post h-entry" class:full>
+  {#if act && !hasContent}
+    <div class="activity">
+      <span class="activity-icon" aria-hidden="true">{act.icon}</span>
+      <span>{mf2.name} {act.verb}</span>
     </div>
-  {/each}
-
-  {#if note.rsvp}
-    <p class="context">
-      <span class="context-label">RSVP</span>
-      <span class="p-rsvp">{note.rsvp}</span>
-    </p>
   {/if}
 
-  {#if note.photos?.length}
-    <div class="photos" class:single={note.photos.length === 1}>
-      {#each note.photos as photo}
-        <a href={photo.url}>
-          <img class="u-photo" src={photo.url} alt={photo.alt} loading="lazy" />
+  <div class="post-grid">
+    <a class="avatar-link" href="/" tabindex="-1" aria-hidden="true">
+      <img class="avatar" src={mf2.photo} alt="" />
+    </a>
+
+    <div class="post-body">
+      <header>
+        <a class="p-author h-card author" href={mf2.url}>
+          <img class="u-photo hidden" src={mf2.photo} alt={mf2.name} />
+          <span class="p-name name">{mf2.name}</span>
+          <span class="handle">{handle}</span>
+        </a>
+        {#if date}
+          <span class="dot" aria-hidden="true">·</span>
+          <a class="u-url time" href={permalink}>
+            <time
+              class="dt-published"
+              datetime={date.toISOString()}
+              title={date.toLocaleString()}
+            >
+              {relativeDate ?? absoluteDate}
+            </time>
+          </a>
+        {/if}
+      </header>
+
+      {#if act && hasContent}
+        <p class="reply-to">
+          {act.icon}
+          {act.verb[0].toUpperCase() + act.verb.slice(1)}
+          {#each contexts as ctx}
+            <a href={ctx.url}>{ctx.name || ctx.host}</a>
+          {/each}
+        </p>
+      {/if}
+
+      {#if note.title}
+        {#if full}
+          <h1 class="p-name title">{note.title}</h1>
+        {:else}
+          <h2 class="p-name title"><a href={permalink}>{note.title}</a></h2>
+        {/if}
+      {/if}
+
+      {#if hasContent}
+        <div class="e-content content">{@html note.contentHtml}</div>
+      {/if}
+
+      {#if note.photos?.length}
+        <div class="photos" class:multi={note.photos.length > 1}>
+          {#each note.photos as photo}
+            <a href={photo.url}>
+              <img
+                class="u-photo"
+                src={photo.url}
+                alt={photo.alt}
+                loading="lazy"
+              />
+            </a>
+          {/each}
+        </div>
+      {/if}
+
+      {#each contexts as ctx}
+        <a class="link-card {ctx.cls}" href={ctx.url}>
+          <span class="favicon" aria-hidden="true"
+            >{(ctx.host || "?")[0].toUpperCase()}</span
+          >
+          <span class="link-text">
+            <span class="link-title">{ctx.name || shortUrl(ctx.url)}</span>
+            <span class="link-host">{ctx.host}</span>
+          </span>
         </a>
       {/each}
+
+      {#if note.rsvp}
+        <p class="rsvp">RSVP: <strong class="p-rsvp">{note.rsvp}</strong></p>
+      {/if}
+
+      {#if note.tags?.length}
+        <div class="hashtags">
+          {#each note.tags as tag}
+            <a class="p-category" href={`/tags/${tag}`}>#{tag}</a>
+          {/each}
+        </div>
+      {/if}
+
+      {#if full && date}
+        <p class="full-date">
+          {date.toLocaleString(undefined, {
+            dateStyle: "long",
+            timeStyle: "short",
+          })}
+        </p>
+      {/if}
+
+      <footer class="actions">
+        {#if !full}
+          <a class="action" href={permalink} title="Open post">
+            <span aria-hidden="true">💬</span> Open
+          </a>
+        {/if}
+        <button class="action" type="button" on:click={share}>
+          <span aria-hidden="true">🔗</span>
+          {copied ? "Copied!" : "Share"}
+        </button>
+        {#each note.syndication ?? [] as url}
+          <a class="action u-syndication" href={url}>
+            <span aria-hidden="true">↗</span>
+            {new URL(url).hostname.replace(/^www\./, "")}
+          </a>
+        {/each}
+      </footer>
     </div>
-  {/if}
+  </div>
 
-  {#if hasContent}
-    <div class="e-content content">{@html note.contentHtml}</div>
-  {/if}
-
-  <footer>
-    {#if note.tags?.length}
-      <div class="note-tags">
-        {#each note.tags as tag}
-          <a class="tag p-category" href={`/tags/${tag}`}>{tag}</a>
-        {/each}
-      </div>
-    {/if}
-    {#if note.syndication?.length}
-      <div class="syndication">
-        Also on
-        {#each note.syndication as url, i}
-          <a class="u-syndication" href={url}>{new URL(url).hostname}</a
-          >{i < note.syndication.length - 1 ? ", " : ""}
-        {/each}
-      </div>
-    {/if}
-  </footer>
-
-  <slot name="author">
-    <a class="p-author h-card hidden" href={mf2.url}>{mf2.name}</a>
-  </slot>
   <span class="hidden p-summary">{note.description || ""}</span>
 </article>
 
 <style>
-  .note {
+  .post {
+    --avatar: 3rem;
     text-align: left;
-    border-radius: 1rem;
-    background-color: var(--background-color-light);
     padding: 1rem 1.25rem;
     overflow-wrap: anywhere;
   }
-  .note.full {
-    background-color: transparent;
+  .post.full {
     padding: 0;
+  }
+  .activity {
+    display: grid;
+    grid-template-columns: var(--avatar) minmax(0, 1fr);
+    gap: 0.85rem;
+    margin-bottom: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: var(--muted);
+  }
+  .activity-icon {
+    justify-self: end;
+  }
+  .post-grid {
+    display: grid;
+    grid-template-columns: var(--avatar) minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+  .avatar {
+    width: var(--avatar);
+    height: var(--avatar);
+    border-radius: 50%;
+    margin: 0;
+    display: block;
+    background-color: var(--background-color-light-2);
   }
   header {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    font-size: 0.8rem;
+    column-gap: 0.4rem;
+    line-height: 1.3;
   }
-  .badge {
-    margin: 0;
-    font-size: 0.8rem;
+  .author {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.4rem;
+    color: inherit;
+  }
+  .name {
     font-weight: bold;
-    color: var(--color-syntax-1);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    color: var(--font-color);
   }
-  .full header {
-    font-size: 0.9rem;
+  .author:hover .name {
+    text-decoration: underline;
   }
-  .full .badge {
-    font-size: 1rem;
+  .handle,
+  .dot,
+  .time {
+    font-size: 0.85rem;
+    color: var(--muted);
   }
-  .permalink {
-    color: var(--font-color-light);
-  }
-  .permalink:hover {
+  .time:hover {
     color: var(--font-color-link-hover);
+    text-decoration: underline;
+  }
+  .reply-to {
+    margin: 0.2rem 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
   }
   .title {
-    font-size: 1.1rem;
-    margin: 0.75rem 0 0;
+    font-size: 1.05rem;
+    margin: 0.4rem 0 0;
+    color: var(--font-color);
   }
   .full .title {
-    font-size: 2rem;
+    font-size: 1.6rem;
   }
   .title a {
     color: inherit;
   }
-  .context {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 0.5rem;
-    margin: 0.75rem 0 0;
-    padding: 0.5rem 0.75rem;
-    border-left: 3px solid var(--color-ui-11);
-    background-color: var(--background-color-light-2);
-    border-radius: 0 0.5rem 0.5rem 0;
-  }
-  .full .context {
-    margin-top: 1.5rem;
-    padding: 0.75rem 1rem;
-  }
-  .context-label {
-    font-size: 0.8rem;
-    color: var(--font-color-light);
-  }
-  .context .host {
-    font-size: 0.8rem;
-    color: var(--font-color-muted);
-    opacity: 0.7;
-  }
   .content {
+    margin-top: 0.3rem;
     color: var(--font-color-muted);
-    margin-top: 0.75rem;
   }
   .full .content {
-    margin-top: 1.5rem;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
   }
   .content :global(p) {
-    margin: 0.5rem 0;
+    margin: 0.4rem 0;
   }
   .photos {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 0.5rem;
+    gap: 2px;
     margin-top: 0.75rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--background-color-light-2);
   }
-  .photos.single {
-    grid-template-columns: 1fr;
+  .photos.multi {
+    grid-template-columns: 1fr 1fr;
   }
   .photos a {
     display: block;
@@ -220,30 +305,103 @@
   .photos img {
     display: block;
     width: 100%;
-    max-height: 32rem;
+    max-height: 30rem;
+    min-height: 8rem;
     object-fit: cover;
     margin: 0;
-    border-radius: 0.5rem;
     background-color: var(--background-color-light-2);
   }
-  footer {
+  .link-card {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    margin-top: 1rem;
-    font-size: 0.8rem;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--background-color-light-2);
+    border-radius: 1rem;
+    color: inherit;
+    transition: background-color 0.15s;
   }
-  .note-tags {
+  .link-card:hover {
+    background-color: var(--background-color-light-2);
+  }
+  .favicon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.6rem;
+    background-color: var(--color-ui-5);
+    color: var(--color-syntax-2);
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+  .link-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .link-title {
+    color: var(--font-color);
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .link-host {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .rsvp {
+    margin: 0.5rem 0 0;
+  }
+  .hashtags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    column-gap: 0.6rem;
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
   }
-  .syndication {
-    color: var(--font-color-light);
+  .full-date {
+    margin: 1rem 0 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--background-color-light-2);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 0.6rem;
+    margin-left: -0.5rem;
+  }
+  .action {
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 999px;
+    background: none;
+    font-family: inherit;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .action:hover {
+    background-color: var(--background-color-light-2);
+    color: var(--font-color-link);
   }
   .hidden {
     display: none;
+  }
+  @media (max-width: 480px) {
+    .post {
+      --avatar: 2.5rem;
+      padding: 0.85rem 0.75rem;
+    }
   }
 </style>

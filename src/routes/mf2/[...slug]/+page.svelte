@@ -28,23 +28,72 @@
   {/if}
 </svelte:head>
 
-<div class="container">
+<div class="thread">
   <nav class="back">
-    <a href="/mf2">← All notes</a>
+    <a href="/mf2" aria-label="Back to all notes">←</a>
+    <span>Post</span>
   </nav>
-  <NoteEntry {note} full>
-    <svelte:fragment slot="author">
-      <AboutCard about={data.about} />
-    </svelte:fragment>
-  </NoteEntry>
+  {#if !note.title}
+    <h1 class="visually-hidden">{note.displayTitle}</h1>
+  {/if}
+  <div class="post-wrap">
+    <NoteEntry {note} full />
+  </div>
+</div>
+<div class="about">
+  <AboutCard about={data.about} />
 </div>
 
 <style>
-  .container {
-    max-width: 48rem;
+  .thread {
+    max-width: 40rem;
+    margin: 0 auto;
+    border: 1px solid var(--background-color-light-2);
+    border-radius: 1rem;
+    overflow: hidden;
+    background-color: var(--color-ui-2);
   }
   .back {
-    margin-bottom: 2rem;
-    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.75rem 1.25rem;
+    font-weight: bold;
+    border-bottom: 1px solid var(--background-color-light-2);
+  }
+  .back a {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    color: var(--font-color);
+  }
+  .back a:hover {
+    background-color: var(--background-color-light-2);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .post-wrap {
+    padding: 1.25rem;
+  }
+  .about {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+  @media (max-width: 40rem) {
+    .thread {
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+    }
   }
 </style>
