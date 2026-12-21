@@ -148,7 +148,7 @@ function getMf2Markup(metadata, html) {
     prefixMarkup += `<p>Liked <a class="u-like-of" href="${like.url}">${
       like.name || like.content || like.url
     }</a></p>`;
-    summary += `👍 Liked: ${like.name || like.content || like.url}`;
+    summary += `❤️ Liked: ${like.name || like.content || like.url}`;
   }
   if (metadata.repost_of) {
     const repost = metadata.repost_of;

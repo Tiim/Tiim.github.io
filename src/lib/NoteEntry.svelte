@@ -10,7 +10,7 @@
   const handle = "@" + new URL(mf2.url).hostname;
 
   const activity = {
-    like: { icon: "👍", verb: "liked" },
+    like: { icon: "❤️", verb: "liked" },
     repost: { icon: "🔁", verb: "shared" },
     reply: { icon: "💬", verb: "replied to" },
     rsvp: { icon: "💌", verb: "RSVP'd" },
