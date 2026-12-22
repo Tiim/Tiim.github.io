@@ -77,6 +77,8 @@ Collections and frontmatter fields are defined in `static/admin/config.yml`. Add
 
 The CMS covers blog posts, projects, pages, notes (`content/mf2/<year>/<month>/`), tag descriptions, the site text in `content/metadata/` and the JSON files in `content/` (h-card, images, social media). Notes are always public, so there is no draft state for them.
 
+The contact page, the follow page and the homepage links come from **Site data → Contact & social media** (`content/socialmedia.json`). `icon` takes the name of any free Font Awesome icon; `vite-plugin-socialmedia.js` bundles only the ones in use.
+
 ## Developing
 
 ```bash

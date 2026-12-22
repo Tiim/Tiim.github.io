@@ -442,7 +442,7 @@ collections:
               hint: Also used as the RSS feed image.,
             }
       - name: socialmedia
-        label: Social media
+        label: Contact & social media
         file: content/socialmedia.json
         fields:
           - name: sites
@@ -457,10 +457,11 @@ collections:
               - { name: link, label: Link, widget: string }
               - name: icon
                 label: Icon
-                widget: list
+                widget: string
                 hint: >-
-                  Font Awesome prefix and name, e.g. "fab, github". Only icons
-                  registered in src/lib/fa.js show up.
+                  Name of any free Font Awesome icon, e.g. github, bluesky or
+                  envelope. Search at https://fontawesome.com/search?ic=free.
+                  Unknown names show a link icon.
               - name: type
                 label: Shown on
                 widget: select

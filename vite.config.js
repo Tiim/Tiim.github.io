@@ -3,6 +3,7 @@ import { fileURLToPath } from "url";
 import { sveltekit } from "@sveltejs/kit/vite";
 import svg from "@poppanator/sveltekit-svg";
 import { defineConfig } from "vite";
+import { socialMedia } from "./vite-plugin-socialmedia.js";
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 
@@ -19,7 +20,7 @@ const svgOptions = {
 };
 
 export default defineConfig({
-  plugins: [sveltekit(), svg(svgOptions)],
+  plugins: [socialMedia(), sveltekit(), svg(svgOptions)],
   resolve: {
     alias: {
       $content: resolve("./content"),
