@@ -11,3 +11,6 @@ build/
 
 /static/assets
 /content/mf2/
+
+# Saved by the CMS, which formats JSON differently. Checking it would block deploys.
+/content/*.json

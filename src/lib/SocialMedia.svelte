@@ -1,5 +1,5 @@
 <script>
-  import socialMedia from "$content/socialmedia.json";
+  import socialMedia from "virtual:socialmedia";
   import { FA } from "$lib/fa.js";
 </script>
 
