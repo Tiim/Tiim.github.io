@@ -1,6 +1,6 @@
 <script>
   import mf2 from "$content/mf2.json";
-  import NoteEntry from "$lib/NoteEntry.svelte";
+  import NoteEntry from "#lib/NoteEntry.svelte";
 
   export let data;
 
@@ -23,7 +23,7 @@
         year: "numeric",
       })
     : null;
-  $: handle = "@" + new URL(mf2.url).hostname;
+  const handle = "@" + new URL(mf2.url).hostname;
 </script>
 
 <svelte:head>

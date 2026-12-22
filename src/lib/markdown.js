@@ -5,7 +5,7 @@ import remarkExtractFrontmatter from "remark-extract-frontmatter";
 import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import rehypeExternalLinks from "rehype-external-links";
-import { load } from "js-yaml";
+import { CORE_SCHEMA, load, mergeTag, timestampTag } from "js-yaml";
 import fs from "fs-extra";
 import { dev } from "$app/environment";
 import extractAbstract from "./markdown/extractAbstract";
@@ -15,6 +15,11 @@ import { rehypeMermaid } from "./markdown/rehypeMermaid";
 import { remarkHighlight } from "./markdown/remarkHighlight";
 import { remarkAbsoluteLink } from "./markdown/remarkAbsoluteLink";
 import { remarkHideWikilink } from "./markdown/remarkHideWikilink";
+
+// js-yaml only parses dates and merge keys when asked to. YAML11_SCHEMA would
+// include both, but also turns `rsvp: yes` into a boolean.
+const frontmatterSchema = CORE_SCHEMA.withTags(timestampTag, mergeTag);
+const parseYaml = (str) => load(str, { schema: frontmatterSchema });
 
 /**
  *
@@ -31,7 +36,7 @@ export async function process(fileName) {
     .use(remarkAbsoluteLink)
     .use(remarkFrontmatter)
     .use(remarkHideWikilink)
-    .use(remarkExtractFrontmatter, { yaml: load })
+    .use(remarkExtractFrontmatter, { yaml: parseYaml })
     .use(remarkHighlight)
     .use(extractAbstract)
     .use(remarkRehype)

@@ -1,5 +1,5 @@
 <script>
-  import PostCardList from "$lib/PostCardList.svelte";
+  import PostCardList from "#lib/PostCardList.svelte";
   export let data;
 </script>
 

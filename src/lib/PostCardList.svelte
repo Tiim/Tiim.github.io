@@ -1,6 +1,6 @@
 <script>
-  import PostCard from "$lib/PostCard.svelte";
-  import MicroPostCard from "$lib/MicroPostCard.svelte";
+  import PostCard from "#lib/PostCard.svelte";
+  import MicroPostCard from "#lib/MicroPostCard.svelte";
 
   export let posts = [];
 </script>

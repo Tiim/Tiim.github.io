@@ -1,5 +1,5 @@
-import { getContent } from "$lib/content";
-import { htmlToText } from "$lib/markdown";
+import { getContent } from "#lib/content.js";
+import { htmlToText } from "#lib/markdown.js";
 
 export async function load({ params }) {
   const { slug } = params;

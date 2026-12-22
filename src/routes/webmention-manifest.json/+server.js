@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { fromHtml } from "hast-util-from-html";
 import { visit } from "unist-util-visit";
-import { getContent } from "$lib/content";
+import { getContent } from "#lib/content.js";
 
 export const prerender = true;
 

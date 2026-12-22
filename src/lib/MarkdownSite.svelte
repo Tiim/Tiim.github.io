@@ -1,5 +1,5 @@
 <script>
-  import { base } from "$app/paths";
+  import { asset } from "$app/paths";
   import { onMount } from "svelte";
   import AboutCard from "./AboutCard.svelte";
   import PubDate from "./pub-date.svelte";
@@ -33,7 +33,7 @@
       return url;
     }
     // Otherwise, prepend base path
-    return base + url;
+    return asset(url.replace(/^\//, ""));
   }
 </script>
 

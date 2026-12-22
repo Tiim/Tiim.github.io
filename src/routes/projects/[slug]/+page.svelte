@@ -1,5 +1,5 @@
 <script>
-  import MarkdownSite from "$lib/MarkdownSite.svelte";
+  import MarkdownSite from "#lib/MarkdownSite.svelte";
 
   export let data;
 </script>

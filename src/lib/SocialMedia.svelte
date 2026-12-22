@@ -1,6 +1,6 @@
 <script>
   import socialMedia from "virtual:socialmedia";
-  import { FA } from "$lib/fa.js";
+  import { FA } from "#lib/fa.js";
 </script>
 
 <div>

@@ -1,6 +1,6 @@
 <script>
-  import AboutCard from "$lib/AboutCard.svelte";
-  import NoteEntry from "$lib/NoteEntry.svelte";
+  import AboutCard from "#lib/AboutCard.svelte";
+  import NoteEntry from "#lib/NoteEntry.svelte";
   export let data;
 
   $: note = data.post;
