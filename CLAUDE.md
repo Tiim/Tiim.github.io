@@ -28,7 +28,6 @@ npm run format       # Format code with prettier
 - Main branch: `source` (development branch)
 - Deploy branch: `master` (GitHub Pages)
 - Deployment is automated via GitHub Actions on push to `source` branch
-- Manual deployment: `./deploy.sh` (lints, builds, and force-pushes to master)
 
 ## Architecture
 
