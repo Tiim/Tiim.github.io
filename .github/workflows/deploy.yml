@@ -7,6 +7,11 @@ on:
   push:
     branches: [source]
 
+# The newest push cancels older runs, so an older build can't be published last.
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest

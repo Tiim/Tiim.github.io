@@ -20,6 +20,7 @@ npm run preview      # Preview production build
 
 ```bash
 npm run lint         # Run prettier check and eslint
+npm run lint:ci      # Same, but skips markdown in content/ (used by the deploy)
 npm run format       # Format code with prettier
 ```
 
@@ -28,7 +29,6 @@ npm run format       # Format code with prettier
 - Main branch: `source` (development branch)
 - Deploy branch: `master` (GitHub Pages)
 - Deployment is automated via GitHub Actions on push to `source` branch
-- Manual deployment: `./deploy.sh` (lints, builds, and force-pushes to master)
 
 ## Architecture
 
@@ -38,31 +38,34 @@ The content system is the core of the site, loading and processing markdown file
 
 - **Content loader** (`src/lib/content.js`): `getContent()` function loads all markdown content into memory at build time and caches it (except in dev mode). Returns a unified content object with:
   - `allBlogPosts`, `pages`, `projects`, `notes` - categorized content arrays
+  - `allContent` - all of the above in one array, newest first
   - `contentMap` - slug-to-content lookup map
-  - `tagsMap` - tag-to-posts mapping
-  - `comments` - loaded from external API (comments.tiim.ch or localhost:8080 in dev)
-  - `mf2` - microformats2 metadata from content/mf2.json
-  - `queryContent(slug)` - helper to get content by slug
+  - `tags` - all used tags, with their description from content/tags/ if there is one
+  - `tagsMap` - tag-to-posts mapping (blog posts, projects and notes)
+  - `meta` - content/metadata/ entries by name (`about`, `footer`, `index`)
+  - `mf2` - h-card properties from content/mf2.json
+  - `queryContent(slug)` - helper to get content by slug, throws a 404 if there is none
 
 - **Markdown processor** (`src/lib/markdown.js`): `process(fileName)` converts markdown files using a unified/remark/rehype pipeline:
   - Parses frontmatter (YAML)
   - Custom remark plugins: absoluteLink, hideWikilink, highlight
-  - Custom rehype plugins: callout
+  - Custom rehype plugins: callout, mermaid
   - Adds external link attributes (nofollow, noopener, noreferrer)
-  - Generates microformats2 markup for IndieWeb post types (reply, like, repost, rsvp, photo, note)
+  - Generates microformats2 markup for replies, likes, reposts, RSVPs and syndication links
   - Enforces date+time requirement for posts after 2023-01-29
 
 ### Content Structure
 
 Content is organized by type in `content/` folder:
 
-- `blog/` - Full blog posts/articles (sorted by date, type: "article")
+- `blog/` - Full blog posts/articles (type: "article")
 - `projects/` - Project descriptions (type: "article")
-- `pages/` - Standalone pages (e.g., uses, links)
+- `pages/` - Standalone pages (e.g., uses, links; type: "article")
 - `mf2/` - Short-form IndieWeb content: notes, replies, likes, reposts (auto-published, type determined by frontmatter)
-- `metadata/` - Special markdown for site components (footer, about) with mf2 variable substitution
+- `metadata/` - Special markdown for site components (footer, about, index) with mf2 variable substitution
 - `tags/` - Tag descriptions
 - `assets/` - Images (copied to static/assets/ on build)
+- `mf2.json`, `links.json`, `socialmedia.json` - Site data: h-card, feed image, social media links
 
 ### Frontmatter Fields
 
@@ -70,7 +73,7 @@ All content supports these frontmatter fields:
 
 - `uuid`, `title`, `published` (boolean, default false except mf2), `description`, `content_tags` (array)
 - `date` (required for published content, must include time after 2023-01-29), `modified`
-- `cover_image`, `links` (array of URLs shown at top)
+- `cover_image`, `cover_image_txt`, `links` (array of URLs or markdown links shown at top)
 - IndieWeb: `in_reply_to`, `like_of`, `repost_of`, `rsvp`, `syndication`, `photos`
 
 ### Routing
@@ -78,15 +81,18 @@ All content supports these frontmatter fields:
 SvelteKit file-based routing in `src/routes/`:
 
 - `/` - Homepage
+- `/blog`, `/projects`, `/mf2`, `/tags` - Listing pages
 - `/blog/[slug]` - Blog posts from content/blog/
 - `/projects/[slug]` - Projects from content/projects/
 - `/pages/[page_slug]` - Pages from content/pages/
 - `/mf2/[...slug]` - Notes from content/mf2/ (supports nested paths)
-- `/tags/[slug]` - Tag listing pages
+- `/tags/[slug]` - Posts with a tag
+- `/contact`, `/follow` - Static pages using content/socialmedia.json
 - `/blog/rss.xml` - RSS feed for blog
 - `/full-rss.xml` - Full RSS feed (all content)
+- `/webmention-manifest.json` - Outgoing links per post, used by backend.tiim.ch to send webmentions
 
-All routes use `+page.server.js` to load content via `getContent()` at build time.
+Content pages use `+page.server.js`, and the feeds and manifest `+server.js`, to load content via `getContent()` at build time.
 
 ### Custom Markdown Plugins
 
@@ -94,9 +100,10 @@ Located in `src/lib/markdown/`:
 
 - `remarkAbsoluteLink.js` - Converts relative markdown links to absolute URLs
 - `remarkHideWikilink.js` - Hides Obsidian-style wikilinks
-- `remarkHighlight.js` - Syntax highlighting
+- `remarkHighlight.js` - Turns `==text==` into `<mark>`
 - `rehypeCallout.js` - Custom callout/admonition blocks
-- `extractAbstract.js` - Extracts content summary
+- `rehypeMermaid.js` - Prepares mermaid code blocks for client-side rendering
+- `extractAbstract.js` - Extracts the first paragraph as summary
 
 ### Configuration
 
@@ -105,6 +112,8 @@ Located in `src/lib/markdown/`:
 - **SvelteKit config**: passed to `sveltekit()` in `vite.config.js`, using `@sveltejs/adapter-static` with prerendering
 - **Dev server**: Allows reading from `content/` directory
 - **SVG plugin**: Processes SVG imports with optimization
+- **Social media plugin** (`vite-plugin-socialmedia.js`): Provides content/socialmedia.json with Font Awesome icons as `virtual:socialmedia`
+- **CMS**: Sveltia CMS at `/admin`; new frontmatter fields must also be added to `static/admin/config.yml`
 
 ### IndieWeb Integration
 
@@ -112,13 +121,12 @@ The site implements IndieWeb standards:
 
 - Microformats2 markup automatically added based on frontmatter
 - Post type discovery algorithm (rsvp > reply > repost > like > photo > note)
-- External commenting system integration
+- Webmentions are received and sent by backend.tiim.ch (endpoint linked in `src/app.html`)
 - Variable substitution in metadata files for h-card properties
 
 ## Development Notes
 
 - Content is cached in production but reloaded on each request in dev mode
-- Comments are fetched from external API (separate commenting service)
-- Assets must be manually copied from content/assets/ to static/assets/ (automated in dev/build scripts)
+- Assets are copied from content/assets/ to static/assets/ by the dev/build scripts; restart the dev server after adding one
 - Unpublished content is skipped in production but shown in dev mode
 - All markdown files support `%%comment%%` syntax for inline comments (stripped during processing)
