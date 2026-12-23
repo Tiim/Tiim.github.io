@@ -2,10 +2,16 @@ import { createHash } from "node:crypto";
 import { fromHtml } from "hast-util-from-html";
 import { visit } from "unist-util-visit";
 import { getContent } from "#lib/content.js";
+import { absoluteHtml } from "#lib/markdown/absoluteHtml.js";
 
 export const prerender = true;
 
 const SITE = "https://tiim.ch";
+
+// Internal links used to be rendered as absolute links with this rel. The hash
+// still includes both, changing it would resend the webmentions of every post
+// with an internal link.
+const HASHED_LINK_REL = ["nofollow", "noopener", "noreferrer"];
 
 // Lists every published post with the links it contains, so the backend can
 // send webmentions. The backend compares each build's manifest with the
@@ -17,7 +23,9 @@ export async function GET() {
 
   const posts = Object.values(content.contentMap)
     .map((post) => {
-      const html = [post.html, ...(post.links ?? [])].join("\n");
+      const html = [post.html, ...(post.links ?? [])]
+        .map((part) => absoluteHtml(part, { linkRel: HASHED_LINK_REL }))
+        .join("\n");
       return {
         url: `${SITE}/${post.slug}`,
         type: post.type,

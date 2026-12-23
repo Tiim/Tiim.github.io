@@ -1,5 +1,6 @@
 import { Feed } from "feed";
 import remoteImages from "$content/links.json";
+import { absoluteHtml } from "./markdown/absoluteHtml.js";
 
 const author = {
   name: "Tim Bachmann",
@@ -55,7 +56,7 @@ export function buildFeed(posts, { title, description, id, rssUrl }) {
 }
 
 function itemContent(post) {
-  return post.html + "\n" + css;
+  return absoluteHtml(post.html) + "\n" + css;
 }
 
 const css = `
