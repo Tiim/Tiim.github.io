@@ -8,7 +8,7 @@
     <img src={mf2.photo} alt={`Photo of ${mf2.name}`} class="u-photo" />
   </div>
   <div>
-    <p class="author-bio p-note">{@html about.html}</p>
+    <div class="author-bio p-note">{@html about.html}</div>
     <div class="author-detail">
       <span class="hidden p-name">{mf2.name}</span>
       <span class="hidden p-gender-identity">{mf2.gender_identity}</span>
