@@ -31,12 +31,12 @@
     "#lib/*": "./src/lib/*"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.7.2",
-    "@fortawesome/free-brands-svg-icons": "^6.7.2",
-    "@fortawesome/free-solid-svg-icons": "^6.7.2",
+    "@fortawesome/fontawesome-svg-core": "^7.3.1",
+    "@fortawesome/free-brands-svg-icons": "^7.3.1",
+    "@fortawesome/free-solid-svg-icons": "^7.3.1",
+    "@fortawesome/svelte-fontawesome": "^0.2.4",
     "@poppanator/sveltekit-svg": "^7.0.1",
     "feed": "^6.0.0",
-    "fontawesome-svelte": "^3.0.0",
     "fs-extra": "^11.4.1",
     "hast-util-from-html": "^2.1.0",
     "hast-util-to-html": "^9.0.7",

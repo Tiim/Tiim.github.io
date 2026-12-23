@@ -300,3 +300,9 @@ body::-webkit-scrollbar-thumb {
 .callout-cite {
   --ccolor: 158, 158, 158;
 }
+
+/* Font Awesome 7 makes every icon 1.25em wide by default. Keep each icon as
+   wide as its shape, so there is no extra space next to the narrower ones. */
+.svg-inline--fa {
+  --fa-width: auto;
+}

@@ -1,6 +1,6 @@
 import { config, library } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
-import { FontAwesomeIcon } from "fontawesome-svelte";
+import { FontAwesomeIcon } from "@fortawesome/svelte-fontawesome";
 
 import { faRss } from "@fortawesome/free-solid-svg-icons";
 
