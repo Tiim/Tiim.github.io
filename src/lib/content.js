@@ -23,9 +23,7 @@ export async function getContent() {
   const contentMap = postsToMap(allBlogPosts, projects, pages, notes);
   const allContent = [...allBlogPosts, ...projects, ...pages, ...notes];
 
-  allContent.sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-  );
+  allContent.sort(byDateDesc);
 
   content = {
     allBlogPosts,
@@ -88,12 +86,13 @@ async function loadTags(...posts) {
 
 async function loadProjects() {
   const projects = await loadMarkdownFolder("projects");
+  projects.sort(byDateDesc);
   return projects;
 }
 
 async function loadNotes() {
   const notes = await loadMarkdownFolder("mf2");
-  notes.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  notes.sort(byDateDesc);
   return notes;
 }
 
@@ -120,7 +119,7 @@ async function loadPages() {
 
 async function loadBlogPosts() {
   const posts = await loadMarkdownFolder("blog");
-  posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  posts.sort(byDateDesc);
   return posts;
 }
 
@@ -132,8 +131,20 @@ function postsToMap(...posts) {
   }, {});
 }
 
+// Newest first, entries without a valid date last. Entries with the same date
+// keep their order, which is the file name order from loadMarkdownFolder().
+function byDateDesc(a, b) {
+  return timestamp(b) - timestamp(a);
+}
+
+function timestamp({ date }) {
+  return new Date(date).getTime() || 0;
+}
+
 async function loadMarkdownFolder(folder) {
   const dir = await recursiveReadDir("content/" + folder);
+  // The order of recursiveReadDir can change between runs.
+  dir.sort();
   const files = await Promise.all(
     dir
       .filter((fileName) => /.+\.md$/.test(fileName))
