@@ -1,8 +1,8 @@
+import { readdir } from "node:fs/promises";
 import { dev } from "$app/environment";
 import { error } from "@sveltejs/kit";
 import { process } from "./markdown";
 import mf2 from "$content/mf2.json";
-import recursiveReadDir from "recursive-readdir";
 
 let contentPromise = null;
 export function getContent() {
@@ -148,13 +148,13 @@ function timestamp({ date }) {
 }
 
 async function loadMarkdownFolder(folder) {
-  const dir = await recursiveReadDir("content/" + folder);
-  // The order of recursiveReadDir can change between runs.
+  const dir = await readdir("content/" + folder, { recursive: true });
+  // The order of readdir can change between runs.
   dir.sort();
   const files = await Promise.all(
     dir
       .filter((fileName) => /.+\.md$/.test(fileName))
-      .map((fn) => fn.substring("content/".length))
+      .map((fn) => `${folder}/${fn}`)
       .map(async (fileName) => {
         const data = await process(fileName);
         return data;

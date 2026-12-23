@@ -6,7 +6,7 @@ import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import rehypeExternalLinks from "rehype-external-links";
 import { CORE_SCHEMA, load, mergeTag, timestampTag } from "js-yaml";
-import fs from "fs-extra";
+import { readFile } from "node:fs/promises";
 import { dev } from "$app/environment";
 import extractAbstract from "./markdown/extractAbstract";
 import slugify from "slugify";
@@ -26,7 +26,7 @@ const parseYaml = (str) => load(str, { schema: frontmatterSchema });
  * @returns {Promise<{html: string, slug: string} & Record<string,any>>}
  */
 export async function process(fileName) {
-  const str = await fs.readFile(`content/` + fileName, "utf8");
+  const str = await readFile(`content/` + fileName, "utf8");
 
   let md = unified()
     .use(remarkParse)
