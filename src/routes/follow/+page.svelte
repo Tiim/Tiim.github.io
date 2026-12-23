@@ -4,6 +4,10 @@
   const contact = socialMedia.filter((site) => site.type.includes("follow"));
 </script>
 
+<svelte:head>
+  <title>Follow - Tim Bachmann</title>
+</svelte:head>
+
 <div class="container">
   <h1>Follow Tiim</h1>
   <div class="wrap">
