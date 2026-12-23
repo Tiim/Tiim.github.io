@@ -1,11 +1,14 @@
 <script>
-  export let title = "";
-  export let image = null;
-  export let linksHtml = [];
-  export let links = [];
-  export let tags = [];
-  export let date = null;
-  export let url = null;
+  let {
+    title = "",
+    image = null,
+    linksHtml = [],
+    links = [],
+    tags = [],
+    date = null,
+    url = null,
+    children,
+  } = $props();
 </script>
 
 <article class="card h-entry">
@@ -26,7 +29,7 @@
       <img class="u-featured" src={image?.src} alt={image?.alt || title + " title image"} />
     {/if}
     <div class="p-summary">
-      <slot />
+      {@render children?.()}
     </div>
     {#if tags && tags.length > 0}
       <div class="tags">

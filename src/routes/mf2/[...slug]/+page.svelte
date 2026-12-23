@@ -1,11 +1,11 @@
 <script>
   import AboutCard from "#lib/AboutCard.svelte";
   import NoteEntry from "#lib/NoteEntry.svelte";
-  export let data;
+  let { data } = $props();
 
-  $: note = data.post;
-  $: title = note.title || note.displayTitle;
-  $: image = note.photos?.[0]?.url;
+  const note = $derived(data.post);
+  const title = $derived(note.title || note.displayTitle);
+  const image = $derived(note.photos?.[0]?.url);
 </script>
 
 <svelte:head>

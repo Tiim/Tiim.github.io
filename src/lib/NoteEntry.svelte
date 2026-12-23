@@ -2,10 +2,12 @@
   import { onMount } from "svelte";
   import mf2 from "$content/mf2.json";
 
-  /** A post from content/mf2 */
-  export let note;
-  /** Render as the main content of the page instead of as an entry in a feed */
-  export let full = false;
+  let {
+    /** A post from content/mf2 */
+    note,
+    /** Render as the main content of the page instead of as an entry in a feed */
+    full = false,
+  } = $props();
 
   const handle = "@" + new URL(mf2.url).hostname;
 
@@ -21,23 +23,27 @@
     return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   }
 
-  $: act = activity[note.type];
-  $: contexts = [
-    note.in_reply_to && { cls: "u-in-reply-to", ...note.in_reply_to },
-    note.repost_of && { cls: "u-repost-of", ...note.repost_of },
-    note.like_of && { cls: "u-like-of", ...note.like_of },
-  ].filter(Boolean);
-  $: date = note.date ? new Date(note.date) : null;
-  $: hasContent = !!note.contentHtml?.trim();
-  $: permalink = `/${note.slug}`;
-  $: absoluteDate = date?.toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
+  const act = $derived(activity[note.type]);
+  const contexts = $derived(
+    [
+      note.in_reply_to && { cls: "u-in-reply-to", ...note.in_reply_to },
+      note.repost_of && { cls: "u-repost-of", ...note.repost_of },
+      note.like_of && { cls: "u-like-of", ...note.like_of },
+    ].filter(Boolean),
+  );
+  const date = $derived(note.date ? new Date(note.date) : null);
+  const hasContent = $derived(!!note.contentHtml?.trim());
+  const permalink = $derived(`/${note.slug}`);
+  const absoluteDate = $derived(
+    date?.toLocaleDateString(undefined, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    }),
+  );
 
   // relative times depend on "now", so they are only computed in the browser
-  let relativeDate = null;
+  let relativeDate = $state(null);
   onMount(() => {
     if (!date) return;
     const seconds = (Date.now() - date.getTime()) / 1000;
@@ -51,7 +57,7 @@
     }
   });
 
-  let copied = false;
+  let copied = $state(false);
   async function share() {
     const url = new URL(permalink, window.location.origin).href;
     const title = note.title || note.displayTitle;
@@ -69,7 +75,7 @@
   }
 </script>
 
-<article class="post h-entry" class:full>
+<article class={["post h-entry", { full }]}>
   {#if act && !hasContent}
     <div class="activity">
       <span class="activity-icon" aria-hidden="true">{act.icon}</span>
@@ -126,7 +132,7 @@
       {/if}
 
       {#if note.photos?.length}
-        <div class="photos" class:multi={note.photos.length > 1}>
+        <div class={["photos", { multi: note.photos.length > 1 }]}>
           {#each note.photos as photo}
             <a href={photo.url}>
               <img
@@ -179,7 +185,7 @@
             <span aria-hidden="true">💬</span> Open
           </a>
         {/if}
-        <button class="action" type="button" on:click={share}>
+        <button class="action" type="button" onclick={share}>
           <span aria-hidden="true">🔗</span>
           {copied ? "Copied!" : "Share"}
         </button>

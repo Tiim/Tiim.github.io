@@ -2,7 +2,7 @@
   import SocialMedia from "#lib/SocialMedia.svelte";
   import PostCardList from "#lib/PostCardList.svelte";
 
-  export let data;
+  let { data } = $props();
 </script>
 
 <svelte:head>

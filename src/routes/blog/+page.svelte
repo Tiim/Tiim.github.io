@@ -2,7 +2,7 @@
   import { FA } from "#lib/fa.js";
   import PostCardList from "#lib/PostCardList.svelte";
   /** @type {import('./$types').PageData} */
-  export let data;
+  let { data } = $props();
 </script>
 
 <svelte:head>
