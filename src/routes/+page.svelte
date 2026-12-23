@@ -1,6 +1,6 @@
 <script>
-  import SocialMedia from "$lib/SocialMedia.svelte";
-  import PostCardList from "$lib/PostCardList.svelte";
+  import SocialMedia from "#lib/SocialMedia.svelte";
+  import PostCardList from "#lib/PostCardList.svelte";
 
   export let data;
 </script>

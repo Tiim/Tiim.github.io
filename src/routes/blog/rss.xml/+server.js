@@ -1,6 +1,6 @@
 import { Feed } from "feed";
 import remoteImages from "$content/links.json";
-import { getContent } from "$lib/content";
+import { getContent } from "#lib/content.js";
 
 export const prerender = true;
 export async function GET() {

@@ -101,7 +101,8 @@ Located in `src/lib/markdown/`:
 ### Configuration
 
 - **Vite aliases**: `$content` → `./content`, `@` → `src`
-- **SvelteKit adapter**: `@sveltejs/adapter-static` with prerendering
+- **Import alias**: `#lib/*` → `./src/lib/*` (subpath import in `package.json`, needs file extensions)
+- **SvelteKit config**: passed to `sveltekit()` in `vite.config.js`, using `@sveltejs/adapter-static` with prerendering
 - **Dev server**: Allows reading from `content/` directory
 - **SVG plugin**: Processes SVG imports with optimization
 

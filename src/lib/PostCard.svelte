@@ -3,7 +3,7 @@
 
   export let post;
 
-  let linksHtml = [];
+  let linksHtml;
   $: linksHtml = Array.isArray(post.links) ? post.links : undefined;
   $: title = post.title || post.displayTitle || "";
   $: links = [{ href: `/${post.slug}`, text: "Read More..." }];

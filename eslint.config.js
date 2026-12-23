@@ -19,6 +19,8 @@ export default [
     },
     rules: {
       "svelte/no-at-html-tags": "off", // Expected for markdown content rendering
+      "svelte/no-navigation-without-resolve": "off", // The site has no base path, and most links come from content
+      "svelte/require-each-key": "off", // Lists are prerendered and rarely change on the client
     },
   },
   {

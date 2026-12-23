@@ -1,7 +1,7 @@
 <script>
   import socialMedia from "virtual:socialmedia";
-  import { FA } from "$lib/fa.js";
-  $: contact = socialMedia.filter((site) => site.type.includes("contact"));
+  import { FA } from "#lib/fa.js";
+  const contact = socialMedia.filter((site) => site.type.includes("contact"));
 </script>
 
 <div class="container">
@@ -16,7 +16,7 @@
             {#if site.handle}
               <span class="handle">{site.handle}</span>
             {:else}
-              <span class="handle">{"."}</span>
+              <span class="handle">.</span>
             {/if}
           </div>
         </a>
