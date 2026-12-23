@@ -30,6 +30,17 @@ logout_redirect_url: https://tiim.ch
 media_folder: content/assets
 public_folder: /assets
 
+# New uploads go to the Cloudflare R2 bucket behind media.tiim.ch. The account
+# ID and access key ID are not secret; the CMS asks for the secret access key
+# in the browser. Never commit that one.
+media_libraries:
+  cloudflare_r2:
+    default: true
+    account_id: 63780d5cb51b3e7d51e8352dfa7bc5c6
+    access_key_id: a824be51d827d627ce4d3e333ac014d1
+    bucket: ch-tiim-media
+    public_url: https://media.tiim.ch
+
 slug:
   encoding: ascii
   clean_accents: true
