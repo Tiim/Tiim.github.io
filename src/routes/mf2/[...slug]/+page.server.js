@@ -1,6 +1,12 @@
 import { getContent } from "#lib/content.js";
 import { htmlToText } from "#lib/markdown.js";
 
+/** @type {import('./$types').EntryGenerator} */
+export async function entries() {
+  const { notes } = await getContent();
+  return notes.map((post) => ({ slug: post.slug.slice("mf2/".length) }));
+}
+
 export async function load({ params }) {
   const { slug } = params;
   const content = await getContent();

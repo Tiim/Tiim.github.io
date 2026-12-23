@@ -48,7 +48,7 @@ The content system is the core of the site, loading and processing markdown file
 
 - **Markdown processor** (`src/lib/markdown.js`): `process(fileName)` converts markdown files using a unified/remark/rehype pipeline:
   - Parses frontmatter (YAML) and validates it with `src/lib/frontmatter.js`
-  - Custom remark plugins: absoluteLink, highlight
+  - Custom remark plugins: rootRelativeLink, highlight
   - Custom rehype plugins: callout, mermaid
   - Adds external link attributes (nofollow, noopener, noreferrer)
   - Generates microformats2 markup for replies, likes, reposts, RSVPs and syndication links
@@ -95,15 +95,19 @@ SvelteKit file-based routing in `src/routes/`:
 
 Content pages use `+page.server.js`, and the feeds and manifest `+server.js`, to load content via `getContent()` at build time.
 
+Dynamic routes export `entries()`, so all published content is prerendered even if nothing links to it.
+
 ### Custom Markdown Plugins
 
 Located in `src/lib/markdown/`:
 
-- `remarkAbsoluteLink.js` - Converts relative markdown links to absolute URLs
+- `remarkRootRelativeLink.js` - Resolves relative markdown links against the site root (`foo/bar` → `/foo/bar`)
 - `remarkHighlight.js` - Turns `==text==` into `<mark>`
 - `rehypeCallout.js` - Custom callout/admonition blocks
 - `rehypeMermaid.js` - Prepares mermaid code blocks for client-side rendering
 - `extractAbstract.js` - Extracts the first paragraph as summary
+
+Internal links stay root-relative in pages, so the build fails if one is broken. `absoluteHtml.js` makes them absolute for the RSS feeds and the webmention manifest.
 
 ### Configuration
 

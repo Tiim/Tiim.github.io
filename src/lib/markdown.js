@@ -14,7 +14,7 @@ import { validateFrontmatter } from "./frontmatter";
 import { rehypeCallout } from "./markdown/rehypeCallout";
 import { rehypeMermaid } from "./markdown/rehypeMermaid";
 import { remarkHighlight } from "./markdown/remarkHighlight";
-import { remarkAbsoluteLink } from "./markdown/remarkAbsoluteLink";
+import { remarkRootRelativeLink } from "./markdown/remarkRootRelativeLink";
 
 // js-yaml only parses dates and merge keys when asked to. YAML11_SCHEMA would
 // include both, but also turns `rsvp: yes` into a boolean.
@@ -31,7 +31,7 @@ export async function process(fileName) {
 
   let md = unified()
     .use(remarkParse)
-    .use(remarkAbsoluteLink)
+    .use(remarkRootRelativeLink)
     .use(remarkFrontmatter)
     .use(remarkExtractFrontmatter, {
       yaml: (yaml) => {
@@ -113,7 +113,7 @@ export function renderString(string) {
   return unified()
     .use(remarkParse)
     .use(remarkHighlight)
-    .use(remarkAbsoluteLink)
+    .use(remarkRootRelativeLink)
     .use(remarkRehype)
     .use(rehypeExternalLinks, { rel: ["nofollow", "noopener", "noreferrer"] })
     .use(rehypeCallout)
