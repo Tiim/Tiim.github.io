@@ -4,12 +4,20 @@ import { process } from "./markdown";
 import mf2 from "$content/mf2.json";
 import recursiveReadDir from "recursive-readdir";
 
-let content = null;
-export async function getContent() {
-  if (content && !dev) {
-    return content;
+let contentPromise = null;
+export function getContent() {
+  if (dev) {
+    return loadContent();
   }
+  // Cache the promise instead of the result, so that concurrent calls share it.
+  contentPromise ??= loadContent().catch((err) => {
+    contentPromise = null;
+    throw err;
+  });
+  return contentPromise;
+}
 
+async function loadContent() {
   const allBlogPosts = await loadBlogPosts();
 
   const pages = await loadPages();
@@ -25,7 +33,7 @@ export async function getContent() {
 
   allContent.sort(byDateDesc);
 
-  content = {
+  return {
     allBlogPosts,
     pages,
     projects,
@@ -43,8 +51,6 @@ export async function getContent() {
       throw new error(404, "Can't find content with slug: " + slug);
     },
   };
-
-  return content;
 }
 
 function blogPostsToTagMap(...posts) {
