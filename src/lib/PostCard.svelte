@@ -1,16 +1,18 @@
 <script>
   import Card from "./Card.svelte";
 
-  export let post;
+  let { post } = $props();
 
-  let linksHtml;
-  $: linksHtml = Array.isArray(post.links) ? post.links : undefined;
-  $: title = post.title || post.displayTitle || "";
-  $: links = [{ href: `/${post.slug}`, text: "Read More..." }];
-  let image;
-  $: image = post.cover_image
-    ? { src: post.cover_image, alt: post.photos?.[0]?.alt || title }
-    : undefined;
+  const linksHtml = $derived(
+    Array.isArray(post.links) ? post.links : undefined,
+  );
+  const title = $derived(post.title || post.displayTitle || "");
+  const links = $derived([{ href: `/${post.slug}`, text: "Read More..." }]);
+  const image = $derived(
+    post.cover_image
+      ? { src: post.cover_image, alt: post.photos?.[0]?.alt || title }
+      : undefined,
+  );
 </script>
 
 <Card

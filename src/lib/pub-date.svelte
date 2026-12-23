@@ -1,11 +1,12 @@
 <script>
-  export let site;
+  let { site } = $props();
 
-  $: pub = site.date ? new Date(site.date) : null;
-  $: mod =
+  const pub = $derived(site.date ? new Date(site.date) : null);
+  const mod = $derived(
     site.modified && site.modified !== site.date
       ? new Date(site.modified)
-      : null;
+      : null,
+  );
 </script>
 
 {#if pub}

@@ -2,7 +2,7 @@
   import mf2 from "$content/mf2.json";
 
   /** A short-form post from content/mf2 */
-  export let post;
+  let { post } = $props();
 
   const kinds = {
     like: { icon: "❤️", label: "Liked" },
@@ -20,13 +20,13 @@
     return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   }
 
-  $: kind = kinds[post.type] ?? kinds.note;
-  $: permalink = `/${post.slug}`;
-  $: date = post.date ? new Date(post.date) : null;
-  $: target = post.in_reply_to || post.repost_of || post.like_of;
-  $: hasContent = !!post.contentHtml?.trim();
-  $: photo = post.photos?.[0];
-  $: tags = (post.tags ?? []).filter((t) => !autoTags.includes(t));
+  const kind = $derived(kinds[post.type] ?? kinds.note);
+  const permalink = $derived(`/${post.slug}`);
+  const date = $derived(post.date ? new Date(post.date) : null);
+  const target = $derived(post.in_reply_to || post.repost_of || post.like_of);
+  const hasContent = $derived(!!post.contentHtml?.trim());
+  const photo = $derived(post.photos?.[0]);
+  const tags = $derived((post.tags ?? []).filter((t) => !autoTags.includes(t)));
 </script>
 
 <article class="card micro h-entry">
@@ -65,10 +65,14 @@
 
   {#if target}
     <a
-      class="target"
-      class:u-in-reply-to={target === post.in_reply_to}
-      class:u-repost-of={target === post.repost_of}
-      class:u-like-of={target === post.like_of}
+      class={[
+        "target",
+        {
+          "u-in-reply-to": target === post.in_reply_to,
+          "u-repost-of": target === post.repost_of,
+          "u-like-of": target === post.like_of,
+        },
+      ]}
       href={target.url}
     >
       <span class="target-title">{target.name || shortUrl(target.url)}</span>

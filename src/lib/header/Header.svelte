@@ -1,7 +1,7 @@
 <script>
   import mf2 from "$content/mf2.json";
 
-  let mobileOpen = false;
+  let mobileOpen = $state(false);
 
   function nav() {
     mobileOpen = false;
@@ -37,13 +37,13 @@
     </div>
     {#if mobileOpen}
       <div class="mobile-dropdown">
-        <a on:click={nav} class="navbar-item" href="/">Home</a>
-        <a on:click={nav} class="navbar-item" href="/projects">Projects</a>
-        <a on:click={nav} class="navbar-item" href="/blog">Blog</a>
-        <a on:click={nav} class="navbar-item" href="/mf2">Notes</a>
-        <a on:click={nav} class="navbar-item" href="/pages/uses">Uses</a>
-        <a on:click={nav} class="navbar-item" href="/contact">Contact</a>
-        <a on:click={nav} class="navbar-item" href="/follow">Follow</a>
+        <a onclick={nav} class="navbar-item" href="/">Home</a>
+        <a onclick={nav} class="navbar-item" href="/projects">Projects</a>
+        <a onclick={nav} class="navbar-item" href="/blog">Blog</a>
+        <a onclick={nav} class="navbar-item" href="/mf2">Notes</a>
+        <a onclick={nav} class="navbar-item" href="/pages/uses">Uses</a>
+        <a onclick={nav} class="navbar-item" href="/contact">Contact</a>
+        <a onclick={nav} class="navbar-item" href="/follow">Follow</a>
       </div>
     {/if}
   </div>

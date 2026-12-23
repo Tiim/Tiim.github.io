@@ -2,7 +2,7 @@
   import mf2 from "$content/mf2.json";
   import NoteEntry from "#lib/NoteEntry.svelte";
 
-  export let data;
+  let { data } = $props();
 
   const tabs = [
     { label: "Posts", match: () => true },
@@ -12,17 +12,20 @@
     { label: "Reposts", match: (n) => n.type === "repost" },
   ];
 
-  let active = tabs[0];
+  // raw: the tabs are compared by identity, a deep state proxy would break that
+  let active = $state.raw(tabs[0]);
 
-  $: available = tabs.filter((t) => data.notes.some(t.match));
-  $: visible = data.notes.filter(active.match);
-  $: oldest = data.notes.at(-1)?.date;
-  $: since = oldest
-    ? new Date(oldest).toLocaleDateString(undefined, {
-        month: "long",
-        year: "numeric",
-      })
-    : null;
+  const available = $derived(tabs.filter((t) => data.notes.some(t.match)));
+  const visible = $derived(data.notes.filter(active.match));
+  const oldest = $derived(data.notes.at(-1)?.date);
+  const since = $derived(
+    oldest
+      ? new Date(oldest).toLocaleDateString(undefined, {
+          month: "long",
+          year: "numeric",
+        })
+      : null,
+  );
   const handle = "@" + new URL(mf2.url).hostname;
 </script>
 
@@ -55,9 +58,9 @@
       {#each available as tab}
         <button
           type="button"
-          class:active={active === tab}
+          class={{ active: active === tab }}
           aria-pressed={active === tab}
-          on:click={() => (active = tab)}
+          onclick={() => (active = tab)}
         >
           {tab.label}
         </button>

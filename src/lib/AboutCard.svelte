@@ -1,6 +1,6 @@
 <script>
   import mf2 from "$content/mf2.json";
-  export let about;
+  let { about } = $props();
 </script>
 
 <div class="author-info p-author h-card">

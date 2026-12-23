@@ -2,7 +2,7 @@
   import PostCard from "#lib/PostCard.svelte";
   import MicroPostCard from "#lib/MicroPostCard.svelte";
 
-  export let posts = [];
+  let { posts = [] } = $props();
 </script>
 
 <div class="proj-wrap">

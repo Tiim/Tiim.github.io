@@ -3,8 +3,8 @@
   import { onMount } from "svelte";
   import AboutCard from "./AboutCard.svelte";
   import PubDate from "./pub-date.svelte";
-  export let site;
-  export let about = null;
+
+  let { site, about = null, outro } = $props();
 
   onMount(async () => {
     if (document.querySelector("pre.mermaid")) {
@@ -14,8 +14,7 @@
     }
   });
 
-  let prefix;
-  $: prefix =
+  const prefix = $derived(
     {
       rsvp: "💌RSVP: ",
       reply: "🗨️Reply: ",
@@ -23,7 +22,8 @@
       like: "❤️Like: ",
       projects: "⚙️Project: ",
       note: "📔 ",
-    }[site?.type] || "";
+    }[site?.type] || "",
+  );
 
   // Helper to add base path only to relative URLs
   function resolveUrl(url) {
@@ -113,7 +113,7 @@
       </div>
     {/if}
 
-    <slot name="outro" />
+    {@render outro?.()}
 
     <AboutCard {about} />
 

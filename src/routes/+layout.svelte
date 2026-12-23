@@ -4,13 +4,13 @@
   import "normalize.css";
   import "../app.css";
 
-  export let data;
+  let { data, children } = $props();
 </script>
 
 <div id="app">
   <Header />
   <div class="section">
-    <slot />
+    {@render children()}
   </div>
   <div>
     <Footer {data} />
