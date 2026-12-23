@@ -127,7 +127,7 @@ collections:
       - name: body
         label: Body
         widget: markdown
-        hint: "Markdown. [[wikilinks]] show as plain text."
+        hint: "Markdown."
 
   - name: projects
     label: Projects
@@ -197,7 +197,7 @@ collections:
       - name: body
         label: Body
         widget: markdown
-        hint: "Markdown. [[wikilinks]] show as plain text."
+        hint: "Markdown."
 
   - name: pages
     label: Pages
@@ -260,7 +260,7 @@ collections:
       - name: body
         label: Body
         widget: markdown
-        hint: "Markdown. [[wikilinks]] show as plain text."
+        hint: "Markdown."
 
   - name: notes
     label: Notes (mf2)

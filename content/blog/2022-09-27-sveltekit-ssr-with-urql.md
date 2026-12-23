@@ -154,7 +154,7 @@ export const load = async (event) => {
 
 ### Problem 2 - Authentication
 
-We will look at the same `load` function as [[#Problem 1 - Svelte and urql Reactivity]]: the function creates a urql client with the fetch function from the event object and uses this client to send a query.
+We will look at the same `load` function as in "Problem 1 - Svelte and urql Reactivity": the function creates a urql client with the fetch function from the event object and uses this client to send a query.
 
 Sometimes however the GraphQL API requires authentication in the form of a cookie to allow access.
 

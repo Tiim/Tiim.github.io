@@ -46,7 +46,7 @@ The content system is the core of the site, loading and processing markdown file
 
 - **Markdown processor** (`src/lib/markdown.js`): `process(fileName)` converts markdown files using a unified/remark/rehype pipeline:
   - Parses frontmatter (YAML)
-  - Custom remark plugins: absoluteLink, hideWikilink, highlight
+  - Custom remark plugins: absoluteLink, highlight
   - Custom rehype plugins: callout
   - Adds external link attributes (nofollow, noopener, noreferrer)
   - Generates microformats2 markup for IndieWeb post types (reply, like, repost, rsvp, photo, note)
@@ -93,7 +93,6 @@ All routes use `+page.server.js` to load content via `getContent()` at build tim
 Located in `src/lib/markdown/`:
 
 - `remarkAbsoluteLink.js` - Converts relative markdown links to absolute URLs
-- `remarkHideWikilink.js` - Hides Obsidian-style wikilinks
 - `remarkHighlight.js` - Syntax highlighting
 - `rehypeCallout.js` - Custom callout/admonition blocks
 - `extractAbstract.js` - Extracts content summary
