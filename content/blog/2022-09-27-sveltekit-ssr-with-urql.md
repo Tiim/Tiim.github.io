@@ -154,7 +154,7 @@ export const load = async (event) => {
 
 ### Problem 2 - Authentication
 
-We will look at the same `load` function as [[#Problem 1 - Svelte and urql Reactivity]]: the function creates a urql client with the fetch function from the event object and uses this client to send a query.
+We will look at the same `load` function as in "Problem 1 - Svelte and urql Reactivity": the function creates a urql client with the fetch function from the event object and uses this client to send a query.
 
 Sometimes however the GraphQL API requires authentication in the form of a cookie to allow access.
 
@@ -308,26 +308,3 @@ Even though I think this solution is not too bad, I wish @urql/svelte would impl
 > I will try to update this article as I update my codebase to newer versions.
 
 If this post helped you, or you found a better or different way to solve SSR with urql, please let me know in the comments, write me an email or tag me on twitter [@TiimB](https://twitter.com/TiimB).
-
-%%
-
-## 📎 Related
-
-- [[Blog Posts]]
-- [[Svelte (Library)|Sveltekit]]
-- [[urql (Library)]]
-
-## 📇 Additional Metadata
-
-- 🗂 Type:: #type/content/blog-post
-- 📝 Status:: #status/in-progress
-- 🔐 Visibility::
-- 👥 Team::
-- 🗨 Language: #lang/en
-
-**Personal**
-
-- 👍 Recommended By::
-- 🔮 Inspired By::
-- 👨‍🎓 Lecturer::
-- 📕 Author:: [[@Tim Bachmann]]

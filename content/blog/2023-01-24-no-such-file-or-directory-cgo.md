@@ -20,25 +20,3 @@ To include libc into the container, I simply changed the base image from `scratc
 As a bonus I got to delete the `/usr/share/zoneinfo` and `ca-certificates.crt` files, and rely on those provided by alpine.
 
 You can see the commit to IndieGo [here](https://github.com/Tiim/IndieGo/commit/63968814de7e39f295386bf398b583aa8bf0411c).
-
-%%
-
-## 📎 Related
-
--
-- [[Blog Posts]]
-
-## 📇 Additional Metadata
-
-- 🗂 Type:: #type/content/blog-post
-- 📝 Status::
-- 🔐 Visibility::
-- 👥 Team::
-- 🗨 Language: #lang/en
-
-**Personal**
-
-- 👍 Recommended By::
-- 🔮 Inspired By::
-- 👨‍🎓 Lecturer::
-- 📕 Author::

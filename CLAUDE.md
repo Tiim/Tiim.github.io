@@ -48,7 +48,7 @@ The content system is the core of the site, loading and processing markdown file
 
 - **Markdown processor** (`src/lib/markdown.js`): `process(fileName)` converts markdown files using a unified/remark/rehype pipeline:
   - Parses frontmatter (YAML)
-  - Custom remark plugins: absoluteLink, hideWikilink, highlight
+  - Custom remark plugins: absoluteLink, highlight
   - Custom rehype plugins: callout, mermaid
   - Adds external link attributes (nofollow, noopener, noreferrer)
   - Generates microformats2 markup for replies, likes, reposts, RSVPs and syndication links
@@ -99,7 +99,6 @@ Content pages use `+page.server.js`, and the feeds and manifest `+server.js`, to
 Located in `src/lib/markdown/`:
 
 - `remarkAbsoluteLink.js` - Converts relative markdown links to absolute URLs
-- `remarkHideWikilink.js` - Hides Obsidian-style wikilinks
 - `remarkHighlight.js` - Turns `==text==` into `<mark>`
 - `rehypeCallout.js` - Custom callout/admonition blocks
 - `rehypeMermaid.js` - Prepares mermaid code blocks for client-side rendering
@@ -129,4 +128,3 @@ The site implements IndieWeb standards:
 - Content is cached in production but reloaded on each request in dev mode
 - Assets are copied from content/assets/ to static/assets/ by the dev/build scripts; restart the dev server after adding one
 - Unpublished content is skipped in production but shown in dev mode
-- All markdown files support `%%comment%%` syntax for inline comments (stripped during processing)

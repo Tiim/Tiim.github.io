@@ -74,24 +74,3 @@ Luckily I did not have to implement any of this myself apart from some glue code
 The next thing on my roadmap is implementing IndieAuth. Although not because I have a real use case for it, but because I'm interested in OAuth, the underlying standard, and this seems like a good opportunity to get a deeper understanding of the protocol.
 
 Although, before I start implementing the next things, I should probably focus on writing blog posts first. There is no use in the most advanced blogging system if I can't be bothered to write anything.
-
-%%
-
-## 📎 Related
-
--
-
-## 📇 Additional Metadata
-
-- 🗂 Type:: #type/content/blog-post
-- 📝 Status:: #status/in-progress
-- 🔐 Visibility::
-- 👥 Team::
-- 🗨 Language: #lang/en
-
-**Personal**
-
-- 👍 Recommended By::
-- 🔮 Inspired By::
-- 👨‍🎓 Lecturer::
-- 📕 Author::

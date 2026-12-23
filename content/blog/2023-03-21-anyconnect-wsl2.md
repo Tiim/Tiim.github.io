@@ -145,25 +145,3 @@ wsl.exe --shutdown
 This will first clear the immutable flag off `/etc/resolv.conf`, and delete it. Next, it will delete `/etc/wsl.conf` if you have a backup of a previous `wsl.conf` file, you can replace it with that. At last, we shutdown WSL again for the changes to take effect.
 
 Unfortunately, this is quite a procedure to get a VPN to work with WSL2, but I'm hopeful that this will soon not be necessairy anymore.
-
-%%
-
-## 📎 Related
-
-- [[WSL2 Cisco AnyConnect VPN]]
-- [[Blog Posts]]
-
-## 📇 Additional Metadata
-
-- 🗂 Type:: #type/content/blog-post
-- 📝 Status::
-- 🔐 Visibility::
-- 👥 Team::
-- 🗨 Language: #lang/en
-
-**Personal**
-
-- 👍 Recommended By::
-- 🔮 Inspired By::
-- 👨‍🎓 Lecturer::
-- 📕 Author::

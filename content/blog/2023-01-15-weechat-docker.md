@@ -91,24 +91,3 @@ If you liked this post, consider subscribing to my blog via [RSS](https://tiim.c
 > I have found that at the beginning of a session, the input to weechat doesn't seem to work. Sometimes weechat refuses to let me type anything and/or doesn't recognize mouse events.
 > After a while of spamming keys and `Alt-m` (toggle mouse mode), it seems to fix itself most of the time.
 > I have no idea if thats a problem with weechat, with docker or with ssh, and so far have not found a solution for this. If you have the same problem or even know how to fix it, feel free to reach out.
-
-%%
-
-## 📎 Related
-
--
-
-## 📇 Additional Metadata
-
-- 🗂 Type:: #type/content/blog-post
-- 📝 Status::
-- 🔐 Visibility::
-- 👥 Team::
-- 🗨 Language: #lang/en
-
-**Personal**
-
-- 👍 Recommended By::
-- 🔮 Inspired By::
-- 👨‍🎓 Lecturer::
-- 📕 Author::
