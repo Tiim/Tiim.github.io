@@ -4,4 +4,4 @@
   let { data } = $props();
 </script>
 
-<MarkdownSite site={data.project} about={data.about} />
+<MarkdownSite site={data.project} description={data.description} about={data.about} />

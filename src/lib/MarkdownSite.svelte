@@ -1,29 +1,36 @@
 <script>
   import { asset } from "$app/paths";
-  import { onMount } from "svelte";
   import AboutCard from "./AboutCard.svelte";
   import PubDate from "./pub-date.svelte";
+  import { absoluteUrl } from "./url.js";
 
-  let { site, about = null, outro } = $props();
+  let { site, description = "", about = null, outro } = $props();
 
-  onMount(async () => {
-    if (document.querySelector("pre.mermaid")) {
-      const mermaid = (await import("mermaid")).default;
-      mermaid.initialize({ startOnLoad: false, theme: "dark" });
-      await mermaid.run();
-    }
+  const ogImage = $derived(absoluteUrl(site.cover_image));
+
+  /** @type {HTMLElement} */
+  let contentElement;
+
+  // SvelteKit reuses this component when navigating between posts, so this has
+  // to run again for every new content. Effects run after the DOM is updated.
+  $effect(() => {
+    if (site.html) renderDiagrams(contentElement);
   });
 
-  const prefix = $derived(
-    {
-      rsvp: "💌RSVP: ",
-      reply: "🗨️Reply: ",
-      repost: "🔁Share: ",
-      like: "❤️Like: ",
-      projects: "⚙️Project: ",
-      note: "📔 ",
-    }[site?.type] || "",
-  );
+  /** @param {HTMLElement} container */
+  async function renderDiagrams(container) {
+    const nodes = [...container.querySelectorAll("pre.mermaid")];
+    if (nodes.length === 0) return;
+    try {
+      const mermaid = (await import("mermaid")).default;
+      mermaid.initialize({ startOnLoad: false, theme: "dark" });
+      // The user may have left the page while mermaid was loading. Diagrams
+      // that are already rendered are skipped by mermaid.
+      await mermaid.run({ nodes: nodes.filter((node) => node.isConnected) });
+    } catch (error) {
+      console.error("Could not render the mermaid diagrams", error);
+    }
+  }
 
   // Helper to add base path only to relative URLs
   function resolveUrl(url) {
@@ -41,7 +48,9 @@
   <title>{site.title} - Tim Bachmann</title>
   <meta property="og:title" content={site.title || "Tim Bachmann"} />
   <meta property="og:type" content="article" />
-  <meta property="og:description" content={site.description} />
+  {#if description}
+    <meta property="og:description" content={description} />
+  {/if}
   {#if site.date}
     <meta property="article:published_time" content={site.date} />
   {/if}
@@ -55,8 +64,8 @@
   {#each site.tags as tag}
     <meta property="article:tag" content={tag} />
   {/each}
-  {#if site.cover_image}
-    <meta property="og:image" content={resolveUrl(site.cover_image)} />
+  {#if ogImage}
+    <meta property="og:image" content={ogImage} />
   {/if}
 </svelte:head>
 
@@ -71,7 +80,7 @@
       </figure>
     {/if}
 
-    <h1>{prefix}<span class="p-name">{site.title || ""}</span></h1>
+    <h1><span class="p-name">{site.title || ""}</span></h1>
     {#if !site.published}
       <p class="notification">This site is not published!</p>
     {/if}
@@ -101,17 +110,9 @@
         </ul>
       </blockquote>
     {/if}
-    <div class="e-content content">
+    <div class="e-content content" bind:this={contentElement}>
       {@html site.html}
     </div>
-
-    {#if site.photos}
-      <div class="images">
-        {#each site.photos as photo}
-          <img class="u-photo" alt={photo.alt} src={photo.url} />
-        {/each}
-      </div>
-    {/if}
 
     {@render outro?.()}
 

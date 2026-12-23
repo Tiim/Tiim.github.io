@@ -151,6 +151,11 @@ collections:
         label: Title
         widget: string
         hint: "Shown as the page heading, in lists and in the browser tab."
+      - name: description
+        label: Description
+        widget: text
+        required: false
+        hint: "Optional. One or two sentences, shown in lists and link previews. Defaults to the first paragraph."
       - name: section
         label: Section
         widget: select

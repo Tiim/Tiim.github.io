@@ -1,11 +1,12 @@
 <script>
   import AboutCard from "#lib/AboutCard.svelte";
   import NoteEntry from "#lib/NoteEntry.svelte";
+  import { absoluteUrl } from "#lib/url.js";
   let { data } = $props();
 
   const note = $derived(data.post);
   const title = $derived(note.title || note.displayTitle);
-  const image = $derived(note.photos?.[0]?.url);
+  const image = $derived(absoluteUrl(note.photos?.[0]?.url));
 </script>
 
 <svelte:head>

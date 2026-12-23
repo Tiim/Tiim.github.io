@@ -1,7 +1,8 @@
+import { toCard } from "#lib/cards.js";
 import { getContent } from "#lib/content.js";
 
 export async function load() {
-  let posts = (await getContent()).allBlogPosts;
+  const content = await getContent();
 
-  return { posts };
+  return { posts: content.allBlogPosts.map(toCard) };
 }
