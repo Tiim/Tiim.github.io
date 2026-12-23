@@ -1,3 +1,4 @@
+import { toCard } from "#lib/cards.js";
 import { getContent } from "#lib/content.js";
 
 export async function load() {
@@ -16,7 +17,7 @@ function groupBy(array) {
   );
   const sections = Object.keys(group).map((k) => ({
     section: k,
-    values: group[k],
+    values: group[k].map(toCard),
   }));
   sections.sort(compare);
   return sections;
