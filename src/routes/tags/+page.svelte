@@ -2,6 +2,10 @@
   let { data } = $props();
 </script>
 
+<svelte:head>
+  <title>Tags - Tim Bachmann</title>
+</svelte:head>
+
 <div class="container">
   <div class="section has-text-centered">
     <h1>Tags 🏷️</h1>

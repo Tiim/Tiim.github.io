@@ -30,7 +30,7 @@ to write down what my current setup looks like.
 ![](https://media.tiim.ch/0887e318-9359-4753-abaf-49ae7c26dfcd.webp)
 
 As mentioned, everything is hosted in docker containers. Generally, I try to keep everything in docker-compose, since this allows me to specify the settings of the container once, and easily modify it later.
-To have multiple services available on port 80 and 443, I use the [[Traeffik (Software)]] reverse proxy. I use Traefik without a config file, meaning it pulls the routes and rules directly from the labels of the
+To have multiple services available on port 80 and 443, I use the Traefik reverse proxy. I use Traefik without a config file, meaning it pulls the routes and rules directly from the labels of the
 running containers on the VPS. This makes it easy to launch a new service and have its reverse proxy config directly in the docker-compose file.
 
 Since many services use a database, and Postgres seems to be supported by many open-source projects, I decided to have a central Postgres instance running in a docker container. This allows me to
@@ -67,8 +67,8 @@ In general, I seem to have built a worse subset of Kubernetes myself, just witho
 
 ## My plan for the future
 
-I am planning to replace docker with Kubernetes, specifically [[K3s (Software)]], a very lightweight and mostly "batteries included" Kubernetes distribution.
+I am planning to replace docker with Kubernetes, specifically K3s, a very lightweight and mostly "batteries included" Kubernetes distribution.
 Ansible will stay, but only as a tool to set up and configure the OS, install dependencies, and install and run K3S. Deployment of services I either want to do directly using the kubectl command line tool, or more likely using
-[[ArgoCD (Software)|ArgoCD]], a project that pulls Kubernetes manifests from a Git repository and automatically deploys it.
+ArgoCD, a project that pulls Kubernetes manifests from a Git repository and automatically deploys it.
 
-For the configuration, I will take a look at [[Helm (Software)]].
+For the configuration, I will take a look at Helm.

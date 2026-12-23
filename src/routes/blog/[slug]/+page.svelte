@@ -6,7 +6,7 @@
   );
 </script>
 
-<MarkdownSite site={data.post} about={data.about}>
+<MarkdownSite site={data.post} description={data.description} about={data.about}>
   {#snippet outro()}
     <div class="outro">
       <em>

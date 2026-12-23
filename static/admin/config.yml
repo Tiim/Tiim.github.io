@@ -127,7 +127,7 @@ collections:
       - name: body
         label: Body
         widget: markdown
-        hint: "Markdown. Text between %% marks is a hidden comment; [[wikilinks]] show as plain text."
+        hint: "Markdown."
 
   - name: projects
     label: Projects
@@ -151,6 +151,11 @@ collections:
         label: Title
         widget: string
         hint: "Shown as the page heading, in lists and in the browser tab."
+      - name: description
+        label: Description
+        widget: text
+        required: false
+        hint: "Optional. One or two sentences, shown in lists and link previews. Defaults to the first paragraph."
       - name: section
         label: Section
         widget: select
@@ -197,7 +202,7 @@ collections:
       - name: body
         label: Body
         widget: markdown
-        hint: "Markdown. Text between %% marks is a hidden comment; [[wikilinks]] show as plain text."
+        hint: "Markdown."
 
   - name: pages
     label: Pages
@@ -260,7 +265,7 @@ collections:
       - name: body
         label: Body
         widget: markdown
-        hint: "Markdown. Text between %% marks is a hidden comment; [[wikilinks]] show as plain text."
+        hint: "Markdown."
 
   - name: notes
     label: Notes (mf2)

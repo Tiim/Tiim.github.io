@@ -6,15 +6,15 @@ import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import rehypeExternalLinks from "rehype-external-links";
 import { CORE_SCHEMA, load, mergeTag, timestampTag } from "js-yaml";
-import fs from "fs-extra";
+import { readFile } from "node:fs/promises";
 import { dev } from "$app/environment";
 import extractAbstract from "./markdown/extractAbstract";
 import slugify from "slugify";
+import { validateFrontmatter } from "./frontmatter";
 import { rehypeCallout } from "./markdown/rehypeCallout";
 import { rehypeMermaid } from "./markdown/rehypeMermaid";
 import { remarkHighlight } from "./markdown/remarkHighlight";
-import { remarkAbsoluteLink } from "./markdown/remarkAbsoluteLink";
-import { remarkHideWikilink } from "./markdown/remarkHideWikilink";
+import { remarkRootRelativeLink } from "./markdown/remarkRootRelativeLink";
 
 // js-yaml only parses dates and merge keys when asked to. YAML11_SCHEMA would
 // include both, but also turns `rsvp: yes` into a boolean.
@@ -27,16 +27,26 @@ const parseYaml = (str) => load(str, { schema: frontmatterSchema });
  * @returns {Promise<{html: string, slug: string} & Record<string,any>>}
  */
 export async function process(fileName) {
-  const str = await fs.readFile(`content/` + fileName, "utf8");
-
-  const string = stripComments(str);
+  const str = await readFile(`content/` + fileName, "utf8");
 
   let md = unified()
     .use(remarkParse)
-    .use(remarkAbsoluteLink)
+    .use(remarkRootRelativeLink)
     .use(remarkFrontmatter)
-    .use(remarkHideWikilink)
-    .use(remarkExtractFrontmatter, { yaml: parseYaml })
+    .use(remarkExtractFrontmatter, {
+      yaml: (yaml) => {
+        try {
+          return parseYaml(yaml);
+        } catch (err) {
+          throw new Error(
+            `Invalid YAML in the frontmatter of content/${fileName}: ${err.message}`,
+            { cause: err },
+          );
+        }
+      },
+      name: "frontmatter",
+      throws: true,
+    })
     .use(remarkHighlight)
     .use(extractAbstract)
     .use(remarkRehype)
@@ -45,11 +55,15 @@ export async function process(fileName) {
     .use(rehypeExternalLinks, { rel: ["nofollow", "noopener", "noreferrer"] })
     .use(rehypeStringify);
 
-  const processed = await md.process(string);
+  const processed = await md.process(str);
+  const { frontmatter = {}, ...data } = processed.data;
   /**
    * @type {Record<string, any>}
    */
-  const metadata = processed.data;
+  const metadata = {
+    ...validateFrontmatter(fileName, frontmatter),
+    ...data,
+  };
   const html = processed.toString("utf-8");
 
   const tags =
@@ -75,25 +89,6 @@ export async function process(fileName) {
     metadata.type = "article";
   }
 
-  if (!metadata.date && metadata.published) {
-    throw new Error(`No date in ${fileName}`);
-  }
-
-  // err when we use date without time value, for all entries after 2023-01-29
-  const d = metadata.date;
-  if (
-    d &&
-    d.getTime() > new Date("2023-01-29T08:45:25.000Z").getTime() &&
-    d.getUTCHours() === 0 &&
-    d.getUTCMinutes() === 0 &&
-    d.getUTCSeconds() === 0
-  ) {
-    console.log(d);
-    throw new Error(
-      `No time value in date frontmatter, (the time is midnight): ${fileName}`,
-    );
-  }
-
   if (!metadata.cover_image) {
     metadata.cover_image = metadata.photos?.[0]?.url;
   }
@@ -115,13 +110,10 @@ export async function process(fileName) {
 }
 
 export function renderString(string) {
-  string = stripComments(string);
-
   return unified()
     .use(remarkParse)
     .use(remarkHighlight)
-    .use(remarkHideWikilink)
-    .use(remarkAbsoluteLink)
+    .use(remarkRootRelativeLink)
     .use(remarkRehype)
     .use(rehypeExternalLinks, { rel: ["nofollow", "noopener", "noreferrer"] })
     .use(rehypeCallout)
@@ -130,40 +122,53 @@ export function renderString(string) {
     .toString("utf-8");
 }
 
-function stripComments(str) {
-  const parts = str.split("%%").filter((part, i) => i % 2 === 0);
-  return parts.join("");
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
+/**
+ * Link with escaped url and text. Only http(s) urls are linked, the urls can
+ * come from other sites.
+ */
+function mf2Link(className, url, text) {
+  const isWebUrl =
+    URL.canParse(url, "https://tiim.ch") &&
+    /^https?:$/.test(new URL(url, "https://tiim.ch").protocol);
+  if (!isWebUrl) return escapeHtml(text);
+  return `<a class="${className}" href="${escapeHtml(url)}">${escapeHtml(text)}</a>`;
+}
+
+/**
+ * The markup is HTML with all metadata escaped, the summary is plain text.
+ */
 function getMf2Markup(metadata, html) {
   let prefixMarkup = "";
   let suffixMarkup = "";
   let summary = "";
   if (metadata.in_reply_to) {
     const reply = metadata.in_reply_to;
-    prefixMarkup += `<p>This post is in reply to "<a class="u-in-reply-to" href="${
-      reply.url
-    }">${reply.name || reply.author?.name || reply.url}</a>"</p>`;
-    summary += `💬 In reply to: ${
-      reply.name || reply.author?.name || reply.url
-    }`;
+    const text = reply.name || reply.author?.name || reply.url;
+    prefixMarkup += `<p>This post is in reply to "${mf2Link("u-in-reply-to", reply.url, text)}"</p>`;
+    summary += `💬 In reply to: ${text}`;
   }
   if (metadata.like_of) {
     const like = metadata.like_of;
-    prefixMarkup += `<p>Liked <a class="u-like-of" href="${like.url}">${
-      like.name || like.content || like.url
-    }</a></p>`;
-    summary += `❤️ Liked: ${like.name || like.content || like.url}`;
+    const text = like.name || like.content || like.url;
+    prefixMarkup += `<p>Liked ${mf2Link("u-like-of", like.url, text)}</p>`;
+    summary += `❤️ Liked: ${text}`;
   }
   if (metadata.repost_of) {
     const repost = metadata.repost_of;
-    prefixMarkup += `<p>Reposted <a class="u-repost-of" href="${repost.url}">${
-      repost.name || repost.url
-    }</a></p>`;
-    summary += `♺Shared: ${repost.name || repost.url}`;
+    const text = repost.name || repost.url;
+    prefixMarkup += `<p>Reposted ${mf2Link("u-repost-of", repost.url, text)}</p>`;
+    summary += `♺Shared: ${text}`;
   }
   if (metadata.rsvp) {
-    prefixMarkup += `<p>RSVP: <span class="p-rsvp">${metadata.rsvp}</span></p>`;
+    prefixMarkup += `<p>RSVP: <span class="p-rsvp">${escapeHtml(metadata.rsvp)}</span></p>`;
     summary += `💌 RSVP: ${metadata.rsvp}`;
   }
   if (metadata.syndication && metadata.syndication.length) {
@@ -172,8 +177,8 @@ function getMf2Markup(metadata, html) {
     }
     suffixMarkup += `<blockquote class="syndication">This post is also on <ul>`;
     metadata.syndication.forEach((syndication) => {
-      const url = new URL(syndication);
-      suffixMarkup += `<li><a class="u-syndication" href="${syndication}">${url.hostname}</a></li>`;
+      const text = new URL(syndication).hostname || syndication;
+      suffixMarkup += `<li>${mf2Link("u-syndication", syndication, text)}</li>`;
     });
     suffixMarkup += `</ul></blockquote>`;
   }

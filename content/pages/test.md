@@ -175,7 +175,3 @@ Incididunt in culpa cupidatat mollit cillum qui proident sit. In cillum aliquip 
 [![Manny Pacquiao](http://placekitten.com/250/100)](https://youtu.be/s6bCmZmy9aQ)
 
 Reprehenderit non eu quis in ad elit esse qui aute id [incididunt](#!) dolore cillum. Esse laboris consequat dolor anim exercitation tempor aliqua deserunt velit magna laboris. Culpa culpa minim duis amet mollit do quis amet commodo nulla irure.
-
-## Comments
-
-This is part of a sentence, %% the rest is commented out %%.

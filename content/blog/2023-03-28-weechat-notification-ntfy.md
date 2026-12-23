@@ -51,39 +51,3 @@ We call the `/trigger` command with the `addreplace` subcommand. This subcommand
 Don't forget to subscribe to the ntfy topic on your phone or whatever device you want to receive the notification on.
 
 The possibilities with the trigger plugin are endless, I hope this inspires you to build your own customizations using weechat.
-
-%%
-
-## Checklist
-
-- [x] Finish writing text
-- [x] Thumbnail Created
-  - [x] Resized to 1024x512
-  - [x] Uploaded using uplog
-  - [x] Prompt text or description added
-- [ ] Date set to timestamp
-- [x] Reviewed using grammarly
-- [x] Transferred to website/content folder
-- [x] Removed heading
-- [ ] Reread on dev site
-
-## 📎 Related
-
-- [[Blog Posts]]
-- [[WeeChat (Software)]]
-- [[ntfy.sh (Service)]]
-
-## 📇 Additional Metadata
-
-- 🗂 Type:: #type/content/blog-post
-- 📝 Status:: #status/ready
-- 🔐 Visibility::
-- 👥 Team::
-- 🗨 Language: #lang/en
-
-**Personal**
-
-- 👍 Recommended By::
-- 🔮 Inspired By::
-- 👨‍🎓 Lecturer::
-- 📕 Author::

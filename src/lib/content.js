@@ -1,15 +1,23 @@
+import { readdir } from "node:fs/promises";
 import { dev } from "$app/environment";
 import { error } from "@sveltejs/kit";
 import { process } from "./markdown";
 import mf2 from "$content/mf2.json";
-import recursiveReadDir from "recursive-readdir";
 
-let content = null;
-export async function getContent() {
-  if (content && !dev) {
-    return content;
+let contentPromise = null;
+export function getContent() {
+  if (dev) {
+    return loadContent();
   }
+  // Cache the promise instead of the result, so that concurrent calls share it.
+  contentPromise ??= loadContent().catch((err) => {
+    contentPromise = null;
+    throw err;
+  });
+  return contentPromise;
+}
 
+async function loadContent() {
   const allBlogPosts = await loadBlogPosts();
 
   const pages = await loadPages();
@@ -25,7 +33,7 @@ export async function getContent() {
 
   allContent.sort(byDateDesc);
 
-  content = {
+  return {
     allBlogPosts,
     pages,
     projects,
@@ -43,8 +51,6 @@ export async function getContent() {
       throw new error(404, "Can't find content with slug: " + slug);
     },
   };
-
-  return content;
 }
 
 function blogPostsToTagMap(...posts) {
@@ -142,17 +148,28 @@ function timestamp({ date }) {
 }
 
 async function loadMarkdownFolder(folder) {
-  const dir = await recursiveReadDir("content/" + folder);
-  // The order of recursiveReadDir can change between runs.
+  const dir = await readdir("content/" + folder, { recursive: true });
+  // The order of readdir can change between runs.
   dir.sort();
-  const files = await Promise.all(
+  const results = await Promise.allSettled(
     dir
       .filter((fileName) => /.+\.md$/.test(fileName))
-      .map((fn) => fn.substring("content/".length))
+      .map((fn) => `${folder}/${fn}`)
       .map(async (fileName) => {
         const data = await process(fileName);
         return data;
       }),
   );
+  // Report the problems of all files in the folder at once.
+  const errors = results
+    .filter((result) => result.status === "rejected")
+    .map((result) => result.reason);
+  if (errors.length === 1) throw errors[0];
+  if (errors.length) {
+    throw new Error(errors.map((err) => err.message).join("\n\n"), {
+      cause: errors,
+    });
+  }
+  const files = results.map((result) => result.value);
   return files.filter((p) => p).map((p) => ({ ...p, folder }));
 }
