@@ -7,8 +7,6 @@ title: Automated Planning using Property-Directed Reachability with Seed Heurist
 published: true
 modified: 2023-09-18T13:32:00
 description: "Masters Thesis. The goal of this thesis is to implement a pre-processing step to the Property Directed Reachability algorithm, to potentially improve the run-time performance. We use the pattern database heuristic to make use of the planning task structure for the seeding algorithm."
-cover_image: https://media.tiim.ch/023c1722-ac3d-45fd-b66c-9ff319dfc180.webp
-cover_image_txt:
 content_tags:
   - dev
   - planning-system
