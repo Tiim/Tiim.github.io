@@ -47,7 +47,7 @@ export async function GET() {
           link: "https://tiim.ch/",
         },
       ],
-      date: new Date(post.modified || post.date),
+      date: new Date(post.date),
       image,
     });
   });
