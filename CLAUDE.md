@@ -47,12 +47,13 @@ The content system is the core of the site, loading and processing markdown file
   - `queryContent(slug)` - helper to get content by slug, throws a 404 if there is none
 
 - **Markdown processor** (`src/lib/markdown.js`): `process(fileName)` converts markdown files using a unified/remark/rehype pipeline:
-  - Parses frontmatter (YAML)
+  - Parses frontmatter (YAML) and validates it with `src/lib/frontmatter.js`
   - Custom remark plugins: absoluteLink, highlight
   - Custom rehype plugins: callout, mermaid
   - Adds external link attributes (nofollow, noopener, noreferrer)
   - Generates microformats2 markup for replies, likes, reposts, RSVPs and syndication links
-  - Enforces date+time requirement for posts after 2023-01-29
+
+- **Frontmatter schemas** (`src/lib/frontmatter.js`): one zod schema per content folder, checked at load time. Also enforces the date+time requirement for posts after 2023-01-29. Add new frontmatter fields there and in `static/admin/config.yml`. Server only, don't import it in client code
 
 ### Content Structure
 

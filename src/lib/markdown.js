@@ -10,6 +10,7 @@ import { readFile } from "node:fs/promises";
 import { dev } from "$app/environment";
 import extractAbstract from "./markdown/extractAbstract";
 import slugify from "slugify";
+import { validateFrontmatter } from "./frontmatter";
 import { rehypeCallout } from "./markdown/rehypeCallout";
 import { rehypeMermaid } from "./markdown/rehypeMermaid";
 import { remarkHighlight } from "./markdown/remarkHighlight";
@@ -32,7 +33,20 @@ export async function process(fileName) {
     .use(remarkParse)
     .use(remarkAbsoluteLink)
     .use(remarkFrontmatter)
-    .use(remarkExtractFrontmatter, { yaml: parseYaml })
+    .use(remarkExtractFrontmatter, {
+      yaml: (yaml) => {
+        try {
+          return parseYaml(yaml);
+        } catch (err) {
+          throw new Error(
+            `Invalid YAML in the frontmatter of content/${fileName}: ${err.message}`,
+            { cause: err },
+          );
+        }
+      },
+      name: "frontmatter",
+      throws: true,
+    })
     .use(remarkHighlight)
     .use(extractAbstract)
     .use(remarkRehype)
@@ -42,10 +56,14 @@ export async function process(fileName) {
     .use(rehypeStringify);
 
   const processed = await md.process(str);
+  const { frontmatter = {}, ...data } = processed.data;
   /**
    * @type {Record<string, any>}
    */
-  const metadata = processed.data;
+  const metadata = {
+    ...validateFrontmatter(fileName, frontmatter),
+    ...data,
+  };
   const html = processed.toString("utf-8");
 
   const tags =
@@ -69,25 +87,6 @@ export async function process(fileName) {
     metadata.displayTitle = getDisplayTitle(metadata);
   } else {
     metadata.type = "article";
-  }
-
-  if (!metadata.date && metadata.published) {
-    throw new Error(`No date in ${fileName}`);
-  }
-
-  // err when we use date without time value, for all entries after 2023-01-29
-  const d = metadata.date;
-  if (
-    d &&
-    d.getTime() > new Date("2023-01-29T08:45:25.000Z").getTime() &&
-    d.getUTCHours() === 0 &&
-    d.getUTCMinutes() === 0 &&
-    d.getUTCSeconds() === 0
-  ) {
-    console.log(d);
-    throw new Error(
-      `No time value in date frontmatter, (the time is midnight): ${fileName}`,
-    );
   }
 
   if (!metadata.cover_image) {

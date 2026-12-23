@@ -151,7 +151,7 @@ async function loadMarkdownFolder(folder) {
   const dir = await readdir("content/" + folder, { recursive: true });
   // The order of readdir can change between runs.
   dir.sort();
-  const files = await Promise.all(
+  const results = await Promise.allSettled(
     dir
       .filter((fileName) => /.+\.md$/.test(fileName))
       .map((fn) => `${folder}/${fn}`)
@@ -160,5 +160,16 @@ async function loadMarkdownFolder(folder) {
         return data;
       }),
   );
+  // Report the problems of all files in the folder at once.
+  const errors = results
+    .filter((result) => result.status === "rejected")
+    .map((result) => result.reason);
+  if (errors.length === 1) throw errors[0];
+  if (errors.length) {
+    throw new Error(errors.map((err) => err.message).join("\n\n"), {
+      cause: errors,
+    });
+  }
+  const files = results.map((result) => result.value);
   return files.filter((p) => p).map((p) => ({ ...p, folder }));
 }
