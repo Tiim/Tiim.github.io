@@ -3,8 +3,11 @@
   import { onMount } from "svelte";
   import AboutCard from "./AboutCard.svelte";
   import PubDate from "./pub-date.svelte";
+  import { absoluteUrl } from "./url.js";
 
   let { site, about = null, outro } = $props();
+
+  const ogImage = $derived(absoluteUrl(site.cover_image));
 
   onMount(async () => {
     if (document.querySelector("pre.mermaid")) {
@@ -44,8 +47,8 @@
   {#each site.tags as tag}
     <meta property="article:tag" content={tag} />
   {/each}
-  {#if site.cover_image}
-    <meta property="og:image" content={resolveUrl(site.cover_image)} />
+  {#if ogImage}
+    <meta property="og:image" content={ogImage} />
   {/if}
 </svelte:head>
 
