@@ -123,35 +123,53 @@ export function renderString(string) {
     .toString("utf-8");
 }
 
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/**
+ * Link with escaped url and text. Only http(s) urls are linked, the urls can
+ * come from other sites.
+ */
+function mf2Link(className, url, text) {
+  const isWebUrl =
+    URL.canParse(url, "https://tiim.ch") &&
+    /^https?:$/.test(new URL(url, "https://tiim.ch").protocol);
+  if (!isWebUrl) return escapeHtml(text);
+  return `<a class="${className}" href="${escapeHtml(url)}">${escapeHtml(text)}</a>`;
+}
+
+/**
+ * The markup is HTML with all metadata escaped, the summary is plain text.
+ */
 function getMf2Markup(metadata, html) {
   let prefixMarkup = "";
   let suffixMarkup = "";
   let summary = "";
   if (metadata.in_reply_to) {
     const reply = metadata.in_reply_to;
-    prefixMarkup += `<p>This post is in reply to "<a class="u-in-reply-to" href="${
-      reply.url
-    }">${reply.name || reply.author?.name || reply.url}</a>"</p>`;
-    summary += `💬 In reply to: ${
-      reply.name || reply.author?.name || reply.url
-    }`;
+    const text = reply.name || reply.author?.name || reply.url;
+    prefixMarkup += `<p>This post is in reply to "${mf2Link("u-in-reply-to", reply.url, text)}"</p>`;
+    summary += `💬 In reply to: ${text}`;
   }
   if (metadata.like_of) {
     const like = metadata.like_of;
-    prefixMarkup += `<p>Liked <a class="u-like-of" href="${like.url}">${
-      like.name || like.content || like.url
-    }</a></p>`;
-    summary += `❤️ Liked: ${like.name || like.content || like.url}`;
+    const text = like.name || like.content || like.url;
+    prefixMarkup += `<p>Liked ${mf2Link("u-like-of", like.url, text)}</p>`;
+    summary += `❤️ Liked: ${text}`;
   }
   if (metadata.repost_of) {
     const repost = metadata.repost_of;
-    prefixMarkup += `<p>Reposted <a class="u-repost-of" href="${repost.url}">${
-      repost.name || repost.url
-    }</a></p>`;
-    summary += `♺Shared: ${repost.name || repost.url}`;
+    const text = repost.name || repost.url;
+    prefixMarkup += `<p>Reposted ${mf2Link("u-repost-of", repost.url, text)}</p>`;
+    summary += `♺Shared: ${text}`;
   }
   if (metadata.rsvp) {
-    prefixMarkup += `<p>RSVP: <span class="p-rsvp">${metadata.rsvp}</span></p>`;
+    prefixMarkup += `<p>RSVP: <span class="p-rsvp">${escapeHtml(metadata.rsvp)}</span></p>`;
     summary += `💌 RSVP: ${metadata.rsvp}`;
   }
   if (metadata.syndication && metadata.syndication.length) {
@@ -160,8 +178,8 @@ function getMf2Markup(metadata, html) {
     }
     suffixMarkup += `<blockquote class="syndication">This post is also on <ul>`;
     metadata.syndication.forEach((syndication) => {
-      const url = new URL(syndication);
-      suffixMarkup += `<li><a class="u-syndication" href="${syndication}">${url.hostname}</a></li>`;
+      const text = new URL(syndication).hostname || syndication;
+      suffixMarkup += `<li>${mf2Link("u-syndication", syndication, text)}</li>`;
     });
     suffixMarkup += `</ul></blockquote>`;
   }

@@ -25,6 +25,10 @@
   url={`/${post.slug}`}
 >
   <div>
-    {@html post.description || post.abstract}
+    {#if post.description}
+      {post.description}
+    {:else}
+      {@html post.abstract}
+    {/if}
   </div>
 </Card>
