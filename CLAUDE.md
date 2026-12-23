@@ -94,6 +94,8 @@ SvelteKit file-based routing in `src/routes/`:
 
 Content pages use `+page.server.js`, and the feeds and manifest `+server.js`, to load content via `getContent()` at build time.
 
+Dynamic routes export `entries()`, so all published content is prerendered even if nothing links to it.
+
 ### Custom Markdown Plugins
 
 Located in `src/lib/markdown/`:

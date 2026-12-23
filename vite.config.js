@@ -20,21 +20,10 @@ const svgOptions = {
   },
 };
 
+// The default prerender entries cover all static routes, the dynamic routes
+// export `entries()`.
 const kitOptions = {
   adapter: adapter(),
-  prerender: {
-    crawl: true,
-    entries: [
-      "*",
-      "/projects",
-      "/blog",
-      "/blog/rss.xml",
-      "/full-rss.xml",
-      "/webmention-manifest.json",
-      "/tags",
-      "/mf2",
-    ],
-  },
 };
 
 export default defineConfig({
