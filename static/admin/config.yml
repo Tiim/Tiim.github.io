@@ -127,7 +127,7 @@ collections:
       - name: body
         label: Body
         widget: markdown
-        hint: "Markdown. Text between %% marks is a hidden comment; [[wikilinks]] show as plain text."
+        hint: "Markdown. [[wikilinks]] show as plain text."
 
   - name: projects
     label: Projects
@@ -197,7 +197,7 @@ collections:
       - name: body
         label: Body
         widget: markdown
-        hint: "Markdown. Text between %% marks is a hidden comment; [[wikilinks]] show as plain text."
+        hint: "Markdown. [[wikilinks]] show as plain text."
 
   - name: pages
     label: Pages
@@ -260,7 +260,7 @@ collections:
       - name: body
         label: Body
         widget: markdown
-        hint: "Markdown. Text between %% marks is a hidden comment; [[wikilinks]] show as plain text."
+        hint: "Markdown. [[wikilinks]] show as plain text."
 
   - name: notes
     label: Notes (mf2)

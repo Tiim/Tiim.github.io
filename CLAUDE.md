@@ -121,4 +121,3 @@ The site implements IndieWeb standards:
 - Comments are fetched from external API (separate commenting service)
 - Assets must be manually copied from content/assets/ to static/assets/ (automated in dev/build scripts)
 - Unpublished content is skipped in production but shown in dev mode
-- All markdown files support `%%comment%%` syntax for inline comments (stripped during processing)

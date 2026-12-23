@@ -308,26 +308,3 @@ Even though I think this solution is not too bad, I wish @urql/svelte would impl
 > I will try to update this article as I update my codebase to newer versions.
 
 If this post helped you, or you found a better or different way to solve SSR with urql, please let me know in the comments, write me an email or tag me on twitter [@TiimB](https://twitter.com/TiimB).
-
-%%
-
-## 📎 Related
-
-- [[Blog Posts]]
-- [[Svelte (Library)|Sveltekit]]
-- [[urql (Library)]]
-
-## 📇 Additional Metadata
-
-- 🗂 Type:: #type/content/blog-post
-- 📝 Status:: #status/in-progress
-- 🔐 Visibility::
-- 👥 Team::
-- 🗨 Language: #lang/en
-
-**Personal**
-
-- 👍 Recommended By::
-- 🔮 Inspired By::
-- 👨‍🎓 Lecturer::
-- 📕 Author:: [[@Tim Bachmann]]

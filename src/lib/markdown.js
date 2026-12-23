@@ -29,8 +29,6 @@ const parseYaml = (str) => load(str, { schema: frontmatterSchema });
 export async function process(fileName) {
   const str = await fs.readFile(`content/` + fileName, "utf8");
 
-  const string = stripComments(str);
-
   let md = unified()
     .use(remarkParse)
     .use(remarkAbsoluteLink)
@@ -45,7 +43,7 @@ export async function process(fileName) {
     .use(rehypeExternalLinks, { rel: ["nofollow", "noopener", "noreferrer"] })
     .use(rehypeStringify);
 
-  const processed = await md.process(string);
+  const processed = await md.process(str);
   /**
    * @type {Record<string, any>}
    */
@@ -115,8 +113,6 @@ export async function process(fileName) {
 }
 
 export function renderString(string) {
-  string = stripComments(string);
-
   return unified()
     .use(remarkParse)
     .use(remarkHighlight)
@@ -128,11 +124,6 @@ export function renderString(string) {
     .use(rehypeStringify)
     .processSync(string)
     .toString("utf-8");
-}
-
-function stripComments(str) {
-  const parts = str.split("%%").filter((part, i) => i % 2 === 0);
-  return parts.join("");
 }
 
 function getMf2Markup(metadata, html) {
