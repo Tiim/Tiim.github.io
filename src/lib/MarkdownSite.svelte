@@ -5,7 +5,7 @@
   import PubDate from "./pub-date.svelte";
   import { absoluteUrl } from "./url.js";
 
-  let { site, about = null, outro } = $props();
+  let { site, description = "", about = null, outro } = $props();
 
   const ogImage = $derived(absoluteUrl(site.cover_image));
 
@@ -33,7 +33,9 @@
   <title>{site.title} - Tim Bachmann</title>
   <meta property="og:title" content={site.title || "Tim Bachmann"} />
   <meta property="og:type" content="article" />
-  <meta property="og:description" content={site.description} />
+  {#if description}
+    <meta property="og:description" content={description} />
+  {/if}
   {#if site.date}
     <meta property="article:published_time" content={site.date} />
   {/if}
