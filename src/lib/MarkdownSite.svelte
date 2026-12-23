@@ -1,6 +1,5 @@
 <script>
   import { asset } from "$app/paths";
-  import { onMount } from "svelte";
   import AboutCard from "./AboutCard.svelte";
   import PubDate from "./pub-date.svelte";
   import { absoluteUrl } from "./url.js";
@@ -9,13 +8,29 @@
 
   const ogImage = $derived(absoluteUrl(site.cover_image));
 
-  onMount(async () => {
-    if (document.querySelector("pre.mermaid")) {
+  /** @type {HTMLElement} */
+  let contentElement;
+
+  // SvelteKit reuses this component when navigating between posts, so this has
+  // to run again for every new content. Effects run after the DOM is updated.
+  $effect(() => {
+    if (site.html) renderDiagrams(contentElement);
+  });
+
+  /** @param {HTMLElement} container */
+  async function renderDiagrams(container) {
+    const nodes = [...container.querySelectorAll("pre.mermaid")];
+    if (nodes.length === 0) return;
+    try {
       const mermaid = (await import("mermaid")).default;
       mermaid.initialize({ startOnLoad: false, theme: "dark" });
-      await mermaid.run();
+      // The user may have left the page while mermaid was loading. Diagrams
+      // that are already rendered are skipped by mermaid.
+      await mermaid.run({ nodes: nodes.filter((node) => node.isConnected) });
+    } catch (error) {
+      console.error("Could not render the mermaid diagrams", error);
     }
-  });
+  }
 
   // Helper to add base path only to relative URLs
   function resolveUrl(url) {
@@ -95,7 +110,7 @@
         </ul>
       </blockquote>
     {/if}
-    <div class="e-content content">
+    <div class="e-content content" bind:this={contentElement}>
       {@html site.html}
     </div>
 
