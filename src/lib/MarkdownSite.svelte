@@ -14,17 +14,6 @@
     }
   });
 
-  const prefix = $derived(
-    {
-      rsvp: "💌RSVP: ",
-      reply: "🗨️Reply: ",
-      repost: "🔁Share: ",
-      like: "❤️Like: ",
-      projects: "⚙️Project: ",
-      note: "📔 ",
-    }[site?.type] || "",
-  );
-
   // Helper to add base path only to relative URLs
   function resolveUrl(url) {
     if (!url) return url;
@@ -71,7 +60,7 @@
       </figure>
     {/if}
 
-    <h1>{prefix}<span class="p-name">{site.title || ""}</span></h1>
+    <h1><span class="p-name">{site.title || ""}</span></h1>
     {#if !site.published}
       <p class="notification">This site is not published!</p>
     {/if}
@@ -104,14 +93,6 @@
     <div class="e-content content">
       {@html site.html}
     </div>
-
-    {#if site.photos}
-      <div class="images">
-        {#each site.photos as photo}
-          <img class="u-photo" alt={photo.alt} src={photo.url} />
-        {/each}
-      </div>
-    {/if}
 
     {@render outro?.()}
 
