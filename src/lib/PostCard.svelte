@@ -9,9 +9,9 @@
 
   // by content folder, which is the first part of the slug
   const kinds = {
-    blog: { icon: "📝", label: "Blog post" },
-    projects: { icon: "🚀", label: "Project", highlight: true },
-    pages: { icon: "📄", label: "Page" },
+    blog: "Blog post",
+    projects: "Project",
+    pages: "Page",
   };
 
   const kind = $derived(showKind ? kinds[post.slug.split("/")[0]] : undefined);

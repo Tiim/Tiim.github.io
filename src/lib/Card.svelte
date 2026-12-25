@@ -7,33 +7,13 @@
     tags = [],
     date = null,
     url = null,
-    /** Type of content, e.g. { icon: "📝", label: "Blog post" } */
+    /** Type of content, shown as a small tag next to the date */
     kind = null,
     children,
   } = $props();
 </script>
 
-{#snippet published()}
-  <time class="date dt-published" datetime={date}>
-    {new Date(date).toLocaleDateString(
-      undefined,
-      kind ? { year: "numeric", month: "short", day: "numeric" } : undefined,
-    )}
-  </time>
-{/snippet}
-
-<article class={["card h-entry", { highlight: kind?.highlight }]}>
-  {#if kind}
-    <header>
-      <span class="kind">
-        <span aria-hidden="true">{kind.icon}</span>
-        {kind.label}
-      </span>
-      {#if date}
-        {@render published()}
-      {/if}
-    </header>
-  {/if}
+<article class="card h-entry">
   <h3 class="card-header">
     {#if url}
       <a href={url} class="p-name u-url">{title}</a>
@@ -41,8 +21,17 @@
       <span class="p-name">{title}</span>
     {/if}
   </h3>
-  {#if date && !kind}
-    {@render published()}
+  {#if date || kind}
+    <div class="meta">
+      {#if kind}
+        <span class="kind">{kind}</span>
+      {/if}
+      {#if date}
+        <time class="dt-published" datetime={date}>
+          {new Date(date).toLocaleDateString()}
+        </time>
+      {/if}
+    </div>
   {/if}
   <div class="card-content">
     {#if image}
@@ -85,41 +74,25 @@
     font-size: 1rem;
     margin-bottom: 0px;
   }
-  .date {
+  .meta {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
     font-size: 0.8rem;
     color: var(--font-color-light);
     margin-top: 0.5rem;
+  }
+  .kind {
+    padding: 0 0.4rem;
+    border-radius: 0.25rem;
+    background-color: var(--background-color-light-2);
+    color: var(--font-color-muted);
   }
   .card {
     display: flex;
     flex-direction: column;
     justify-content: start;
-  }
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
-    /* as high as the avatar in MicroPostCard, so the labels line up */
-    min-height: 2rem;
-    margin-top: 0.5rem;
-    font-size: 0.85rem;
-  }
-  header .date {
-    margin-top: 0;
-    font-size: inherit;
-  }
-  .kind {
-    font-weight: bold;
-  }
-  .highlight {
-    box-shadow: inset 0 0 0 2px var(--color-syntax-1);
-  }
-  .highlight .kind {
-    padding: 0.2rem 0.7rem;
-    border-radius: 999px;
-    background-color: var(--color-syntax-1);
-    color: var(--color-ui-1);
   }
   .spacer {
     flex-grow: 1;
