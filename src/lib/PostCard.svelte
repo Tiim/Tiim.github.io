@@ -1,7 +1,20 @@
 <script>
   import Card from "./Card.svelte";
 
-  let { post } = $props();
+  let {
+    post,
+    /** Label the card with its type, for lists that mix different types */
+    showKind = false,
+  } = $props();
+
+  // by content folder, which is the first part of the slug
+  const kinds = {
+    blog: { icon: "📝", label: "Blog post" },
+    projects: { icon: "🚀", label: "Project", highlight: true },
+    pages: { icon: "📄", label: "Page" },
+  };
+
+  const kind = $derived(showKind ? kinds[post.slug.split("/")[0]] : undefined);
 
   const linksHtml = $derived(
     Array.isArray(post.links) ? post.links : undefined,
@@ -17,6 +30,7 @@
 
 <Card
   {title}
+  {kind}
   {image}
   tags={post.tags}
   {links}

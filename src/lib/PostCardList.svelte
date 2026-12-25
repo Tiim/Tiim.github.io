@@ -2,7 +2,11 @@
   import PostCard from "#lib/PostCard.svelte";
   import MicroPostCard from "#lib/MicroPostCard.svelte";
 
-  let { posts = [] } = $props();
+  let {
+    posts = [],
+    /** Label blog posts, projects and pages, for lists that mix them */
+    showKind = false,
+  } = $props();
 </script>
 
 <div class="proj-wrap">
@@ -10,7 +14,7 @@
     {#if post.slug?.startsWith("mf2/")}
       <MicroPostCard {post} />
     {:else}
-      <PostCard {post} />
+      <PostCard {post} {showKind} />
     {/if}
   {/each}
 </div>

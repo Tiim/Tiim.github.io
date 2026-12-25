@@ -47,7 +47,7 @@
     </div>
     <div>
       <h2>Recent activity</h2>
-      <PostCardList posts={data.recent} />
+      <PostCardList posts={data.recent} showKind />
       <p>
         <a href="/blog">View all blog posts</a>
         |
