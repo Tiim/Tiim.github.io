@@ -1,5 +1,6 @@
 <script>
   import mf2 from "$content/mf2.json";
+  import { formatDate } from "#lib/date.js";
 
   /** A short-form post from content/mf2 */
   let { post } = $props();
@@ -39,11 +40,7 @@
     {#if date}
       <a class="u-url date" href={permalink}>
         <time class="dt-published" datetime={date.toISOString()}>
-          {date.toLocaleDateString(undefined, {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-          })}
+          {formatDate(date)}
         </time>
       </a>
     {/if}

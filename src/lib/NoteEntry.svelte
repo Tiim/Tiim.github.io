@@ -1,6 +1,7 @@
 <script>
   import { onMount } from "svelte";
   import mf2 from "$content/mf2.json";
+  import { formatDate } from "#lib/date.js";
 
   let {
     /** A post from content/mf2 */
@@ -34,13 +35,7 @@
   const date = $derived(note.date ? new Date(note.date) : null);
   const hasContent = $derived(!!note.contentHtml?.trim());
   const permalink = $derived(`/${note.slug}`);
-  const absoluteDate = $derived(
-    date?.toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    }),
-  );
+  const absoluteDate = $derived(date ? formatDate(date) : null);
 
   // relative times depend on "now", so they are only computed in the browser
   let relativeDate = $state(null);

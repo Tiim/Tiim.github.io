@@ -1,4 +1,6 @@
 <script>
+  import { formatDate } from "#lib/date.js";
+
   let {
     title = "",
     image = null,
@@ -7,13 +9,16 @@
     tags = [],
     date = null,
     url = null,
-    /** Type of content, shown as a small tag next to the date */
+    /** Type of content, shown as a small tag in the top left corner */
     kind = null,
     children,
   } = $props();
 </script>
 
 <article class="card h-entry">
+  {#if kind}
+    <span class="kind">{kind}</span>
+  {/if}
   <h3 class="card-header">
     {#if url}
       <a href={url} class="p-name u-url">{title}</a>
@@ -21,17 +26,10 @@
       <span class="p-name">{title}</span>
     {/if}
   </h3>
-  {#if date || kind}
-    <div class="meta">
-      {#if kind}
-        <span class="kind">{kind}</span>
-      {/if}
-      {#if date}
-        <time class="dt-published" datetime={date}>
-          {new Date(date).toLocaleDateString()}
-        </time>
-      {/if}
-    </div>
+  {#if date}
+    <time class="date dt-published" datetime={date}>
+      {formatDate(date)}
+    </time>
   {/if}
   <div class="card-content">
     {#if image}
@@ -74,16 +72,15 @@
     font-size: 1rem;
     margin-bottom: 0px;
   }
-  .meta {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5rem;
+  .date {
     font-size: 0.8rem;
     color: var(--font-color-light);
     margin-top: 0.5rem;
   }
   .kind {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
     padding: 0 0.4rem;
     border-radius: 0.25rem;
     background-color: var(--background-color-light-2);
