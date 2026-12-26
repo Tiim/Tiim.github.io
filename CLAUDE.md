@@ -88,6 +88,8 @@ SvelteKit file-based routing in `src/routes/`:
 - `/pages/[page_slug]` - Pages from content/pages/
 - `/mf2/[...slug]` - Notes from content/mf2/ (supports nested paths)
 - `/tags/[slug]` - Posts with a tag
+- `/search` - Full text search in the browser with MiniSearch (`src/lib/search.js`)
+- `/search-index.json` - Text of all published content, loaded by `/search`
 - `/contact`, `/follow` - Static pages using content/socialmedia.json
 - `/blog/rss.xml` - RSS feed for blog
 - `/full-rss.xml` - Full RSS feed (all content)

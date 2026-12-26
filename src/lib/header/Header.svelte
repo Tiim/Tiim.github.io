@@ -1,5 +1,6 @@
 <script>
   import mf2 from "$content/mf2.json";
+  import { FA } from "#lib/fa.js";
 
   let mobileOpen = $state(false);
 
@@ -21,6 +22,9 @@
     <a class="navbar-item" href="/contact">Contact</a>
     <a class="navbar-item" href="/follow">Follow</a>
   </div>
+  <a onclick={nav} class="navbar-item search" href="/search" aria-label="Search">
+    <FA icon={["fas", "magnifying-glass"]} />
+  </a>
   <details bind:open={mobileOpen} class="navbar-menu mobile">
     <summary class="toggle" aria-label="Menu">
       <span></span>
@@ -120,7 +124,7 @@
   .navbar-menu.mobile {
     display: none;
   }
-  @media only screen and (max-width: 800px) {
+  @media only screen and (max-width: 900px) {
     .navbar-menu.desktop {
       display: none;
     }
@@ -131,6 +135,9 @@
     .navbar {
       justify-content: space-between;
     }
+    .search {
+      margin-left: auto;
+    }
   }
 
   .navbar-item {
@@ -140,6 +147,13 @@
     text-align: center;
     color: var(--font-color-light);
     border-radius: 0.5rem;
+  }
+
+  .search {
+    display: flex;
+    align-items: center;
+    align-self: center;
+    padding: 0.75rem;
   }
 
   .navbar-brand .navbar-item {
