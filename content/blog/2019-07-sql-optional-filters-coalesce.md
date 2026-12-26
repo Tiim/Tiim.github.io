@@ -16,7 +16,7 @@ Let's say you have a rest API with the following endpoint that returns all of th
 GET /book/
 ```
 
-Your SQL query might look like something like this
+Your SQL query might look something like this
 
 ```sql
 SELECT *
@@ -46,7 +46,7 @@ I'm not much of a fan of manually concatenating strings.
 Most Databases have the function `coalesce` which accepts a variable amount of arguments and returns the first argument that is not null.
 
 ```sql
--- Examle
+-- Example
 SELECT coalesce(null, null, 'tiim.ch', null, '@TiimB') as example;
 
 -- Will return

@@ -24,7 +24,7 @@ that supports quite a few technologies:
 - Admin dashboard
 - Admin backup endpoint
 
-Currently I am working on supporting AcitvityPub, so people can follow my blog through the fediverse, and
+Currently I am working on supporting ActivityPub, so people can follow my blog through the fediverse, and
 comments through the fediverse show up back on my website.
 
 The architecture of the application is inspired by the Caddy webserver, where every feature is implemented as a plugin, and the core

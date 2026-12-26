@@ -129,7 +129,7 @@ Error: Cannot stringify a function (data.events.operation.context.fetch)
 ```
 
 This is because the query result contains data that is not serializable.
-To fix this I created the `toInitialValue` function, which deletes all non-serializable elements from the result. The load function now looks like follows;
+To fix this I created the `toInitialValue` function, which deletes all non-serializable elements from the result. The load function now looks as follows:
 
 ```js
 // src/routes/car/+page.js

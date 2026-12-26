@@ -7,7 +7,7 @@ aliases:
 title: Running the WeeChat IRC Client on a VPS in Docker
 published: true
 modified: 2023-01-18T11:34:27.000Z
-description: Walkthrough on how to setup the WeeChat IRC client in docker.
+description: Walkthrough on how to set up the WeeChat IRC client in docker.
 cover_image: "https://media.tiim.ch/a28c65a1-ed95-43d3-af87-a2ad222bee7f.jpg"
 cover_image_txt: "Stable Diffusion - anime landscape, pastel colors, thick outlines, forest, mountains, golden light"
 content_tags: ["irc", "weechat", "docker"]
@@ -15,7 +15,7 @@ content_tags: ["irc", "weechat", "docker"]
 
 I have recently gotten interested in IRC for some reason and have been looking for a client that I like. I have used [HexChat](https://hexchat.github.io/) in the past, but I don't really fancy having yet another communications program running on my PC next to discord, zoom, telegram and thunderbird. I have been trying to use the IRC feature of thunderbird, but even though it works, it feels very much like an afterthought.
 
-The one client I have seen mentioned a lot is [WeeChat](https://weechat.org/) (not to be confused with WeChat, the Chinese instant messenger). WeeChat runs in the terminal as a [TUI](https://en.wikipedia.org/wiki/Text-based_user_interface) and after a while of getting used to (and after enabling 'mouse mode') it seems intuitive enough.
+The one client I have seen mentioned a lot is [WeeChat](https://weechat.org/) (not to be confused with WeChat, the Chinese instant messenger). WeeChat runs in the terminal as a [TUI](https://en.wikipedia.org/wiki/Text-based_user_interface) and after a while of getting used to it (and after enabling 'mouse mode') it seems intuitive enough.
 
 The nice thing about WeeChat running not as a graphical application, is that it makes it possible to run on a server and access it from anywhere over ssh.
 
@@ -50,7 +50,7 @@ With this we are practically done, but if we ever remove and restart the contain
 
 I generally use the folder `~/docker/(service)` to point my docker volumes to, so I have a convenient place to inspect, modify and back up the data.
 
-Let's create the folder and add the volume to the docker container. I also added the `--restart unless-stopped` flag to make sure the container gets restarted if it either exits for some reason of if docker restarts.
+Let's create the folder and add the volume to the docker container. I also added the `--restart unless-stopped` flag to make sure the container gets restarted if it either exits for some reason or if docker restarts.
 
 ```sh
 mkdir -p ~/docker/weechat/data
@@ -90,4 +90,4 @@ If you liked this post, consider subscribing to my blog via [RSS](https://tiim.c
 > [!INFO] Update 2022-01-18
 > I have found that at the beginning of a session, the input to weechat doesn't seem to work. Sometimes weechat refuses to let me type anything and/or doesn't recognize mouse events.
 > After a while of spamming keys and `Alt-m` (toggle mouse mode), it seems to fix itself most of the time.
-> I have no idea if thats a problem with weechat, with docker or with ssh, and so far have not found a solution for this. If you have the same problem or even know how to fix it, feel free to reach out.
+> I have no idea if that's a problem with weechat, with docker or with ssh, and so far have not found a solution for this. If you have the same problem or even know how to fix it, feel free to reach out.

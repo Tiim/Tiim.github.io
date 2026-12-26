@@ -17,7 +17,7 @@ In one of my last blog posts I [set up WeeChat in docker](https://tiim.ch/blog/2
 
 Also, I recently found the web service [ntfy.sh](https://ntfy.sh). It sends push notifications whenever you send an HTTP post request to a certain URL. I already have ntfy.sh installed on my android phone, and I also found a minimal and lightweight [desktop client](https://github.com/lucas-bortoli/ntfysh-windows).
 
-I managed to set a WeeChat trigger up that fires every time I get mentioned (highlighted in WeeChat terminology), and a trigger that fires every time I get a private message. Both of those triggers execute the `/exec` command which runs an arbitrary shell command. The exec command runs the `wget` program to send a post request to the ntfy.sh server, which in turn sends a notification to all apps that subscribe to the same URL as the post request was sent. I would usually use the curl program for this instead of wget, but the docker default docker image doesn't contain a curl install.
+I managed to set a WeeChat trigger up that fires every time I get mentioned (highlighted in WeeChat terminology), and a trigger that fires every time I get a private message. Both of those triggers execute the `/exec` command which runs an arbitrary shell command. The exec command runs the `wget` program to send a post request to the ntfy.sh server, which in turn sends a notification to all apps that subscribe to the same URL as the post request was sent. I would usually use the curl program for this instead of wget, but the default docker image doesn't contain a curl install.
 
 Here you can see the two `/trigger` commands:
 

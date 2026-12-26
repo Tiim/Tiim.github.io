@@ -22,4 +22,4 @@ With Teamkit a coach can quickly add new team members to a team, create new memb
 
 In the latest update, Teamkit now allows users to create notes on events. This is useful for planning, writing quick notes for an event or a practice session and for sharing information with other coaches.
 
-If you are interested, Teamkit is currenlty free while it is still in beta.
+If you are interested, Teamkit is currently free while it is still in beta.

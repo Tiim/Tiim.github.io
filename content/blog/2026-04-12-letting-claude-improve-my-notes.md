@@ -19,7 +19,7 @@ content_tags:
 
 I have been using Obsidian for my personal notes since the beginning of 2022, so for over four years at the time of writing. I very quickly found that the best organisation system for me was a Zettelkasten approach. A single flat folder where all my notes get stored in, surfaced via links to and backlinks from other notes.
 
-At the beginning this was a wonderful concept. I wrote new notes in a `_inbox/` folder, linked them up to other notes and when I was happy with it I moved it to the `Zettel/` folder. Over time the number of notes grew and grew and I started to open obsidian less and less. When I wrote something down, those notes accumulated in the `_inbox/` and I did not have the time or motivation to properly interlink the concepts and process the notes such that i am happy for them to be moved to the Zettel folder.
+At the beginning this was a wonderful concept. I wrote new notes in a `_inbox/` folder, linked them up to other notes and when I was happy with it I moved it to the `Zettel/` folder. Over time the number of notes grew and grew and I started to open obsidian less and less. When I wrote something down, those notes accumulated in the `_inbox/` and I did not have the time or motivation to properly interlink the concepts and process the notes such that I am happy for them to be moved to the Zettel folder.
 
 But this changed when I came across an article that introduces a framework for how to let an AI agent, such as Claude Code, do this work instead. This instantly resonated with me and for the last week I spent some time to build my own workflow on how I want to leverage Claude in my note taking system.
 
@@ -40,7 +40,7 @@ Let's go over the full workflow, I will share the tools and prompts with you aft
 
 Sometimes I come across interesting information in some form or another. This could be a blog post or other site on the internet. A chat log with a fellow human or with an AI. Or any other document that is primarily text based.
 
-I copied this information into a basic markdown file in the `_raw/` folder, without formatting splitting or any other processing. Just a unstructured piece of "data".
+I copied this information into a basic markdown file in the `_raw/` folder, without formatting, splitting or any other processing. Just an unstructured piece of "data".
 
 I then use Claude Code to extract atomic notes, pieces of information that are a single coherent concept, into new notes in the `_inbox/` folder. Those new notes must not have any special format, but they should, if possible, link to the source of the data. The original file in the `_raw/` folder is then deleted.
 
@@ -52,11 +52,11 @@ As mentioned above, I used to manually format each note, find relevant other not
 
 If the note references a higher level concept, Claude is instructed to generate a basically empty new note for this concept, which is then linked from the original note.
 
-I have setup `qmd` and `obsidian-graph-mcp` as tools for Claude Code, which it uses to find relevant notes and reason about the linked notes graph. I will get into those tools below.
+I have set up `qmd` and `obsidian-graph-mcp` as tools for Claude Code, which it uses to find relevant notes and reason about the linked notes graph. I will get into those tools below.
 
 ### Step 2 - Kaizen - continuous improvement
 
-For newly added notes, the quality of the links should be pretty good, but sometimes some connections get missed. And in my Zettelkasten there are almost a thousand pre existing notes, that have been linked by hand and where I undoubtedly have missed many related notes.
+For newly added notes, the quality of the links should be pretty good, but sometimes some connections get missed. And in my Zettelkasten there are almost a thousand pre-existing notes, that have been linked by hand and where I undoubtedly have missed many related notes.
 
 This is where _Kaizen_ comes in.
 
@@ -86,7 +86,7 @@ I considered setting up a claude code plugin so it would be easier for you to in
 For example I do have other notes folders that I don't want Claude to read or modify, have different notes templates and so on. Feel free to copy and modify those skills to your liking.
 
 > [!NOTE]
-> If you like this post, have any comments of improvements, don't hesitate to reach out to me.
+> If you like this post, have any comments or improvements, don't hesitate to reach out to me.
 
 ### process-raw Skill
 

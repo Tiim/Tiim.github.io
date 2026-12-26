@@ -31,7 +31,7 @@ Deleting with elevated permission on the command line is easy: The command `sudo
 
 This code will try to delete the file `/user/root/docker/myservice`, which is not what we wanted.
 
-The bash version works because the shell first resolves the tilde in the argument to the current users' directory before calling the sudo command. In Ansible, we first switch to the root user and only then the tilde is resolved: this time to the home directory of the root user.
+The bash version works because the shell first resolves the tilde in the argument to the current user's directory before calling the sudo command. In Ansible, we first switch to the root user and only then the tilde is resolved: this time to the home directory of the root user.
 
 To circumvent this, we can manually resolve the path to an absolute path. Unfortunately, I have not found a straightforward way to do this in Ansible, however the bash command `readlink -f <path>` does exactly this. To use it in Ansible, we can use the following configuration:
 

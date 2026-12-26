@@ -49,20 +49,20 @@ To directly boot into WSL when connecting, we need to change the default shell f
 New-ItemProperty -Path "HKLM:\SOFTWARE\OpenSSH" -Name DefaultShell -Value "C:\WINDOWS\System32\bash.exe" -PropertyType String -Force
 ```
 
-**Note**: even though the shell is running on the Linux side, the SSH server is still on windows. This means you have to use to windows username to log in, and the SCP command copies files relative to the user directory on windows.
+**Note**: even though the shell is running on the Linux side, the SSH server is still on windows. This means you have to use the windows username to log in, and the SCP command copies files relative to the user directory on windows.
 
 ## Enable Key-based Authentication (non-Admin User)
 
 **Note**: If the user account has Admin permissions, read the next chapter, otherwise continue reading.
 
-Create the folder `.ssh` in the users home directory on windows: (e.g. `C:\Users\<username>\.ssh`). Run the following commands in PowerShell (not as administrator).
+Create the folder `.ssh` in the user's home directory on windows: (e.g. `C:\Users\<username>\.ssh`). Run the following commands in PowerShell (not as administrator).
 
 ```PowerShell
-New-Item -Path ~\.ssh -ItmeType "directory"
+New-Item -Path ~\.ssh -ItemType "directory"
 New-Item -Path ~\.ssh\authorized_keys
 ```
 
-The file `.ssh\autzorized_keys` will contain a list of all public keys that shall be allowed to connect to the SSH server.
+The file `.ssh\authorized_keys` will contain a list of all public keys that shall be allowed to connect to the SSH server.
 
 Copy the contents of your public key file (usually stored in `~/.ssh/id_rsa.pub`) to the `authorized_keys` file. If a key is already present, paste your key on a new line.
 

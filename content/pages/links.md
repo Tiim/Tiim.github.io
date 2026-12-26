@@ -16,6 +16,6 @@ a manual list of pages that I like.
 
 - [Ye Olde Blogroll](https://blogroll.org/), a human curated list of personal blogs.
 - [uses.tech](https://uses.tech/), a list of personal websites that have a [`/uses`](/pages/uses) page.
-- [changelog.com/news](https://changelog.com/news), curated developer news as a podcast and as a newsletter. Unfortunately not available a RSS subscribable blog post.
+- [changelog.com/news](https://changelog.com/news), curated developer news as a podcast and as a newsletter. Unfortunately not available as an RSS-subscribable blog post.
 
 _You have some suggestions for other cool or useful websites or blogs? [Let me know](/contact)._
