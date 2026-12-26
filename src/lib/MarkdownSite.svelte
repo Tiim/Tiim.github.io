@@ -131,7 +131,7 @@
   figure {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     gap: 0.25rem;
     margin: 2rem 0;
   }
