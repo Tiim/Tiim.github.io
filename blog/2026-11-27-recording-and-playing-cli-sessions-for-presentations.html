@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/swim-emoji.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="tiim.ch » Tim Bachmann"
+      href="/blog/rss.xml"
+    />
+    <link rel="webmention" href="https://backend.tiim.ch/webmention" />
+    <link href="/_app/immutable/entry/start.DsPQ1aeL.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/payload.DSmR2FwN.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/R788qrqa.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DvCcIaQ7.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/DHp12Fk4.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/B5gSvdfF.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/Bi297kBH.js" rel="modulepreload">
+		<link href="/_app/immutable/entry/app.vzJbWUxN.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/0.MLdQIxP4.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/ByYSATZI.js" rel="modulepreload">
+		<link href="/_app/immutable/nodes/5.BLrrJdB1.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/CULUh1EK.js" rel="modulepreload">
+		<link href="/_app/immutable/chunks/hUSpkiFu.js" rel="modulepreload">
+		<!--18fneu1--><meta property="og:title" content="Recording and Playing Terminal Sessions for Presentations (Hackertyper Style)"/> <meta property="og:type" content="article"/> <!--[0--><meta property="og:description" content="Presenting in the terminal can go wrong quickly. In this blog post I show how to record the terminal and later play it back, while making it look like a live terminal session."/><!--]--> <!--[0--><meta property="article:published_time" content="Sun Dec 13 2026 20:12:00 GMT+0000 (Coordinated Universal Time)"/><!--]--> <!--[0--><meta property="article:modified_time" content="Sat Dec 26 2026 17:56:52 GMT+0000 (Coordinated Universal Time)"/><!--]--> <meta property="article:author" content="Tim Bachmann"/> <!--[--><meta property="article:tag" content="asciinema"/><meta property="article:tag" content="claude"/><meta property="article:tag" content="terminal"/><!--]--> <!--[0--><meta property="og:image" content="https://tiim.ch/assets/claude-code-rec.png"/><!--]--><!----><title>Recording and Playing Terminal Sessions for Presentations (Hackertyper Style) - Tim Bachmann</title>
+		<link href="/_app/immutable/assets/0.BJww9utz.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/url.CzdYw49l.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/MarkdownSite.DE_lW7w-.css" rel="stylesheet">
+		<link href="/_app/immutable/assets/5._govpAIE.css" rel="stylesheet">
+  </head>
+  <body>
+    <div id="svelte"><!--[--><!--[--><!--[0--><!--[--><div id="app" class="svelte-12qhfyh"><nav class="navbar svelte-se4uza" aria-label="main navigation"><div class="navbar-brand svelte-se4uza"><a class="navbar-item svelte-se4uza" href="/">Tim Bachmann</a></div> <div class="navbar-menu desktop svelte-se4uza"><a href="/" class="navbar-item svelte-se4uza">Home</a> <a href="/projects" class="navbar-item svelte-se4uza">Projects</a> <a href="/blog" class="navbar-item svelte-se4uza">Blog</a> <a href="/mf2" class="navbar-item svelte-se4uza">Notes</a> <a href="/pages/uses" class="navbar-item svelte-se4uza">Uses</a> <a class="navbar-item svelte-se4uza" href="/contact">Contact</a> <a class="navbar-item svelte-se4uza" href="/follow">Follow</a></div> <details class="navbar-menu mobile svelte-se4uza"><summary class="toggle svelte-se4uza" aria-label="Menu"><span class="svelte-se4uza"></span> <span class="svelte-se4uza"></span> <span class="svelte-se4uza"></span></summary> <div class="mobile-dropdown svelte-se4uza"><a class="navbar-item svelte-se4uza" href="/">Home</a> <a class="navbar-item svelte-se4uza" href="/projects">Projects</a> <a class="navbar-item svelte-se4uza" href="/blog">Blog</a> <a class="navbar-item svelte-se4uza" href="/mf2">Notes</a> <a class="navbar-item svelte-se4uza" href="/pages/uses">Uses</a> <a class="navbar-item svelte-se4uza" href="/contact">Contact</a> <a class="navbar-item svelte-se4uza" href="/follow">Follow</a></div></details></nav><!----> <div class="section content svelte-12qhfyh"><!--[--><!--[-1--><!--[--><div><article class="container h-entry svelte-18fneu1"><h1><span class="p-name">Recording and Playing Terminal Sessions for Presentations (Hackertyper Style)</span></h1> <!--[-1--><!--]--> <p class="tags svelte-18fneu1"><!--[--><a class="tag p-category" href="/tags/asciinema">asciinema</a><a class="tag p-category" href="/tags/claude">claude</a><a class="tag p-category" href="/tags/terminal">terminal</a><!--]--></p> <div class="by svelte-18fneu1"><address class="author svelte-18fneu1">by <a class="u-author" href="/" rel="author">Tim Bachmann</a></address> <!--[0--><span>published on <time pubdate="" datetime="2026-12-13T20:12:00.000Z" class="date dt-published">Sunday, December 13, 2026</time></span><!--]--> <!--[0-->last updated on <time pubdate="" datetime="2026-12-26T17:56:52.000Z" class="date dt-updated">Saturday, December 26, 2026</time><!--]--><!----></div> <!--[0--><figure class="svelte-18fneu1"><img class="u-featured svelte-18fneu1" alt="Recording and Playing Terminal Sessions for Presentations (Hackertyper Style)" src="/assets/claude-code-rec.png"/> <!--[0--><figcaption class="svelte-18fneu1">A terminal showing a playback of a Claude Code session (AI Generated using Nano Banana)</figcaption><!--]--></figure><!--]--> <!--[-1--><!--]--> <div class="e-content content svelte-18fneu1"><!----><h2>Background</h2>
+<p>Recently I got the opportunity at work to present Claude Code to an audience of over 150 people during a 10-minute demo. My plan was to show the development of a small-ish feature, from a Jira ticket, through the planning stage, to the finished feature.</p>
+<p>I could have presented the demo live, but a lot of things could have gone wrong:</p>
+<ul>
+<li>The WiFi is too unreliable (<a href="https://www.joelonsoftware.com/2009/10/08/the-wifi-at-conferences-problem/" rel="nofollow noopener noreferrer">WiFi At Conferences Problem</a>)</li>
+<li>Claude "decides" to implement the feature differently than during the test run</li>
+<li>Claude runs into a bug during the implementation, and takes time diagnosing and fixing it</li>
+</ul>
+<p>I wanted to take all my available time to showcase and talk about agentic software engineering, and not waste any precious focus and time fighting Claude into doing what I planned.</p>
+<h2>Recording vs. Live</h2>
+<p>When demoing live is not an option, people usually fall back to a screen recording. Playing a video can be fine, but for my presentation this would have taken away the feeling of a live demo. Talking while a recorded terminal is playing behind me on the screen just does not have the same impact as when I am standing behind my laptop and type stuff on the keyboard.</p>
+<p>So I somehow needed a solution that behaved like a recording. Everything should be pre-recorded so nothing can go wrong, but still feel like a live demo.</p>
+<p>I imagined something like <a href="https://hackertyper.net/" rel="nofollow noopener noreferrer">hackertyper.net,</a> where mashing any key types out convincing code and makes it look like the person is exceptionally quick and precise at typing.</p>
+<h2>Recording with Asciinema</h2>
+<p>I had previously encountered <a href="https://asciinema.org/" rel="nofollow noopener noreferrer">asciinema</a>. It is a CLI tool that allows you to record any terminal session and later play it back in the terminal or in a web-based viewer.</p>
+<p>In contrast to a screen capture, asciinema records to a text file in the <a href="https://docs.asciinema.org/manual/asciicast/v3/" rel="nofollow noopener noreferrer">asciicast v3</a> format.
+Asciicast v3 is a file format based on <a href="https://jsonlines.org/" rel="nofollow noopener noreferrer">JSONLines</a>, i.e. a newline-separated list of JSON objects.</p>
+<p>An asciicast file captured with <code>asciinema record --capture-input output.cast</code> might look something like this:</p>
+<pre><code class="language-json">{"version": 3, "term": {"cols": 80, "rows": 24, "type": "xterm-256color"}, "timestamp": 1504467315, "title": "Demo", "env": {"SHELL": "/bin/zsh"}}
+[0.248, "o", "Hello\n"]
+[1.001, "o", "Please type the word World:\n"]
+[0.143, "i", "w"]
+[0.001, "o", "w"]
+[0.343, "i", "o"]
+...
+</code></pre>
+<p>The exact structure of the asciicast format is not important, but you can see there are entries with an "o" as the second array element, and entries with an "i".</p>
+<p>When playing an asciicast file back, asciinema basically pipes the content of all "o" (output) elements to the standard out. The "i" (input) elements are ignored.</p>
+<p>We can however use the input elements to give the feeling of the user typing, by pausing on every input element and waiting for any keystroke before continuing.</p>
+<h2>Hackertyper</h2>
+<p>I created <a href="https://github.com/Tiim/asciinema-hackertyper" rel="nofollow noopener noreferrer">asciinema-hackertyper</a>, a Python script that does exactly this. It reads an asciicast file (recorded with <code>--capture-input</code>) and plays it back as usual, but every time it encounters an input element, it waits for a key press.</p>
+<p>So during my presentation, I can just mash the keyboard and the audience sees exactly what I typed during the recording.</p>
+<p>While practicing for my demo, I also added some utility features like jumping to a <a href="https://docs.asciinema.org/manual/cli/markers/" rel="nofollow noopener noreferrer">marker</a>, speeding up playback and jumping back 5 seconds.</p>
+<p>I successfully used the script to present my recorded Claude Code demo without any hiccups.</p>
+<p>If you ever give a terminal-heavy demo, give asciinema and <a href="https://github.com/Tiim/asciinema-hackertyper" rel="nofollow noopener noreferrer">asciinema-hackertyper</a> a try.</p><!----></div> <div class="outro svelte-1teoznn"><em>You found an error in this post? Open a <a href="https://github.com/Tiim/Tiim.github.io/tree/source/content/blog/2026-11-27-recording-and-playing-cli-sessions-for-presentations.md">pull request</a>.</em></div><!----> <div class="author-info p-author h-card svelte-2gqjly"><div class="author-avatar svelte-2gqjly"><img src="https://avatars.githubusercontent.com/u/1063187" alt="Photo of Tim Bachmann" class="u-photo svelte-2gqjly"/></div> <div><div class="author-bio p-note"><!----><p>Hi, my name is <span class="p-name">Tim Bachmann</span>!
+I'm a <span class="p-role">software engineer</span> at <span class="p-org">Coop Genossenschaft</span>, swimmer and swim coach.</p>
+<p>I am passionate about all things web development, swimming, personal knowledge management and much more.
+If you liked this or any of my posts, feel free to <a href="https://tiim.ch/follow" rel="nofollow noopener noreferrer">follow me</a>.</p><!----></div> <div class="author-detail svelte-2gqjly"><span class="hidden p-name svelte-2gqjly">Tim Bachmann</span> <span class="hidden p-gender-identity svelte-2gqjly">male</span> <span class="hidden p-locality svelte-2gqjly">Basel</span> <span class="hidden p-country-name svelte-2gqjly">Switzerland</span> <span class="hidden p-org svelte-2gqjly">Coop Genossenschaft</span> <span class="hidden p-role svelte-2gqjly">software engineer</span> <a href="mailto:hey@tiim.ch" class="p-email">hey@tiim.ch</a> <a class="p-url" href="https://tiim.ch/">https://tiim.ch/</a></div></div></div><!----> <div class="post-details"><!--[0--><p class="hidden p-summary svelte-18fneu1">Presenting in the terminal can go wrong quickly. In this blog post I show how to record the terminal and later play it back, while making it look like a live terminal session.</p><!--]--> <a class="hidden p-url p-uid svelte-18fneu1" href="/blog/2026-11-27-recording-and-playing-cli-sessions-for-presentations">/blog/2026-11-27-recording-and-playing-cli-sessions-for-presentations</a></div></article></div><!--]--><!--]--><!--]--><!----></div> <div><footer class="svelte-cfdhmy"><div><!----><p>Built with SvelteKit and hosted on GitHub Pages.</p>
+<p>View this website on <a href="https://github.com/Tiim/Tiim.github.io" rel="nofollow noopener noreferrer">GitHub</a>!</p>
+<h2>Other pages</h2>
+<ul>
+<li><a href="/pages/links">Links and Blogroll</a></li>
+</ul><!----></div> <p class="copyright svelte-cfdhmy">©Tim Bachmann 2026</p></footer><!----></div></div><!--]--><!--]--><!--]--><!----> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_ro5v4 = {
+						base: "",
+						version: "1798320508871"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					import("/_app/immutable/entry/start.DsPQ1aeL.js").then(async (kit) => {
+						kit.init(__sveltekit_ro5v4);
+						const app = await import("/_app/immutable/entry/app.vzJbWUxN.js");
+						kit.start(app, element, {
+							node_ids: [0, 5],
+							data: [(function(){let a="\u003Cp>Built with SvelteKit and hosted on GitHub Pages.\u003C/p>\n\u003Cp>View this website on \u003Ca href=\"https://github.com/Tiim/Tiim.github.io\" rel=\"nofollow noopener noreferrer\">GitHub\u003C/a>!\u003C/p>\n\u003Ch2>Other pages\u003C/h2>\n\u003Cul>\n\u003Cli>\u003Ca href=\"/pages/links\">Links and Blogroll\u003C/a>\u003C/li>\n\u003C/ul>";return {type:"data",data:{footer:{html:a,slug:"footer",uuid:"e556fd14-3acd-4a7b-9b31-929fdd6d2b7a",created:new Date(1690834579000),date:new Date(1690834579000),published:true,abstract:"\u003Cp>Built with SvelteKit and hosted on GitHub Pages.\u003C/p>",tags:[],links:void 0,type:"article",cover_image:void 0,contentHtml:a,description:"",folder:"metadata"}},uses:{}}}()),(function(){let a="\u003Ch2>Background\u003C/h2>\n\u003Cp>Recently I got the opportunity at work to present Claude Code to an audience of over 150 people during a 10-minute demo. My plan was to show the development of a small-ish feature, from a Jira ticket, through the planning stage, to the finished feature.\u003C/p>\n\u003Cp>I could have presented the demo live, but a lot of things could have gone wrong:\u003C/p>\n\u003Cul>\n\u003Cli>The WiFi is too unreliable (\u003Ca href=\"https://www.joelonsoftware.com/2009/10/08/the-wifi-at-conferences-problem/\" rel=\"nofollow noopener noreferrer\">WiFi At Conferences Problem\u003C/a>)\u003C/li>\n\u003Cli>Claude \"decides\" to implement the feature differently than during the test run\u003C/li>\n\u003Cli>Claude runs into a bug during the implementation, and takes time diagnosing and fixing it\u003C/li>\n\u003C/ul>\n\u003Cp>I wanted to take all my available time to showcase and talk about agentic software engineering, and not waste any precious focus and time fighting Claude into doing what I planned.\u003C/p>\n\u003Ch2>Recording vs. Live\u003C/h2>\n\u003Cp>When demoing live is not an option, people usually fall back to a screen recording. Playing a video can be fine, but for my presentation this would have taken away the feeling of a live demo. Talking while a recorded terminal is playing behind me on the screen just does not have the same impact as when I am standing behind my laptop and type stuff on the keyboard.\u003C/p>\n\u003Cp>So I somehow needed a solution that behaved like a recording. Everything should be pre-recorded so nothing can go wrong, but still feel like a live demo.\u003C/p>\n\u003Cp>I imagined something like \u003Ca href=\"https://hackertyper.net/\" rel=\"nofollow noopener noreferrer\">hackertyper.net,\u003C/a> where mashing any key types out convincing code and makes it look like the person is exceptionally quick and precise at typing.\u003C/p>\n\u003Ch2>Recording with Asciinema\u003C/h2>\n\u003Cp>I had previously encountered \u003Ca href=\"https://asciinema.org/\" rel=\"nofollow noopener noreferrer\">asciinema\u003C/a>. It is a CLI tool that allows you to record any terminal session and later play it back in the terminal or in a web-based viewer.\u003C/p>\n\u003Cp>In contrast to a screen capture, asciinema records to a text file in the \u003Ca href=\"https://docs.asciinema.org/manual/asciicast/v3/\" rel=\"nofollow noopener noreferrer\">asciicast v3\u003C/a> format.\nAsciicast v3 is a file format based on \u003Ca href=\"https://jsonlines.org/\" rel=\"nofollow noopener noreferrer\">JSONLines\u003C/a>, i.e. a newline-separated list of JSON objects.\u003C/p>\n\u003Cp>An asciicast file captured with \u003Ccode>asciinema record --capture-input output.cast\u003C/code> might look something like this:\u003C/p>\n\u003Cpre>\u003Ccode class=\"language-json\">{\"version\": 3, \"term\": {\"cols\": 80, \"rows\": 24, \"type\": \"xterm-256color\"}, \"timestamp\": 1504467315, \"title\": \"Demo\", \"env\": {\"SHELL\": \"/bin/zsh\"}}\n[0.248, \"o\", \"Hello\\n\"]\n[1.001, \"o\", \"Please type the word World:\\n\"]\n[0.143, \"i\", \"w\"]\n[0.001, \"o\", \"w\"]\n[0.343, \"i\", \"o\"]\n...\n\u003C/code>\u003C/pre>\n\u003Cp>The exact structure of the asciicast format is not important, but you can see there are entries with an \"o\" as the second array element, and entries with an \"i\".\u003C/p>\n\u003Cp>When playing an asciicast file back, asciinema basically pipes the content of all \"o\" (output) elements to the standard out. The \"i\" (input) elements are ignored.\u003C/p>\n\u003Cp>We can however use the input elements to give the feeling of the user typing, by pausing on every input element and waiting for any keystroke before continuing.\u003C/p>\n\u003Ch2>Hackertyper\u003C/h2>\n\u003Cp>I created \u003Ca href=\"https://github.com/Tiim/asciinema-hackertyper\" rel=\"nofollow noopener noreferrer\">asciinema-hackertyper\u003C/a>, a Python script that does exactly this. It reads an asciicast file (recorded with \u003Ccode>--capture-input\u003C/code>) and plays it back as usual, but every time it encounters an input element, it waits for a key press.\u003C/p>\n\u003Cp>So during my presentation, I can just mash the keyboard and the audience sees exactly what I typed during the recording.\u003C/p>\n\u003Cp>While practicing for my demo, I also added some utility features like jumping to a \u003Ca href=\"https://docs.asciinema.org/manual/cli/markers/\" rel=\"nofollow noopener noreferrer\">marker\u003C/a>, speeding up playback and jumping back 5 seconds.\u003C/p>\n\u003Cp>I successfully used the script to present my recorded Claude Code demo without any hiccups.\u003C/p>\n\u003Cp>If you ever give a terminal-heavy demo, give asciinema and \u003Ca href=\"https://github.com/Tiim/asciinema-hackertyper\" rel=\"nofollow noopener noreferrer\">asciinema-hackertyper\u003C/a> a try.\u003C/p>";let b="Presenting in the terminal can go wrong quickly. In this blog post I show how to record the terminal and later play it back, while making it look like a live terminal session.";return {type:"data",data:{post:{html:a,slug:"blog/2026-11-27-recording-and-playing-cli-sessions-for-presentations",uuid:"b2e59996-980b-41d0-92d1-ab61a80c97da",title:"Recording and Playing Terminal Sessions for Presentations (Hackertyper Style)",description:b,date:new Date(1797192720000),published:true,content_tags:["asciinema","terminal","claude"],cover_image:"/assets/claude-code-rec.png",cover_image_txt:"A terminal showing a playback of a Claude Code session (AI Generated using Nano Banana)",modified:new Date(1798307812000),created:new Date(1795782540000),abstract:"\u003Cp>Recently I got the opportunity at work to present Claude Code to an audience of over 150 people during a 10-minute demo. My plan was to show the development of a small-ish feature, from a Jira ticket, through the planning stage, to the finished feature.\u003C/p>",tags:["asciinema","claude","terminal"],links:void 0,type:"article",contentHtml:a,folder:"blog"},description:b,about:{html:"\u003Cp>Hi, my name is \u003Cspan class=\"p-name\">Tim Bachmann\u003C/span>!\nI'm a \u003Cspan class=\"p-role\">software engineer\u003C/span> at \u003Cspan class=\"p-org\">Coop Genossenschaft\u003C/span>, swimmer and swim coach.\u003C/p>\n\u003Cp>I am passionate about all things web development, swimming, personal knowledge management and much more.\nIf you liked this or any of my posts, feel free to \u003Ca href=\"https://tiim.ch/follow\" rel=\"nofollow noopener noreferrer\">follow me\u003C/a>.\u003C/p>",slug:"about",uuid:"d8e56802-2847-4053-b213-9b004f1b965c",date:new Date(1665792000000),created:new Date(1665863229652),published:true,abstract:"\u003Cp>Hi, my name is {{name}}!\nI'm a {{role}} at {{org}}, swimmer and swim coach.\u003C/p>",tags:[],links:void 0,type:"article",cover_image:void 0,contentHtml:"\u003Cp>Hi, my name is {{name}}!\nI'm a {{role}} at {{org}}, swimmer and swim coach.\u003C/p>\n\u003Cp>I am passionate about all things web development, swimming, personal knowledge management and much more.\nIf you liked this or any of my posts, feel free to \u003Ca href=\"https://tiim.ch/follow\" rel=\"nofollow noopener noreferrer\">follow me\u003C/a>.\u003C/p>",description:"",folder:"metadata"}},uses:{params:["slug"]}}}())],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+  </body>
+</html>

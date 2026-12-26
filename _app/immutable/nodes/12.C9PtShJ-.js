@@ -1,0 +1,1 @@
+import{J as e,q as t}from"../chunks/DHp12Fk4.js";import{t as n}from"../chunks/CULUh1EK.js";function r(r,i){e(i,!0),n(r,{get site(){return i.data.project},get description(){return i.data.description},get about(){return i.data.about}}),t()}export{r as component};

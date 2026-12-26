@@ -1,0 +1,1 @@
+import"../chunks/DHp12Fk4.js";import"../chunks/CNQYRXIJ.js";import{t as e}from"../chunks/DofQ29gd.js";function t(t){e(t,{status:404,message:`Page not found`})}export{t as component};

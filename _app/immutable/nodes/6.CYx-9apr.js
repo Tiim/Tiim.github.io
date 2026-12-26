@@ -1,0 +1,1 @@
+import{A as e,B as t,u as n}from"../chunks/DHp12Fk4.js";import"../chunks/CNQYRXIJ.js";import{t as r}from"../chunks/xxppHylD.js";function i(i){n(`1bv7ezn`,n=>{t(()=>{e.title=`Contact - Tim Bachmann`})}),r(i,{heading:`Contact Tiim`,type:`contact`})}export{i as component};

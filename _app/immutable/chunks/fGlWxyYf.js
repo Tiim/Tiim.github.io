@@ -1,0 +1,1 @@
+function e(e){return new Date(e).toLocaleDateString(void 0,{year:`numeric`,month:`short`,day:`numeric`})}export{e as t};

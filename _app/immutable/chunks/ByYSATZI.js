@@ -1,0 +1,1 @@
+var e={name:`Tim Bachmann`,given_name:`Tim`,family_name:`Bachmann`,nickname:`Tiim`,email:`hey@tiim.ch`,photo:`https://avatars.githubusercontent.com/u/1063187`,url:`https://tiim.ch/`,locality:`Basel`,country_name:`Switzerland`,org:`Coop Genossenschaft`,job_title:`Software Engineer`,role:`software engineer`,gender_identity:`male`};export{e as t};

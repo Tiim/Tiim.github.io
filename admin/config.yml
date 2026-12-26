@@ -1,0 +1,487 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@0.273.1/schema/sveltia-cms.json
+#
+# Sveltia CMS at https://tiim.ch/admin. Saving an entry commits straight to
+# the `source` branch, which deploys the site; drafts stay hidden as long as
+# `published` is off.
+#
+# Login: "Sign in with GitHub" goes through backend.tiim.ch/cms/auth (the
+# OAuth helper in Tiim/backend). "Sign in with token" takes a fine-grained
+# personal access token with Contents read/write on this repo.
+
+backend:
+  name: github
+  repo: Tiim/Tiim.github.io
+  branch: source
+  base_url: https://backend.tiim.ch
+  auth_endpoint: cms/auth
+  auth_methods: [oauth, token]
+  commit_messages:
+    create: "content: create {{collection}} “{{slug}}”"
+    update: "content: update {{collection}} “{{slug}}”"
+    delete: "content: delete {{collection}} “{{slug}}”"
+    uploadMedia: "assets: upload “{{path}}”"
+    deleteMedia: "assets: delete “{{path}}”"
+
+site_url: https://tiim.ch
+display_url: https://tiim.ch
+logout_redirect_url: https://tiim.ch
+
+# content/assets is copied to static/assets at build time and served at /assets.
+media_folder: content/assets
+public_folder: /assets
+
+# New uploads go to the Cloudflare R2 bucket behind media.tiim.ch. The account
+# ID and access key ID are not secret; the CMS asks for the secret access key
+# in the browser. Never commit that one.
+media_libraries:
+  cloudflare_r2:
+    default: true
+    account_id: 63780d5cb51b3e7d51e8352dfa7bc5c6
+    access_key_id: a824be51d827d627ce4d3e333ac014d1
+    bucket: ch-tiim-media
+    public_url: https://media.tiim.ch
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+# Leave empty optional fields out of the frontmatter. An empty `in_reply_to`,
+# `like_of` or `repost_of` would otherwise change a note's post type.
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    folder: content/blog
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "/blog/{{slug}}"
+    summary: "{{date | date('YYYY-MM-DD')}} · {{title}}{{published | ternary('', ' (draft)')}}"
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    view_filters:
+      - { label: Drafts, field: published, pattern: false }
+      - { label: Published, field: published, pattern: true }
+    fields:
+      - name: uuid
+        label: UUID
+        widget: uuid
+        read_only: true
+        hint: "Stable ID for this entry. Generated automatically, don't change it."
+      - name: title
+        label: Title
+        widget: string
+        hint: "Shown as the page heading, in lists and in the browser tab."
+      - name: description
+        label: Description
+        widget: text
+        hint: "One or two sentences, shown in lists and link previews."
+      - name: date
+        label: Date
+        widget: datetime
+        default: "{{now}}"
+        output_utc: true
+        hint: "Publication date and time."
+      - name: published
+        label: Published
+        widget: boolean
+        default: false
+        hint: "Off = draft: hidden on the live site, visible only in the dev server."
+      - name: content_tags
+        label: Tags
+        widget: list
+        required: false
+        hint: "One tag per item. Tags are lowercased and turned into URL slugs, e.g. /tags/obsidian."
+      - name: cover_image
+        label: Cover image
+        widget: image
+        required: false
+        hint: "Shown at the top of the page and used as the social preview image."
+      - name: cover_image_txt
+        label: Cover image caption
+        widget: string
+        required: false
+        hint: "Shown below the cover image."
+      - name: modified
+        label: Last modified
+        widget: datetime
+        auto_now: [update]
+        required: false
+        hint: "Set automatically when you save."
+      # Kept so editing an older post doesn't drop them.
+      - name: created
+        label: Created (Obsidian)
+        widget: datetime
+        required: false
+        output_utc: true
+        hint: "Creation time imported from Obsidian. Not used by the site; kept so it isn't lost on save."
+      - name: aliases
+        label: Aliases (Obsidian)
+        widget: list
+        required: false
+        hint: "Obsidian note aliases. Not used by the site; kept so they aren't lost on save."
+      - name: syndication
+        label: Syndication URLs
+        widget: list
+        required: false
+        hint: "Full URLs of copies of this post elsewhere, e.g. on Mastodon. Listed at the end of the post."
+      - name: cover_caption
+        label: Cover caption (deprecated)
+        widget: string
+        required: false
+        hint: "Not shown on the site. Use Cover image caption instead."
+      - name: body
+        label: Body
+        widget: markdown
+        hint: "Markdown."
+
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: content/projects
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    preview_path: "/projects/{{slug}}"
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    fields:
+      - name: uuid
+        label: UUID
+        widget: uuid
+        read_only: true
+        hint: "Stable ID for this entry. Generated automatically, don't change it."
+      - name: title
+        label: Title
+        widget: string
+        hint: "Shown as the page heading, in lists and in the browser tab."
+      - name: description
+        label: Description
+        widget: text
+        required: false
+        hint: "Optional. One or two sentences, shown in lists and link previews. Defaults to the first paragraph."
+      - name: section
+        label: Section
+        widget: select
+        options: [Projects, Apps]
+        default: Projects
+        hint: "Heading the project is listed under on the /projects page."
+      - name: date
+        label: Date
+        widget: datetime
+        default: "{{now}}"
+        output_utc: true
+        hint: "Shown on the project page and used for sorting."
+      - name: published
+        label: Published
+        widget: boolean
+        default: false
+        hint: "Off = draft: hidden on the live site, visible only in the dev server."
+      - name: content_tags
+        label: Tags
+        widget: list
+        required: false
+        hint: "One tag per item. Tags are lowercased and turned into URL slugs, e.g. /tags/obsidian."
+      - name: links
+        label: Links
+        widget: list
+        required: false
+        hint: "Markdown links, one per item, e.g. [Website](https://example.com). Shown at the top of the page."
+      - name: cover_image
+        label: Cover image
+        widget: image
+        required: false
+        hint: "Shown at the top of the page and used as the social preview image."
+      - name: cover_image_txt
+        label: Cover image caption
+        widget: string
+        required: false
+        hint: "Shown below the cover image."
+      - name: modified
+        label: Last modified
+        widget: datetime
+        auto_now: [update]
+        required: false
+        hint: "Set automatically when you save."
+      - name: body
+        label: Body
+        widget: markdown
+        hint: "Markdown."
+
+  - name: pages
+    label: Pages
+    label_singular: Page
+    folder: content/pages
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    preview_path: "/pages/{{slug}}"
+    fields:
+      - name: uuid
+        label: UUID
+        widget: uuid
+        read_only: true
+        hint: "Stable ID for this entry. Generated automatically, don't change it."
+      - name: title
+        label: Title
+        widget: string
+        hint: "Shown as the page heading, in lists and in the browser tab."
+      - name: description
+        label: Description
+        widget: text
+        required: false
+        hint: "Optional. One or two sentences, shown in link previews."
+      - name: date
+        label: Date
+        widget: datetime
+        default: "{{now}}"
+        output_utc: true
+        hint: "Publication date and time."
+      - name: published
+        label: Published
+        widget: boolean
+        default: false
+        hint: "Off = draft: hidden on the live site, visible only in the dev server."
+      - name: cover_image
+        label: Cover image
+        widget: image
+        required: false
+        hint: "Shown at the top of the page and used as the social preview image."
+      - name: cover_image_txt
+        label: Cover image caption
+        widget: string
+        required: false
+        hint: "Shown below the cover image."
+      - name: modified
+        label: Last modified
+        widget: datetime
+        auto_now: [update]
+        required: false
+        hint: "Set automatically when you save."
+      # Kept so editing an older page doesn't drop it.
+      - name: created
+        label: Created (Obsidian)
+        widget: datetime
+        required: false
+        output_utc: true
+        hint: "Creation time imported from Obsidian. Not used by the site; kept so it isn't lost on save."
+      - name: body
+        label: Body
+        widget: markdown
+        hint: "Markdown."
+
+  - name: notes
+    label: Notes (mf2)
+    label_singular: Note
+    description: >-
+      Short IndieWeb posts: notes, replies, likes, reposts, RSVPs and photos.
+      The post type follows from which fields are set. Notes are always public.
+    folder: content/mf2
+    extension: md
+    format: frontmatter
+    create: true
+    path: "{{year}}/{{month}}/{{slug}}"
+    slug: "{{uuid_shorter}}"
+    preview_path: "/mf2/{{dirname}}/{{filename}}"
+    summary: "{{date | date('YYYY-MM-DD')}} · {{filename}} {{title}}"
+    sortable_fields:
+      fields: [date, title]
+      default: { field: date, direction: descending }
+    fields:
+      - name: title
+        label: Title
+        widget: string
+        required: false
+        hint: Optional. Posts made through Micropub keep theirs in `name`.
+      - name: date
+        label: Date
+        widget: datetime
+        default: "{{now}}"
+        output_utc: true
+      - { name: content_tags, label: Tags, widget: list, required: false }
+      - name: in_reply_to
+        label: In reply to
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: url, label: URL, widget: string }
+          - { name: name, label: Title, widget: string, required: false }
+      - name: like_of
+        label: Like of
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: url, label: URL, widget: string }
+          - { name: name, label: Title, widget: string, required: false }
+      - name: repost_of
+        label: Repost of
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: url, label: URL, widget: string }
+          - { name: name, label: Title, widget: string, required: false }
+      - name: rsvp
+        label: RSVP
+        widget: select
+        required: false
+        options: ["yes", "no", "maybe", "interested"]
+      - name: photos
+        label: Photos
+        widget: list
+        required: false
+        fields:
+          - { name: url, label: Image, widget: image }
+      - {
+          name: syndication,
+          label: Syndication URLs,
+          widget: list,
+          required: false,
+        }
+      - { name: body, label: Body, widget: markdown, required: false }
+
+  - name: tags
+    label: Tags
+    label_singular: Tag
+    description: >-
+      Optional description shown on a tag page. The file name must be the tag
+      in lower case, e.g. swim.md for the tag "swim".
+    folder: content/tags
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: tag
+    slug: "{{tag}}"
+    preview_path: "/tags/{{slug}}"
+    summary: "{{slug}}{{published | ternary('', ' (draft)')}}"
+    fields:
+      - { name: uuid, label: UUID, widget: uuid, read_only: true }
+      - name: tag
+        label: Tag
+        widget: string
+        hint: Sets the file name of a new tag; the file name is what counts.
+      - name: date
+        label: Date
+        widget: datetime
+        default: "{{now}}"
+        output_utc: true
+      - { name: published, label: Published, widget: boolean, default: false }
+      - name: modified
+        label: Last modified
+        widget: datetime
+        auto_now: [update]
+        required: false
+      - { name: body, label: Description, widget: markdown }
+
+  - name: metadata
+    label: Site text
+    description: >-
+      Text used across the site. {{name}}, {{given_name}}, {{role}}, {{org}},
+      {{country_name}} and the other keys of mf2.json are replaced with the
+      h-card values from Site data → h-card.
+    files:
+      - name: index
+        label: Homepage intro
+        file: content/metadata/index.md
+        fields: &metadata_fields
+          - { name: uuid, label: UUID, widget: uuid, read_only: true }
+          - name: date
+            label: Date
+            widget: datetime
+            output_utc: true
+          - {
+              name: published,
+              label: Published,
+              widget: boolean,
+              default: true,
+            }
+          - name: created
+            label: Created (Obsidian)
+            widget: datetime
+            required: false
+            output_utc: true
+          - { name: body, label: Body, widget: markdown }
+      - name: about
+        label: About
+        file: content/metadata/about.md
+        fields: *metadata_fields
+      - name: footer
+        label: Footer
+        file: content/metadata/footer.md
+        fields: *metadata_fields
+
+  - name: data
+    label: Site data
+    files:
+      - name: mf2
+        label: h-card
+        # Identity for the microformats2 markup and the {{…}} placeholders in Site text.
+        file: content/mf2.json
+        fields:
+          - { name: name, label: Full name, widget: string }
+          - { name: given_name, label: Given name, widget: string }
+          - { name: family_name, label: Family name, widget: string }
+          - { name: nickname, label: Nickname, widget: string }
+          - { name: email, label: Email, widget: string }
+          - name: photo
+            label: Photo URL
+            widget: string
+            hint: Shown on the homepage and in the author box on every post.
+          - { name: url, label: Website URL, widget: string }
+          - { name: locality, label: Locality, widget: string }
+          - { name: country_name, label: Country, widget: string }
+          - { name: org, label: Organization, widget: string }
+          - { name: job_title, label: Job title, widget: string }
+          - name: role
+            label: Role
+            widget: string
+            hint: Lower case, used mid-sentence.
+          - { name: gender_identity, label: Gender identity, widget: string }
+      - name: links
+        label: Images
+        file: content/links.json
+        fields:
+          - {
+              name: favicon,
+              label: Favicon URL,
+              widget: string,
+              hint: Also used as the RSS feed image.,
+            }
+      - name: socialmedia
+        label: Contact & social media
+        file: content/socialmedia.json
+        fields:
+          - name: sites
+            label: Sites
+            label_singular: Site
+            widget: list
+            root: true
+            summary: "{{site}}"
+            fields:
+              - { name: site, label: Name, widget: string }
+              - { name: handle, label: Handle, widget: string, required: false }
+              - { name: link, label: Link, widget: string }
+              - name: icon
+                label: Icon
+                widget: string
+                hint: >-
+                  Name of any free Font Awesome icon, e.g. github, bluesky or
+                  envelope. Search at https://fontawesome.com/search?ic=free.
+                  Unknown names show a link icon.
+              - name: type
+                label: Shown on
+                widget: select
+                multiple: true
+                options:
+                  - { label: Contact page, value: contact }
+                  - { label: Follow page, value: follow }

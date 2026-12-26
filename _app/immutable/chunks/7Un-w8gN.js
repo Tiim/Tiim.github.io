@@ -1,0 +1,1 @@
+import{t as e}from"./C6-ZGoZx.js";import{r as t}from"./B0JYF7BG.js";function n(n,r,i){let a=new e(0,0,i.styleCells);return t(a,0,0,r.text),a.ownership?.finish(0,0,[]),a.toString()}export{n as ascii};
