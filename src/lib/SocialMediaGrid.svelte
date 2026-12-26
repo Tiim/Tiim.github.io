@@ -22,7 +22,7 @@
             {#if site.handle}
               <span class="handle">{site.handle}</span>
             {:else}
-              <span class="handle">.</span>
+              <span class="handle">&nbsp;</span>
             {/if}
           </div>
         </a>
