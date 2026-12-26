@@ -18,7 +18,7 @@
     </div>
   {/if}
   <div class="section">
-    <PostCardList posts={data.posts} />
+    <PostCardList posts={data.posts} showKind />
   </div>
 </div>
 
