@@ -1,13 +1,14 @@
-import { pick } from "#lib/cards.js";
 import { getContent } from "#lib/content.js";
 
 export async function load() {
   const content = await getContent();
 
-  const tags = content.tags.map((tag) =>
-    pick(tag, ["tag", "slug", "abstract"]),
-  );
+  const tags = content.tags.map(({ tag }) => ({
+    tag,
+    count: content.tagsMap[tag]?.length ?? 0,
+  }));
 
-  tags.sort((a, b) => a.tag.localeCompare(b.tag));
+  // Most used first, tags with the same count alphabetically.
+  tags.sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
   return { tags };
 }
