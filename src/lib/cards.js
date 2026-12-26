@@ -2,12 +2,12 @@
 // their components use instead of the full posts.
 
 /**
- * Data for PostCard, or MicroPostCard for posts from content/mf2.
+ * Data for PostCard.
  *
  * @param {Record<string, any>} post
  */
 export function toCard(post) {
-  if (post.slug.startsWith("mf2/")) return toMicroPostCard(post);
+  if (post.slug.startsWith("mf2/")) return toMicroPost(post);
 
   const card = pick(post, [
     "slug",
@@ -30,12 +30,12 @@ export function toCard(post) {
  */
 export function toNoteEntry(note) {
   return {
-    ...toMicroPostCard(note),
+    ...toMicroPost(note),
     ...pick(note, ["displayTitle", "syndication"]),
   };
 }
 
-function toMicroPostCard(post) {
+function toMicroPost(post) {
   const card = pick(post, [
     "slug",
     "type",
