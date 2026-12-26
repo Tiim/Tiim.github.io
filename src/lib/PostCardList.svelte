@@ -1,6 +1,5 @@
 <script>
   import PostCard from "#lib/PostCard.svelte";
-  import MicroPostCard from "#lib/MicroPostCard.svelte";
 
   let {
     posts = [],
@@ -11,11 +10,7 @@
 
 <div class="proj-wrap">
   {#each posts as post}
-    {#if post.slug?.startsWith("mf2/")}
-      <MicroPostCard {post} />
-    {:else}
-      <PostCard {post} {showKind} />
-    {/if}
+    <PostCard {post} {showKind} />
   {/each}
 </div>
 
@@ -23,7 +18,7 @@
 <style>
   .proj-wrap {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
     gap: 1rem;
     justify-items: stretch;
     align-items: stretch;
