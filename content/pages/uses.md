@@ -17,7 +17,7 @@ This page lists most of the gear and tools I use on a daily basis. This page is 
 
 - [NeoVim](https://neovim.io/),
   I have recently switched to neovim from vscode. I planned to just give vim a spin for a few weeks, but somehow I don't seem to be able to go back 🤔.
-- I use the [Nightfox.nvim](https://github.com/EdenEast/nightfox.nvim) theme. Before switching to neovim, I used the excelent [Beyond the Horizon Dark VSCode Theme](https://marketplace.visualstudio.com/items?itemName=shaneyu.beyond-the-horizon-theme-vscode), which is based on the [Horizon Dark](https://horizontheme.netlify.app/) colour scheme, which I kind of miss. This website uses this colour scheme too.
+- I use the [Nightfox.nvim](https://github.com/EdenEast/nightfox.nvim) theme. Before switching to neovim, I used the excellent [Beyond the Horizon Dark VSCode Theme](https://marketplace.visualstudio.com/items?itemName=shaneyu.beyond-the-horizon-theme-vscode), which is based on the [Horizon Dark](https://horizontheme.netlify.app/) colour scheme, which I kind of miss. This website uses this colour scheme too.
 - My favourite monospace font is currently [Fira Code](https://github.com/tonsky/FiraCode), which I use in the terminal, and therefore in the editor as well.
 - I use the [Windows Terminal](https://github.com/microsoft/terminal) as my main terminal. I like it because it lets me easily switch between WSL2 and Powershell or CMD, it supports custom font, and it just looks really nice.
 
@@ -49,7 +49,7 @@ This page lists most of the gear and tools I use on a daily basis. This page is 
 - As an audio interface I use the minimalist [Audient evo 4](https://evo.audio/products/audio-interfaces/evo-4/overview/).
 - Logitech c920 is my reliable webcam. I got it a year before the pandemic (thankfully!) and I am quite happy with it.
 - At work I use the [Ultimate Hacking Keyboard](https://ultimatehackingkeyboard.com/) This is my first real mechanical keyboard. I really like the split keyboard layout which makes typing much more ergonomic in my opinion. I use MX Brown switches.
-- At home I recently got the [Keychron K8 Pro] keyboard with Gateron G Pro Brown switches. I really love the sound and the feel of this keyboard.
+- At home I recently got the [Keychron K8 Pro](https://www.keychron.com/products/keychron-k8-pro-qmk-via-wireless-mechanical-keyboard) keyboard with Gateron G Pro Brown switches. I really love the sound and the feel of this keyboard.
 - The Logitech MX Master 3 mouse is the newest addition to my gear, and the first wireless mouse I own. I was sceptical about the battery duration at first but it really is not an issue for me.
 - Wacom Intuos Pen & Touch small was the drawing tablet I purchased a long time ago when I tried to get into drawing. Nowadays I use it mostly for writing on virtual whiteboards.
 

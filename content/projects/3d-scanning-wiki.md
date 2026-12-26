@@ -11,7 +11,7 @@ links:
   - "[Github Organisation](https://github.com/3dscanningwiki)"
 ---
 
-A github hosed wiki for all things 3D scanning: [photogrammetry](https://3dscanning.wiki/Photogrammetry), [lidar](https://3dscanning.wiki/Lidar), laser scanning and more. The page is a static website built from a github repository with markdown files.
+A GitHub hosted wiki for all things 3D scanning: [photogrammetry](https://3dscanning.wiki/Photogrammetry), [lidar](https://3dscanning.wiki/Lidar), laser scanning and more. The page is a static website built from a github repository with markdown files.
 
 > [!Info] Deprecated
 > The 3D scanning wiki is now offline. But all pages are still available on github.

@@ -14,7 +14,7 @@ cover_image: https://teamkit.cc/ui/static/images/team-coach-mascot.svg
 modified: 2026-11-17T22:43:51
 ---
 
-TemKit makes it easy to organize any kind of teams. Built for sport clubs, coaches, youth groups and more. TeamKit supports taking attendance, planning practices or events and keeping track of what coaches/teachers are responsible for which team.
+TeamKit makes it easy to organize any kind of teams. Built for sport clubs, coaches, youth groups and more. TeamKit supports taking attendance, planning practices or events and keeping track of what coaches/teachers are responsible for which team.
 
 I built TeamKit because the swim club I am a part of needed an easy way for coaches to have an overview of their teams, handle attendance and track their own hours (not implemented yet). I tried a bunch of existing apps and services, but all of them were either too clunky for us or required the team members to sign up as well. This was a dealbreaker for us because we have a bunch of kids teams which are too young to sign up to websites, and because many of the parents are not very tech literate.
 
