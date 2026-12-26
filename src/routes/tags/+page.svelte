@@ -1,13 +1,5 @@
 <script>
   let { data } = $props();
-
-  // Most tags are only used once, keep them from drowning out the others.
-  const groups = $derived(
-    [
-      { title: "Main topics", tags: data.tags.filter((t) => t.count > 1) },
-      { title: "Used once", tags: data.tags.filter((t) => t.count <= 1) },
-    ].filter((group) => group.tags.length),
-  );
 </script>
 
 <svelte:head>
@@ -23,35 +15,27 @@
     <h1>Tags 🏷️</h1>
     <p>All blog posts, projects and notes by topic.</p>
   </div>
-  {#each groups as group}
-    <section>
-      <h2>{group.title}</h2>
-      <ul class="tags">
-        {#each group.tags as { tag, count }}
-          <li>
-            <a
-              class="tag"
-              href={`/tags/${tag}`}
-              aria-label={`${tag}, ${count} ${count === 1 ? "post" : "posts"}`}
-            >
-              {tag}
-              <span class="count">{count}</span>
-            </a>
-          </li>
-        {/each}
-      </ul>
-    </section>
-  {/each}
+  <ul class="tags">
+    {#each data.tags as { tag, count }}
+      <li>
+        <a
+          class="tag"
+          href={`/tags/${tag}`}
+          aria-label={`${tag}, ${count} ${count === 1 ? "post" : "posts"}`}
+        >
+          {tag}
+          <span class="count">{count}</span>
+        </a>
+      </li>
+    {/each}
+  </ul>
 </div>
 
 <style>
-  section {
-    max-width: 60rem;
-    margin: 0 auto 3rem;
-  }
   ul {
     list-style: none;
-    margin: 0;
+    max-width: 60rem;
+    margin: 0 auto 3rem;
     padding: 0;
   }
   .tag {
