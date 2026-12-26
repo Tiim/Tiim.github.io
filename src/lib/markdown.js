@@ -71,11 +71,6 @@ export async function process(fileName) {
       ?.map((tag) => tag.toLowerCase())
       .map((tag) => slugify(tag)) ?? [];
 
-  // all short-form IndieWeb content is tagged automatically
-  if (fileName.startsWith("mf2/")) {
-    tags.push("indieweb", "mf2");
-  }
-
   metadata.tags = [...new Set(tags)].sort();
 
   metadata.links = metadata.links?.map((link) => renderString(link));
