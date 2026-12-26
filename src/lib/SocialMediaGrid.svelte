@@ -61,7 +61,7 @@
     font-size: 0.8rem;
     color: var(--font-color-muted);
   }
-  /* 2x2 grid, shrinking on mobile with css grid */
+  /* Two columns, one on mobile */
   .grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -69,5 +69,11 @@
     background-color: var(--color-ui-3);
     padding: 1rem;
     border-radius: 1rem;
+  }
+  @media (max-width: 40rem) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-gap: 1rem;
+    }
   }
 </style>
