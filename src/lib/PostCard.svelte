@@ -1,5 +1,6 @@
 <script>
   import { formatDate } from "#lib/date.js";
+  import { getKind } from "#lib/kinds.js";
 
   let {
     /** Any post, created by toCard() */
@@ -11,32 +12,13 @@
     showKind = false,
   } = $props();
 
-  // by content folder, which is the first part of the slug
-  const kinds = {
-    blog: { icon: "📖", label: "Blog post" },
-    projects: { icon: "⚙️", label: "Project" },
-    pages: { icon: "📄", label: "Page" },
-  };
-  const microKinds = {
-    like: { icon: "❤️", label: "Liked" },
-    repost: { icon: "🔁", label: "Shared" },
-    reply: { icon: "💬", label: "Replied" },
-    rsvp: { icon: "💌", label: "RSVP" },
-    photo: { icon: "📷", label: "Photo" },
-    note: { icon: "📔", label: "Note" },
-  };
-
   /** @param {string} url */
   function shortUrl(url) {
     return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
   }
 
-  const folder = $derived(post.slug.split("/")[0]);
-  const isMicro = $derived(folder === "mf2");
-  const kind = $derived.by(() => {
-    if (isMicro) return microKinds[post.type] ?? microKinds.note;
-    return showKind ? kinds[folder] : undefined;
-  });
+  const isMicro = $derived(post.slug.startsWith("mf2/"));
+  const kind = $derived(isMicro || showKind ? getKind(post) : undefined);
   const permalink = $derived(`/${post.slug}`);
   const date = $derived(post.date ? new Date(post.date) : null);
   const image = $derived.by(() => {

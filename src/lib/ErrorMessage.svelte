@@ -11,5 +11,8 @@
 <div class="container has-text-centered">
   <h1>{status}</h1>
   <p>{message}</p>
-  <p><a href="/">← Back to the homepage</a></p>
+  <p>
+    <a href="/">← Back to the homepage</a> or
+    <a href="/search">search this site</a>
+  </p>
 </div>
