@@ -1,6 +1,10 @@
 // Page data is embedded in the HTML, so list pages only pass on the fields
 // their components use instead of the full posts.
 
+// tags every micropost gets automatically (see markdown.js), not worth showing
+// in lists
+const autoTags = ["indieweb", "mf2"];
+
 /**
  * Data for PostCard.
  *
@@ -41,11 +45,11 @@ function toMicroPost(post) {
     "type",
     "title",
     "date",
-    "tags",
     "contentHtml",
     "description",
     "rsvp",
   ]);
+  card.tags = post.tags.filter((tag) => !autoTags.includes(tag));
   for (const key of ["in_reply_to", "repost_of", "like_of"]) {
     if (post[key]) card[key] = pick(post[key], ["url", "name", "host"]);
   }
