@@ -71,15 +71,6 @@
 
 <div>
   <article class="container h-entry">
-    {#if site.cover_image}
-      <figure>
-        <img class="u-featured" alt={site.title} src={resolveUrl(site.cover_image)} />
-        {#if site.cover_image_txt}
-          <figcaption>{site.cover_image_txt}</figcaption>
-        {/if}
-      </figure>
-    {/if}
-
     <h1><span class="p-name">{site.title || ""}</span></h1>
     {#if !site.published}
       <p class="notification">This site is not published!</p>
@@ -99,6 +90,15 @@
       </address>
       <PubDate {site} />
     </div>
+
+    {#if site.cover_image}
+      <figure>
+        <img class="u-featured" alt={site.title} src={resolveUrl(site.cover_image)} />
+        {#if site.cover_image_txt}
+          <figcaption>{site.cover_image_txt}</figcaption>
+        {/if}
+      </figure>
+    {/if}
 
     {#if site.links}
       <blockquote class="links">
