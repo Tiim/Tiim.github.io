@@ -131,6 +131,7 @@ The site implements IndieWeb standards:
 
 ## Development Notes
 
+- Always set `modified` in the frontmatter to the current date and time (UTC, e.g. `2026-12-26T18:00:00Z`) when changing a file in `content/`, even for small fixes like typos. Add the field after `date` if it is missing
 - Content is cached in production but reloaded on each request in dev mode
 - Assets are copied from content/assets/ to static/assets/ by the dev/build scripts; restart the dev server after adding one
 - Unpublished content is skipped in production but shown in dev mode

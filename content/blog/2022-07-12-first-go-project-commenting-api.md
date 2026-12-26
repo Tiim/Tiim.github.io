@@ -6,7 +6,7 @@ aliases:
   -
 title: "First Go Project: A Jam-stack Commenting API"
 published: true
-modified: 2022-11-23T21:42:29Z
+modified: 2026-12-26T17:56:52Z
 description: "I built my first project using the Go programming language: A commenting API for the jam-stack. It is simple but easily extensible. And it powers the commenting feature of this website!"
 cover_image: "/assets/2022-07-first-go-project-commenting-api.png"
 content_tags: ["go", "web-api", "project", "tiim.ch", "indiego"]
@@ -27,7 +27,7 @@ After looking through the options I decided to use this opportunity to write my 
 
 ## Writing a commenting API in Go
 
-First thing first, if you want to take a look at the code, check out the [Github repo](https://github.com/Tiim/IndieGo).
+First things first, if you want to take a look at the code, check out the [Github repo](https://github.com/Tiim/IndieGo).
 
 I decided to write the commenting system in Go because I have been looking for an excuse to practice Go for a while, and this seemed like the perfect fit. It is a small CRUD app, consisting of a storage component, an API component and a small event component in the middle to easily compose the functionality I want.
 

@@ -5,6 +5,7 @@ published: true
 description: A simple way to filter by optional values in SQL with the COALESCE function.
 content_tags: [SQL, quick-tip, dev]
 date: 2019-07-11
+modified: 2026-12-26T17:56:52Z
 cover_image: "/assets/2019-07-sql-optional-filters-coalesce.png"
 ---
 
@@ -16,7 +17,7 @@ Let's say you have a rest API with the following endpoint that returns all of th
 GET /book/
 ```
 
-Your SQL query might look like something like this
+Your SQL query might look something like this
 
 ```sql
 SELECT *
@@ -46,7 +47,7 @@ I'm not much of a fan of manually concatenating strings.
 Most Databases have the function `coalesce` which accepts a variable amount of arguments and returns the first argument that is not null.
 
 ```sql
--- Examle
+-- Example
 SELECT coalesce(null, null, 'tiim.ch', null, '@TiimB') as example;
 
 -- Will return

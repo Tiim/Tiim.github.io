@@ -10,7 +10,7 @@ content_tags:
   - claude
 cover_image: /assets/claude-code-rec.png
 cover_image_txt: A terminal showing a playback of a Claude Code session (AI Generated using Nano Banana)
-modified: 2026-12-14T13:56:02
+modified: 2026-12-26T17:56:52Z
 created: 2026-11-27T12:29:00Z
 ---
 
@@ -61,7 +61,7 @@ We can however use the input elements to give the feeling of the user typing, by
 
 ## Hackertyper
 
-I created [asciinema-hackertyper](https://github.com/Tiim/asciinema-hackertyper), a Python script that does exactly this. It reads an asciicast file (recorded with `--capture-input` and plays it back as usual, but every time it encounters an input element, it waits for a key press.
+I created [asciinema-hackertyper](https://github.com/Tiim/asciinema-hackertyper), a Python script that does exactly this. It reads an asciicast file (recorded with `--capture-input`) and plays it back as usual, but every time it encounters an input element, it waits for a key press.
 
 So during my presentation, I can just mash the keyboard and the audience sees exactly what I typed during the recording.
 

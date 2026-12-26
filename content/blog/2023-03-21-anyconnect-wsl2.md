@@ -6,7 +6,7 @@ aliases:
   -
 title: "Fix Network Connectivity in WSL2 with Cisco AnyConnect VPN"
 published: true
-modified:
+modified: 2026-12-26T17:56:52Z
 description: I ran into problems using Cisco AnyConnect VPN from inside of WSL2. I'm sharing my solution as a step-by-step guide for my reference and to help anyone with the same problem.
 cover_image: "https://media.tiim.ch/66ca4290-3fc0-450f-977b-f00f888e4af3.webp"
 cover_image_txt: "Stable Diffusion - Anything V3.0 - 1boy, hacker, in front of computer, back of head visible, vintage neon color scheme, terminal, big monitor"
@@ -142,6 +142,6 @@ sudo rm /etc/wsl.conf
 wsl.exe --shutdown
 ```
 
-This will first clear the immutable flag off `/etc/resolv.conf`, and delete it. Next, it will delete `/etc/wsl.conf` if you have a backup of a previous `wsl.conf` file, you can replace it with that. At last, we shutdown WSL again for the changes to take effect.
+This will first clear the immutable flag off `/etc/resolv.conf`, and delete it. Next, it will delete `/etc/wsl.conf` if you have a backup of a previous `wsl.conf` file, you can replace it with that. At last, we shut down WSL again for the changes to take effect.
 
-Unfortunately, this is quite a procedure to get a VPN to work with WSL2, but I'm hopeful that this will soon not be necessairy anymore.
+Unfortunately, this is quite a procedure to get a VPN to work with WSL2, but I'm hopeful that this will soon not be necessary anymore.
