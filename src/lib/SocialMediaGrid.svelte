@@ -22,7 +22,6 @@
             {#if site.handle}
               <span class="handle">{site.handle}</span>
             {:else}
-              <!-- Blank line, so the site names in a row line up -->
               <span class="handle">&nbsp;</span>
             {/if}
           </div>
