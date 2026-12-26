@@ -21,44 +21,36 @@
     <a class="navbar-item" href="/contact">Contact</a>
     <a class="navbar-item" href="/follow">Follow</a>
   </div>
-  <div class="navbar-menu mobile">
-    <div>
-      <input
-        bind:checked={mobileOpen}
-        id="header-toggle"
-        class="header-checkbox"
-        type="checkbox"
-      />
-      <label for="header-toggle" class="toggle">
-        <span></span>
-        <span></span>
-        <span></span>
-      </label>
+  <details bind:open={mobileOpen} class="navbar-menu mobile">
+    <summary class="toggle" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </summary>
+    <div class="mobile-dropdown">
+      <a onclick={nav} class="navbar-item" href="/">Home</a>
+      <a onclick={nav} class="navbar-item" href="/projects">Projects</a>
+      <a onclick={nav} class="navbar-item" href="/blog">Blog</a>
+      <a onclick={nav} class="navbar-item" href="/mf2">Notes</a>
+      <a onclick={nav} class="navbar-item" href="/pages/uses">Uses</a>
+      <a onclick={nav} class="navbar-item" href="/contact">Contact</a>
+      <a onclick={nav} class="navbar-item" href="/follow">Follow</a>
     </div>
-    {#if mobileOpen}
-      <div class="mobile-dropdown">
-        <a onclick={nav} class="navbar-item" href="/">Home</a>
-        <a onclick={nav} class="navbar-item" href="/projects">Projects</a>
-        <a onclick={nav} class="navbar-item" href="/blog">Blog</a>
-        <a onclick={nav} class="navbar-item" href="/mf2">Notes</a>
-        <a onclick={nav} class="navbar-item" href="/pages/uses">Uses</a>
-        <a onclick={nav} class="navbar-item" href="/contact">Contact</a>
-        <a onclick={nav} class="navbar-item" href="/follow">Follow</a>
-      </div>
-    {/if}
-  </div>
+  </details>
 </nav>
 
 <style>
-  .header-checkbox {
-    display: none;
-  }
   .toggle {
+    list-style: none;
     position: relative;
     cursor: pointer;
     display: block;
     width: 36px;
     height: 36px;
+  }
+
+  .toggle::-webkit-details-marker {
+    display: none;
   }
 
   .toggle:hover {
@@ -133,7 +125,8 @@
       display: none;
     }
     .navbar-menu.mobile {
-      display: flex;
+      display: block;
+      align-self: center;
     }
     .navbar {
       justify-content: space-between;
