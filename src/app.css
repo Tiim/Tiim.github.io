@@ -92,7 +92,6 @@ code {
   border-radius: 5px;
 }
 
-/* The pill look is only for inline code, blocks have their background on pre */
 pre code {
   background-color: transparent;
   padding: 0;
