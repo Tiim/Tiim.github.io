@@ -25,8 +25,6 @@
     photo: { icon: "📷", label: "Photo" },
     note: { icon: "📔", label: "Note" },
   };
-  // tags every micropost gets automatically, not worth showing
-  const autoTags = ["indieweb", "mf2"];
 
   /** @param {string} url */
   function shortUrl(url) {
@@ -55,9 +53,6 @@
       : null;
   });
   const target = $derived(post.in_reply_to || post.repost_of || post.like_of);
-  const tags = $derived(
-    (post.tags ?? []).filter((tag) => !isMicro || !autoTags.includes(tag)),
-  );
 </script>
 
 <article class="card post-card h-entry">
@@ -122,7 +117,7 @@
     <p class="rsvp">RSVP: <strong class="p-rsvp">{post.rsvp}</strong></p>
   {/if}
 
-  {#if post.links?.length || tags.length}
+  {#if post.links?.length || post.tags?.length}
     <footer>
       {#if post.links?.length}
         <div class="post-links">
@@ -131,9 +126,9 @@
           {/each}
         </div>
       {/if}
-      {#if tags.length}
+      {#if post.tags?.length}
         <div class="hashtags">
-          {#each tags as tag}
+          {#each post.tags as tag}
             <a class="p-category" href={`/tags/${tag}`}>#{tag}</a>
           {/each}
         </div>
