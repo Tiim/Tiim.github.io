@@ -6,7 +6,7 @@ aliases:
   -
 title: "Fix Network Connectivity in WSL2 with Cisco AnyConnect VPN"
 published: true
-modified:
+modified: 2026-12-26T17:56:52Z
 description: I ran into problems using Cisco AnyConnect VPN from inside of WSL2. I'm sharing my solution as a step-by-step guide for my reference and to help anyone with the same problem.
 cover_image: "https://media.tiim.ch/66ca4290-3fc0-450f-977b-f00f888e4af3.webp"
 cover_image_txt: "Stable Diffusion - Anything V3.0 - 1boy, hacker, in front of computer, back of head visible, vintage neon color scheme, terminal, big monitor"

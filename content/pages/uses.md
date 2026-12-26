@@ -5,7 +5,7 @@ description: List of software and gear I use on a regular basis.
 date: 2022-03-26T00:00:00.000Z
 published: true
 cover_image: ""
-modified: 2026-11-17T22:47:27
+modified: 2026-12-26T17:56:52Z
 created: 2022-03-25T23:28:00.000Z
 ---
 

@@ -1,6 +1,7 @@
 ---
 uuid: "836fe03d-6504-4857-8dea-cb37a970860e"
 date: 2026-04-12T12:00:00Z
+modified: 2026-12-26T17:56:52Z
 created: 2026-04-12T12:30:34.435Z
 title: Letting Claude Improve my Notes in Obsidian
 published: true

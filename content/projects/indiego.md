@@ -2,7 +2,7 @@
 uuid: "0cf125b3-a99a-4996-8f84-ec5105d64c57"
 title: IndieGo
 date: 2023-08-02T08:39:00Z
-modified:
+modified: 2026-12-26T17:56:52Z
 section: Projects
 published: true
 cover_image: "/assets/2022-07-first-go-project-commenting-api.png"

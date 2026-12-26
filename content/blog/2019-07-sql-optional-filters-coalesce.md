@@ -5,6 +5,7 @@ published: true
 description: A simple way to filter by optional values in SQL with the COALESCE function.
 content_tags: [SQL, quick-tip, dev]
 date: 2019-07-11
+modified: 2026-12-26T17:56:52Z
 cover_image: "/assets/2019-07-sql-optional-filters-coalesce.png"
 ---
 

@@ -6,7 +6,7 @@ aliases:
   -
 title: "First Go Project: A Jam-stack Commenting API"
 published: true
-modified: 2022-11-23T21:42:29Z
+modified: 2026-12-26T17:56:52Z
 description: "I built my first project using the Go programming language: A commenting API for the jam-stack. It is simple but easily extensible. And it powers the commenting feature of this website!"
 cover_image: "/assets/2022-07-first-go-project-commenting-api.png"
 content_tags: ["go", "web-api", "project", "tiim.ch", "indiego"]

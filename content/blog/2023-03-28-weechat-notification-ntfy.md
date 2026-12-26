@@ -6,7 +6,7 @@ aliases:
   -
 title: Weechat Notifications with ntfy.sh
 published: true
-modified:
+modified: 2026-12-26T17:56:52Z
 description: "Using the weechat trigger plugin to notify yourself about new private messages and mentions through the ntfy.sh notification service."
 cover_image: "https://media.tiim.ch/97833b1d-d602-4d9a-9689-3077e96e45ba.webp"
 cover_image_txt: "stable diffusion - Anything V3.0 - boy using an old DOS computer, 90s vibes, muted pastel colors, stylized, thick lines, IRC, console"

@@ -11,7 +11,7 @@ content_tags:
 links:
   - "[Teamkit](https://teamkit.cc)"
 cover_image: https://teamkit.cc/ui/static/images/team-coach-mascot.svg
-modified: 2026-11-17T22:43:51
+modified: 2026-12-26T17:56:52Z
 ---
 
 Teamkit makes it easy to organize any kind of teams. Built for sport clubs, coaches, youth groups and more. Teamkit supports taking attendance, planning practices or events and keeping track of what coaches/teachers are responsible for which team.

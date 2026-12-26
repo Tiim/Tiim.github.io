@@ -5,7 +5,7 @@ created: 2023-09-20T20:22:35.634Z
 aliases:
 title: Getting the Absolute Path of a Remote Directory in Ansible
 published: true
-modified:
+modified: 2026-12-26T17:56:52Z
 description: There is no builtin way to convert a relative path to an absolute path in ansible. However we can use the readlink command for this.
 cover_image: https://media.tiim.ch/3c1246e4-3201-4df6-af87-6aa4ab98800e.webp
 cover_image_txt: (stable doodle) server room, neon, cables

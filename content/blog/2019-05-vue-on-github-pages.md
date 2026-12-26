@@ -5,6 +5,7 @@ published: true
 description: How to properly deploy a Vue.js app on GitHub Pages
 content_tags: ["GitHub Pages", "Vue.js", "Javascript", "dev"]
 date: 2019-05-04
+modified: 2026-12-26T17:56:52Z
 cover_image: "/assets/2019-05-vue-on-github-pages.png"
 ---
 

@@ -3,6 +3,7 @@ uuid: "be57f2df-d58f-4b79-8a51-e20d482f46cf"
 title: How to Listen to Phone Audio on PC
 published: true
 date: 2022-02-12
+modified: 2026-12-26T17:56:52Z
 description: Learn how to connect your phone audio to your PC over wire or Bluetooth.
 cover_image: "/assets/2022-02-phone-audio-to-pc.jpg"
 content_tags: [how-to, audio, windows, bluetooth, software]

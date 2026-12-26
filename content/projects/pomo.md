@@ -2,7 +2,7 @@
 uuid: "bfa1a7fa-b8a3-469f-b8e8-727ab705cb93"
 title: Pomo 🍅
 date: 2023-08-03T11:03:00Z
-modified:
+modified: 2026-12-26T17:56:52Z
 section: Projects
 published: true
 content_tags: ["rust", "cli", "dev"]

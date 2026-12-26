@@ -4,7 +4,7 @@ title: Blogroll and Links
 published: true
 description: List of cool blogs and other links I follow
 date: 2023-07-31T19:06:29Z
-modified:
+modified: 2026-12-26T17:56:52Z
 cover_image:
 ---
 

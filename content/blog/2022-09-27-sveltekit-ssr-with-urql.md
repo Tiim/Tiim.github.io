@@ -6,7 +6,7 @@ aliases:
   -
 title: SvelteKit Server-Side Rendering (SSR) with @urql/svelte
 published: true
-modified:
+modified: 2026-12-26T17:56:52Z
 description: Learn why server-side rendering (SSR) using urql as a GraphQL client is not as straightforward as you might think and how to do it anyway.
 cover_image: "https://i.imgur.com/5DBIbbT.png"
 content_tags: ["urql", "sveltekit", "SSR", "graphql"]

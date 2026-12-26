@@ -10,7 +10,7 @@ content_tags:
   - claude
 cover_image: /assets/claude-code-rec.png
 cover_image_txt: A terminal showing a playback of a Claude Code session (AI Generated using Nano Banana)
-modified: 2026-12-14T13:56:02
+modified: 2026-12-26T17:56:52Z
 created: 2026-11-27T12:29:00Z
 ---
 

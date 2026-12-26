@@ -6,7 +6,7 @@ aliases:
   -
 title: '"no such file or directory" after enabling CGO in Docker'
 published: true
-modified:
+modified: 2026-12-26T17:56:52Z
 description: Quick fix for the "no such file or directory" error after enabling CGO, when running in a scratch docker image.
 cover_image: ""
 cover_image_txt: ""

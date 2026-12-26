@@ -6,7 +6,7 @@ aliases:
   -
 title: Running the WeeChat IRC Client on a VPS in Docker
 published: true
-modified: 2023-01-18T11:34:27.000Z
+modified: 2026-12-26T17:56:52Z
 description: Walkthrough on how to set up the WeeChat IRC client in docker.
 cover_image: "https://media.tiim.ch/a28c65a1-ed95-43d3-af87-a2ad222bee7f.jpg"
 cover_image_txt: "Stable Diffusion - anime landscape, pastel colors, thick outlines, forest, mountains, golden light"

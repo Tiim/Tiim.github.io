@@ -3,6 +3,7 @@ uuid: "03b5a86c-5f4d-4086-9f5f-e1e46b4bcf58"
 title: How to set up an SSH Server on Windows with WSL
 published: true
 date: 2022-03-02
+modified: 2026-12-26T17:56:52Z
 description: It can be very helpful to be able to connect to your laptop or desktop PC from anywhere using SSH. I will show you how to easily set this up on Windows with WSL.
 cover_image: "/assets/2022-03-ssh-windows-wsl.png"
 content_tags: [SSH, WSL, Windows, dev]
