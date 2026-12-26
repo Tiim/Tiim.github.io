@@ -24,6 +24,8 @@ const svgOptions = {
 // export `entries()`.
 const kitOptions = {
   adapter: adapter(),
+  // 404.html is served at any depth, so it can't use relative asset paths.
+  paths: { relative: false },
 };
 
 export default defineConfig({

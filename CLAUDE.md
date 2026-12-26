@@ -91,6 +91,7 @@ SvelteKit file-based routing in `src/routes/`:
 - `/contact`, `/follow` - Static pages using content/socialmedia.json
 - `/blog/rss.xml` - RSS feed for blog
 - `/full-rss.xml` - Full RSS feed (all content)
+- `/404` - Prerendered to `404.html`, which GitHub Pages serves for unknown URLs. `+error.svelte` shows the same content for errors in dev and during client-side navigation
 - `/webmention-manifest.json` - Outgoing links per post, used by backend.tiim.ch to send webmentions
 
 Content pages use `+page.server.js`, and the feeds and manifest `+server.js`, to load content via `getContent()` at build time.
