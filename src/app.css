@@ -69,13 +69,12 @@ h5 {
   color: var(--color-syntax-5);
 }
 
-/* Browsers shrink text to 13px when the only font is `monospace`. normalize.css
-   avoids that by listing it twice, but Vite's CSS minifier drops the duplicate. */
+/* normalize.css sets these to the system monospace font. */
 pre,
 code,
 kbd,
 samp {
-  font-family: monospace, sans-serif;
+  font-family: inherit;
 }
 
 pre {
