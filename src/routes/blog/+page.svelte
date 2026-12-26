@@ -17,6 +17,7 @@
       <a href="blog/rss.xml" target="_blank">
         <FA icon={["fa", "rss"]} class="icon is-small" /> RSS
       </a>
+      or <a href="/tags">browse all tags</a>.
     </p>
   </div>
   <div class="section">
