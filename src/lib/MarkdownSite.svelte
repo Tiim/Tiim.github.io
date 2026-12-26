@@ -135,17 +135,20 @@
   figure {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     gap: 0.25rem;
+    margin: 2rem 0;
   }
   figcaption {
     font-size: 0.8rem;
     color: var(--font-color-muted);
   }
-  img {
+  figure img {
     max-width: 100%;
-    margin-bottom: 0px;
+    margin: 0;
+  }
+  .tags {
+    justify-content: flex-start;
   }
   .notification {
     background-color: var(--color-ui-12);
