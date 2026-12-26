@@ -128,6 +128,10 @@
 </div>
 
 <style>
+  /* 45rem of text is about 75 characters per line */
+  .container {
+    max-width: calc(45rem + 2 * var(--padding-side));
+  }
   figure {
     display: flex;
     flex-direction: column;
@@ -167,6 +171,8 @@
   .content {
     color: var(--font-color-muted);
     margin-top: 4rem;
+    /* Long URLs and inline code would stick out of the column */
+    overflow-wrap: break-word;
   }
   .hidden {
     display: none;
