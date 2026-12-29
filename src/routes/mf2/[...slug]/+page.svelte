@@ -2,6 +2,7 @@
   import AboutCard from "#lib/AboutCard.svelte";
   import NoteEntry from "#lib/NoteEntry.svelte";
   import WebmentionForm from "#lib/WebmentionForm.svelte";
+  import Webmentions from "#lib/Webmentions.svelte";
   import { absoluteUrl } from "#lib/url.js";
   let { data } = $props();
 
@@ -39,7 +40,9 @@
     <h1 class="visually-hidden">{note.displayTitle}</h1>
   {/if}
   <div class="post-wrap">
-    <NoteEntry {note} full />
+    <NoteEntry {note} full>
+      <Webmentions mentions={note.webmentions} />
+    </NoteEntry>
   </div>
 </div>
 <div class="about">

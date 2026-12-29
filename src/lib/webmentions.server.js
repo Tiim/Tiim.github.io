@@ -1,0 +1,125 @@
+import { readdir, readFile } from "node:fs/promises";
+import { dirname } from "node:path/posix";
+import remarkParse from "remark-parse";
+import { unified } from "unified";
+import { visit } from "unist-util-visit";
+import { webmentionSchema } from "./frontmatter";
+import { hostname, parseYaml } from "./markdown";
+
+const FOLDER = "content/webmentions";
+
+// Mentions are often whole blog posts, replies are usually short.
+const MAX_LENGTH = { mention: 300 };
+const DEFAULT_MAX_LENGTH = 1500;
+
+// Shown as a row of avatars. Their text is mostly just "Liked <title>".
+const REACTIONS = ["like", "repost", "bookmark"];
+
+/**
+ * Loads the approved webmentions. The path of a file is
+ * `<slug of the post>/<hash of the source>.md`.
+ *
+ * @returns {Promise<Record<string, Record<string, any>[]>>} the webmentions by post slug, oldest first
+ */
+export async function loadWebmentions() {
+  let files;
+  try {
+    files = await readdir(FOLDER, { recursive: true });
+  } catch (err) {
+    // git doesn't keep the folder when the last webmention is removed.
+    if (err.code === "ENOENT") return {};
+    throw err;
+  }
+  files = files.filter((file) => file.endsWith(".md")).sort();
+
+  const mentions = await Promise.all(
+    files.map(async (file) => {
+      const str = await readFile(`${FOLDER}/${file}`, "utf8");
+      try {
+        return { slug: dirname(file), mention: parseWebmention(str) };
+      } catch (err) {
+        console.warn(`${FOLDER}/${file}: skipped, ${err.message}`);
+        return null;
+      }
+    }),
+  );
+
+  const bySlug = {};
+  for (const { slug, mention } of mentions.filter(Boolean)) {
+    (bySlug[slug] ??= []).push(mention);
+  }
+  for (const list of Object.values(bySlug)) {
+    list.sort((a, b) => (a.date?.getTime() ?? 0) - (b.date?.getTime() ?? 0));
+  }
+  return bySlug;
+}
+
+function parseWebmention(str) {
+  const match = /^---\r?\n(.*?\r?\n)---(?:\r?\n(.*))?$/s.exec(str);
+  if (!match) throw new Error("no frontmatter");
+  const [, yaml, body = ""] = match;
+  const result = webmentionSchema.safeParse(parseYaml(yaml));
+  if (!result.success) {
+    throw new Error(
+      result.error.issues
+        .map(({ path, message }) => `${path.join(".")}: ${message}`)
+        .join(", "),
+    );
+  }
+  const { source, url, type, rsvp, author, published, received } = result.data;
+
+  const link = url || source;
+  return {
+    url: link,
+    type,
+    rsvp,
+    author: {
+      name: author.name?.trim() || hostname(author.url || link),
+      url: author.url || link,
+      photo: author.photo,
+    },
+    date: published || received,
+    paragraphs: REACTIONS.includes(type)
+      ? []
+      : truncate(toParagraphs(body), MAX_LENGTH[type] ?? DEFAULT_MAX_LENGTH),
+  };
+}
+
+/**
+ * The body is plain text, escaped as markdown. It comes from other sites, so it
+ * is only ever handled as text and never as HTML.
+ */
+function toParagraphs(markdown) {
+  return unified()
+    .use(remarkParse)
+    .parse(markdown)
+    .children.map((block) => {
+      let text = "";
+      visit(block, (node) => {
+        if (node.type === "break") text += "\n";
+        else if ("value" in node) text += node.value;
+      });
+      return text.trim();
+    })
+    .filter(Boolean);
+}
+
+function truncate(paragraphs, maxLength) {
+  const result = [];
+  let left = maxLength;
+  for (const paragraph of paragraphs) {
+    // Array.from doesn't split emojis in half.
+    const chars = Array.from(paragraph);
+    if (chars.length > left) {
+      result.push(chars.slice(0, left).join("").trimEnd() + "…");
+      break;
+    }
+    result.push(paragraph);
+    left -= chars.length;
+    if (left <= 0) {
+      if (paragraphs.length > result.length) result.push("…");
+      break;
+    }
+  }
+  return result;
+}

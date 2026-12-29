@@ -12,5 +12,8 @@ build/
 /static/assets
 /content/mf2/
 
+# Committed by the backend
+/content/webmentions/
+
 # Saved by the CMS, which formats JSON differently. Checking it would block deploys.
 /content/*.json
