@@ -118,7 +118,7 @@
 
     {@render outro?.()}
 
-    <Webmentions mentions={site.webmentions} />
+    <Webmentions mentions={site.webmentions} comments={site.comments} />
 
     <!-- Clears the form when navigating between posts -->
     {#key site.slug}

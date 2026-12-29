@@ -4,6 +4,8 @@
   let {
     /** From webmentions.server.js */
     mentions = [],
+    /** From comments.server.js, written with the comment form the site used to have */
+    comments = [],
   } = $props();
 
   // The classes are from https://indieweb.org/comments#How_to_markup
@@ -47,7 +49,12 @@
     return () => img.removeEventListener("error", hide);
   }
 
-  const responses = $derived(mentions.filter(({ type }) => responseTypes[type]));
+  const responses = $derived(
+    [
+      ...mentions.filter(({ type }) => responseTypes[type]),
+      ...comments.map((comment) => ({ ...comment, type: "comment" })),
+    ].sort((a, b) => (a.date?.getTime() ?? 0) - (b.date?.getTime() ?? 0)),
+  );
 </script>
 
 {#snippet avatar(author)}
@@ -69,7 +76,63 @@
   </span>
 {/snippet}
 
-{#if mentions.length}
+{#snippet text(paragraphs)}
+  {#if paragraphs.length}
+    <div class="text p-content">
+      {#each paragraphs as paragraph}
+        <p>{paragraph}</p>
+      {/each}
+    </div>
+  {/if}
+{/snippet}
+
+{#snippet time(date)}
+  <time class="dt-published" datetime={date.toISOString()}>
+    {formatDate(date)}
+  </time>
+{/snippet}
+
+{#snippet webmention({ url, type, rsvp, author, date, paragraphs })}
+  <li class="{responseTypes[type].cls} h-cite">
+    <div class="meta">
+      <a class="author p-author h-card" href={author.url} rel="nofollow ugc">
+        {@render avatar(author)}
+        <span class="p-name">{author.name}</span>
+      </a>
+      <span>
+        {responseTypes[type].verb}
+        {#if rsvp}<strong class="p-rsvp">{rsvp}</strong>{/if}
+      </span>
+      <a class="u-url" href={url} rel="nofollow ugc">
+        {#if date}{@render time(date)}{:else}link{/if}
+      </a>
+    </div>
+    {@render text(paragraphs)}
+  </li>
+{/snippet}
+
+{#snippet comment({ id, author, date, paragraphs, replies }, isReply = false)}
+  <li class="u-comment h-cite" {id}>
+    <div class="meta">
+      <span class="author p-author h-card">
+        {@render avatar(author)}
+        <span class="p-name">{author.name}</span>
+      </span>
+      <span>{isReply ? "replied" : "commented"}</span>
+      <a class="u-url" href="#{id}">{@render time(date)}</a>
+    </div>
+    {@render text(paragraphs)}
+    {#if replies.length}
+      <ol class="replies">
+        {#each replies as reply (reply.id)}
+          {@render comment(reply, true)}
+        {/each}
+      </ol>
+    {/if}
+  </li>
+{/snippet}
+
+{#if mentions.length || comments.length}
   <section class="webmentions" aria-labelledby="webmentions-title">
     <h2 id="webmentions-title">Responses</h2>
 
@@ -98,35 +161,12 @@
 
     {#if responses.length}
       <ol class="responses">
-        {#each responses as { url, type, rsvp, author, date, paragraphs }}
-          <li class="{responseTypes[type].cls} h-cite">
-            <div class="meta">
-              <a class="author p-author h-card" href={author.url} rel="nofollow ugc">
-                {@render avatar(author)}
-                <span class="p-name">{author.name}</span>
-              </a>
-              <span>
-                {responseTypes[type].verb}
-                {#if rsvp}<strong class="p-rsvp">{rsvp}</strong>{/if}
-              </span>
-              <a class="u-url" href={url} rel="nofollow ugc">
-                {#if date}
-                  <time class="dt-published" datetime={date.toISOString()}>
-                    {formatDate(date)}
-                  </time>
-                {:else}
-                  link
-                {/if}
-              </a>
-            </div>
-            {#if paragraphs.length}
-              <div class="text p-content">
-                {#each paragraphs as paragraph}
-                  <p>{paragraph}</p>
-                {/each}
-              </div>
-            {/if}
-          </li>
+        {#each responses as response}
+          {#if response.type === "comment"}
+            {@render comment(response)}
+          {:else}
+            {@render webmention(response)}
+          {/if}
         {/each}
       </ol>
     {/if}
@@ -197,6 +237,18 @@
   .responses li {
     padding: 1rem 0;
     border-top: 1px solid var(--background-color-light-2);
+  }
+  .responses .replies {
+    margin: 1rem 0 0 1.1rem;
+    padding-left: 1.1rem;
+    border-left: 2px solid var(--background-color-light-2);
+  }
+  .responses .replies li {
+    padding: 0.5rem 0;
+    border-top: none;
+  }
+  .responses li:target > .meta .author {
+    color: var(--font-color-link-hover);
   }
   .meta {
     display: flex;

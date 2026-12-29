@@ -54,11 +54,17 @@ export async function loadWebmentions() {
   return bySlug;
 }
 
-function parseWebmention(str) {
+/**
+ * Splits a file into its validated frontmatter and the markdown body.
+ *
+ * @param {string} str
+ * @param {import("zod").ZodType} schema
+ */
+export function parseFile(str, schema) {
   const match = /^---\r?\n(.*?\r?\n)---(?:\r?\n(.*))?$/s.exec(str);
   if (!match) throw new Error("no frontmatter");
   const [, yaml, body = ""] = match;
-  const result = webmentionSchema.safeParse(parseYaml(yaml));
+  const result = schema.safeParse(parseYaml(yaml));
   if (!result.success) {
     throw new Error(
       result.error.issues
@@ -66,7 +72,12 @@ function parseWebmention(str) {
         .join(", "),
     );
   }
-  const { source, url, type, rsvp, author, published, received } = result.data;
+  return { data: result.data, body };
+}
+
+function parseWebmention(str) {
+  const { data, body } = parseFile(str, webmentionSchema);
+  const { source, url, type, rsvp, author, published, received } = data;
 
   const link = url || source;
   return {
@@ -89,7 +100,7 @@ function parseWebmention(str) {
  * The body is plain text, escaped as markdown. It comes from other sites, so it
  * is only ever handled as text and never as HTML.
  */
-function toParagraphs(markdown) {
+export function toParagraphs(markdown) {
   return unified()
     .use(remarkParse)
     .parse(markdown)
