@@ -17,7 +17,7 @@
       <span class="hidden p-org">{mf2.org}</span>
       <span class="hidden p-role">{mf2.role}</span>
       <a href={`mailto:${mf2.email}`} class="p-email">{mf2.email}</a>
-      <a class="p-url" href={mf2.url}>{mf2.url}</a>
+      <a class="u-url" href={mf2.url}>{mf2.url}</a>
     </div>
   </div>
 </div>

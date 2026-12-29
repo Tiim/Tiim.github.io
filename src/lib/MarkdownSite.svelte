@@ -122,7 +122,7 @@
       {#if site.description}
         <p class="hidden p-summary">{site.description}</p>
       {/if}
-      <a class="hidden p-url p-uid" href={`/${site.slug}`}>/{site.slug}</a>
+      <a class="hidden u-url u-uid" href={`/${site.slug}`}>/{site.slug}</a>
     </div>
   </article>
 </div>
