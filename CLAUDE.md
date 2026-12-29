@@ -65,6 +65,7 @@ Content is organized by type in `content/` folder:
 - `mf2/` - Short-form IndieWeb content: notes, replies, likes, reposts (auto-published, type determined by frontmatter)
 - `metadata/` - Special markdown for site components (footer, about, index) with mf2 variable substitution
 - `tags/` - Tag descriptions
+- `webmentions/<post slug>/` - Approved webmentions, committed by backend.tiim.ch. Don't edit them by hand
 - `assets/` - Images (copied to static/assets/ on build)
 - `mf2.json`, `links.json`, `socialmedia.json` - Site data: h-card, feed image, social media links
 
@@ -128,7 +129,7 @@ The site implements IndieWeb standards:
 
 - Microformats2 markup automatically added based on frontmatter
 - Post type discovery algorithm (rsvp > reply > repost > like > photo > note)
-- Webmentions are received and sent by backend.tiim.ch (endpoint linked in `src/app.html`). `src/lib/WebmentionForm.svelte` on every content page lets visitors submit one by hand
+- Webmentions are received and sent by backend.tiim.ch (endpoint linked in `src/app.html`). Received ones are loaded by `src/lib/webmentions.server.js` as `post.webmentions` and shown by `src/lib/Webmentions.svelte`. They are untrusted: the text is never rendered as HTML and invalid files are skipped instead of failing the build. `src/lib/WebmentionForm.svelte` on every content page lets visitors submit one by hand
 - Variable substitution in metadata files for h-card properties
 
 ## Development Notes

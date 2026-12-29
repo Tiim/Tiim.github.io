@@ -13,6 +13,7 @@ Stored int the [content](/content/) folder:
 - `mf2`: notes, replies, likes and similar shortform non-exposed content.
 - `projects`: projects, products, apps and scripts.
 - `tags`: tags with extra descriptions.
+- `webmentions`: approved webmentions, one folder per post. Committed by the backend (see `docs/webmentions.md` in Tiim/backend) and shown below the post.
 
 ### Frontmatter
 

@@ -2,6 +2,7 @@ import { readdir } from "node:fs/promises";
 import { dev } from "$app/environment";
 import { error } from "@sveltejs/kit";
 import { process } from "./markdown";
+import { loadWebmentions } from "./webmentions.server";
 import mf2 from "$content/mf2.json";
 
 let contentPromise = null;
@@ -29,6 +30,16 @@ async function loadContent() {
   const tagsMap = blogPostsToTagMap(allBlogPosts, projects, notes);
 
   const contentMap = postsToMap(allBlogPosts, projects, pages, notes);
+
+  const webmentions = await loadWebmentions();
+  for (const [slug, mentions] of Object.entries(webmentions)) {
+    if (contentMap[slug]) {
+      contentMap[slug].webmentions = mentions;
+    } else {
+      console.warn(`content/webmentions/${slug}: there is no such post`);
+    }
+  }
+
   const allContent = [...allBlogPosts, ...projects, ...pages, ...notes];
 
   allContent.sort(byDateDesc);

@@ -156,6 +156,32 @@ const ignoredFields = new Set([
   "reply_to",
 ]);
 
+const optionalUrl = webUrl.min(1).optional().catch(undefined);
+const optionalDate = dateTime.optional().catch(undefined);
+
+/**
+ * Files in content/webmentions/ are committed by the backend and contain data
+ * from other sites. Invalid optional fields are dropped instead of reported, so
+ * that nobody can break the build by sending a webmention.
+ */
+export const webmentionSchema = z.object({
+  source: webUrl.min(1),
+  url: optionalUrl,
+  type: z
+    .enum(["reply", "like", "repost", "bookmark", "rsvp", "mention"])
+    .catch("mention"),
+  rsvp: text.optional().catch(undefined),
+  author: z
+    .object({
+      name: text.optional().catch(undefined),
+      url: optionalUrl,
+      photo: optionalUrl,
+    })
+    .catch({}),
+  published: optionalDate,
+  received: optionalDate,
+});
+
 /**
  * Checks the frontmatter of a file against the schema of its folder. Throws an
  * error that lists all problems, unknown fields only log a warning.

@@ -8,6 +8,8 @@
     note,
     /** Render as the main content of the page instead of as an entry in a feed */
     full = false,
+    /** Shown below the note, inside of its h-entry */
+    children,
   } = $props();
 
   const handle = "@" + new URL(mf2.url).hostname;
@@ -195,6 +197,8 @@
   </div>
 
   <span class="hidden p-summary">{note.description || ""}</span>
+
+  {@render children?.()}
 </article>
 
 <style>

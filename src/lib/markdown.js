@@ -19,7 +19,7 @@ import { remarkRootRelativeLink } from "./markdown/remarkRootRelativeLink";
 // js-yaml only parses dates and merge keys when asked to. YAML11_SCHEMA would
 // include both, but also turns `rsvp: yes` into a boolean.
 const frontmatterSchema = CORE_SCHEMA.withTags(timestampTag, mergeTag);
-const parseYaml = (str) => load(str, { schema: frontmatterSchema });
+export const parseYaml = (str) => load(str, { schema: frontmatterSchema });
 
 /**
  *
@@ -283,7 +283,7 @@ export function htmlToText(html) {
     .trim();
 }
 
-function hostname(url) {
+export function hostname(url) {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
   } catch {
