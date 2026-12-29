@@ -2,6 +2,7 @@
   import { asset } from "$app/paths";
   import AboutCard from "./AboutCard.svelte";
   import PubDate from "./pub-date.svelte";
+  import WebmentionForm from "./WebmentionForm.svelte";
   import { absoluteUrl } from "./url.js";
 
   let { site, description = "", about = null, outro } = $props();
@@ -115,6 +116,11 @@
     </div>
 
     {@render outro?.()}
+
+    <!-- Clears the form when navigating between posts -->
+    {#key site.slug}
+      <WebmentionForm slug={site.slug} />
+    {/key}
 
     <AboutCard {about} />
 

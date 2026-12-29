@@ -128,7 +128,7 @@ The site implements IndieWeb standards:
 
 - Microformats2 markup automatically added based on frontmatter
 - Post type discovery algorithm (rsvp > reply > repost > like > photo > note)
-- Webmentions are received and sent by backend.tiim.ch (endpoint linked in `src/app.html`)
+- Webmentions are received and sent by backend.tiim.ch (endpoint linked in `src/app.html`). `src/lib/WebmentionForm.svelte` on every content page lets visitors submit one by hand
 - Variable substitution in metadata files for h-card properties
 
 ## Development Notes

@@ -1,6 +1,7 @@
 <script>
   import AboutCard from "#lib/AboutCard.svelte";
   import NoteEntry from "#lib/NoteEntry.svelte";
+  import WebmentionForm from "#lib/WebmentionForm.svelte";
   import { absoluteUrl } from "#lib/url.js";
   let { data } = $props();
 
@@ -42,6 +43,10 @@
   </div>
 </div>
 <div class="about">
+  <!-- Clears the form when navigating between notes -->
+  {#key note.slug}
+    <WebmentionForm slug={note.slug} />
+  {/key}
   <AboutCard about={data.about} />
 </div>
 
