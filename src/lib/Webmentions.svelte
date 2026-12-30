@@ -231,6 +231,11 @@
     margin: 0;
     object-fit: cover;
   }
+  /* The images in .container are display: block, even hidden ones. Svelte would
+     remove the selector without :global, the attribute is only set in JS. */
+  .avatar img:global([hidden]) {
+    display: none;
+  }
   .responses {
     margin-top: 1.5rem;
   }
