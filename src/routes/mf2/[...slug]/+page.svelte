@@ -41,7 +41,7 @@
   {/if}
   <div class="post-wrap">
     <NoteEntry {note} full>
-      <Webmentions mentions={note.webmentions} />
+      <Webmentions mentions={note.webmentions} comments={note.comments} />
     </NoteEntry>
   </div>
 </div>

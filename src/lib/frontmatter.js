@@ -182,6 +182,13 @@ export const webmentionSchema = z.object({
   received: optionalDate,
 });
 
+/** Files in content/comments/, the comments from the old comment form. */
+export const commentSchema = z.object({
+  name: text.optional(),
+  date: dateTime,
+  reply_to: text.optional(),
+});
+
 /**
  * Checks the frontmatter of a file against the schema of its folder. Throws an
  * error that lists all problems, unknown fields only log a warning.

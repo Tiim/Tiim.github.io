@@ -2,6 +2,7 @@ import { readdir } from "node:fs/promises";
 import { dev } from "$app/environment";
 import { error } from "@sveltejs/kit";
 import { process } from "./markdown";
+import { loadComments } from "./comments.server";
 import { loadWebmentions } from "./webmentions.server";
 import mf2 from "$content/mf2.json";
 
@@ -31,14 +32,8 @@ async function loadContent() {
 
   const contentMap = postsToMap(allBlogPosts, projects, pages, notes);
 
-  const webmentions = await loadWebmentions();
-  for (const [slug, mentions] of Object.entries(webmentions)) {
-    if (contentMap[slug]) {
-      contentMap[slug].webmentions = mentions;
-    } else {
-      console.warn(`content/webmentions/${slug}: there is no such post`);
-    }
-  }
+  addToPosts(contentMap, "webmentions", await loadWebmentions());
+  addToPosts(contentMap, "comments", await loadComments());
 
   const allContent = [...allBlogPosts, ...projects, ...pages, ...notes];
 
@@ -62,6 +57,21 @@ async function loadContent() {
       throw new error(404, "Can't find content with slug: " + slug);
     },
   };
+}
+
+/**
+ * @param {Record<string, any>} contentMap
+ * @param {"webmentions" | "comments"} key also the name of the content folder
+ * @param {Record<string, any[]>} bySlug
+ */
+function addToPosts(contentMap, key, bySlug) {
+  for (const [slug, items] of Object.entries(bySlug)) {
+    if (contentMap[slug]) {
+      contentMap[slug][key] = items;
+    } else {
+      console.warn(`content/${key}/${slug}: there is no such post`);
+    }
+  }
 }
 
 function blogPostsToTagMap(...posts) {

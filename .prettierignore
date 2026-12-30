@@ -15,5 +15,8 @@ build/
 # Committed by the backend
 /content/webmentions/
 
+# Plain text with escaped punctuation
+/content/comments/
+
 # Saved by the CMS, which formats JSON differently. Checking it would block deploys.
 /content/*.json
