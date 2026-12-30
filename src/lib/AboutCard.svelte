@@ -25,7 +25,6 @@
 <style>
   .author-info {
     margin-top: 5rem;
-    padding: 1rem;
     background-color: var(--background-color-light-2);
     display: flex;
     justify-content: center;
@@ -55,5 +54,15 @@
   }
   .hidden {
     display: none;
+  }
+  @media (max-width: 600px) {
+    .author-info {
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.5rem 1.25rem;
+    }
+    .author-avatar img {
+      margin: 0;
+    }
   }
 </style>
