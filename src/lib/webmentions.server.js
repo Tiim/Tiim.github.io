@@ -36,7 +36,7 @@ export async function loadWebmentions() {
     files.map(async (file) => {
       const str = await readFile(`${FOLDER}/${file}`, "utf8");
       try {
-        return { slug: dirname(file), mention: parseWebmention(str) };
+        return { slug: dirname(file), ...parseWebmention(str) };
       } catch (err) {
         console.warn(`${FOLDER}/${file}: skipped, ${err.message}`);
         return null;
@@ -44,14 +44,34 @@ export async function loadWebmentions() {
     }),
   );
 
+  // The same page can have two files if its URL was written differently. The
+  // one received last is shown.
+  const unique = new Map();
+  for (const entry of mentions.filter(Boolean)) {
+    const key = `${entry.slug} ${pageKey(entry.source)}`;
+    const other = unique.get(key);
+    if (!other || (entry.received ?? 0) > (other.received ?? 0)) {
+      unique.set(key, entry);
+    }
+  }
+
   const bySlug = {};
-  for (const { slug, mention } of mentions.filter(Boolean)) {
+  for (const { slug, mention } of unique.values()) {
     (bySlug[slug] ??= []).push(mention);
   }
   for (const list of Object.values(bySlug)) {
     list.sort((a, b) => (a.date?.getTime() ?? 0) - (b.date?.getTime() ?? 0));
   }
   return bySlug;
+}
+
+/**
+ * The source without the parts that don't change the page: protocol, fragment
+ * and trailing slash. URL already lowercases the host.
+ */
+function pageKey(source) {
+  const { host, pathname, search } = new URL(source);
+  return host + pathname.replace(/\/$/, "") + search;
 }
 
 /**
@@ -80,7 +100,7 @@ function parseWebmention(str) {
   const { source, url, type, rsvp, author, published, received } = data;
 
   const link = url || source;
-  return {
+  const mention = {
     url: link,
     type,
     rsvp,
@@ -94,6 +114,7 @@ function parseWebmention(str) {
       ? []
       : truncate(toParagraphs(body), MAX_LENGTH[type] ?? DEFAULT_MAX_LENGTH),
   };
+  return { source, received, mention };
 }
 
 /**
