@@ -1,0 +1,1 @@
+import"../chunks/BoVPFcDC.js";import"../chunks/BoBiLe9K.js";import{t as e}from"../chunks/Con7-4dA.js";function t(t){e(t,{status:404,message:`Page not found`})}export{t as component};

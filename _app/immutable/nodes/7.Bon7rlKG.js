@@ -1,0 +1,1 @@
+import{I as e,m as t,q as n}from"../chunks/BoVPFcDC.js";import"../chunks/BoBiLe9K.js";import{t as r}from"../chunks/DyXDx5BR.js";function i(i){t(`bqnuj2`,t=>{n(()=>{e.title=`Follow - Tim Bachmann`})}),r(i,{heading:`Follow Tiim`,type:`follow`})}export{i as component};

@@ -1,0 +1,1 @@
+import{nt as e,tt as t}from"../chunks/BoVPFcDC.js";import{t as n}from"../chunks/CPnpc1Y3.js";function r(r,i){e(i,!0),n(r,{get site(){return i.data.page},get description(){return i.data.description},get about(){return i.data.about}}),t()}export{r as component};

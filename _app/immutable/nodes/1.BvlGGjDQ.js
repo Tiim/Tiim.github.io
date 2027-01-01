@@ -1,0 +1,1 @@
+import{i as e,nt as t,tt as n}from"../chunks/BoVPFcDC.js";import"../chunks/BoBiLe9K.js";import{n as r}from"../chunks/CcEEHPX4.js";import{t as i}from"../chunks/Con7-4dA.js";function a(a,o){t(o,!1),e(),i(a,{get status(){return r.status},get message(){return r.error.message}}),n()}export{a as component};
